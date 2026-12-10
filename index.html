@@ -387,13 +387,14 @@
   /* How it works cards */
   .steps{align-items:stretch}
   .steps::before{display:none}
-  .step{text-align:left;padding:52px 34px 44px;display:flex;flex-direction:column;min-height:250px}
+  .step{text-align:left;padding:52px 34px 40px;display:flex;flex-direction:column}
   .step-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
   .step-kicker{font-size:12.5px;letter-spacing:.30em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.72)}
   .step-num{width:auto;height:32px;min-width:54px;margin:0;padding:0 14px;border-radius:999px;
     font-size:14px;font-weight:600;letter-spacing:.12em;color:#FFFFFF;
     background:var(--red);border:1px solid rgba(255,255,255,.16);box-shadow:none}
-  .step h3{margin-top:auto;padding-top:64px;font-size:24px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+  .step h3{margin-top:22px;padding-top:0;font-size:24px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+  .step-desc{margin-top:12px;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.65)}
 
   /* Dots (phones/tablets only) */
   .cdots{display:none}
@@ -417,7 +418,7 @@
     .plans.smooth,.steps.smooth{scroll-behavior:smooth}
     .plans>.plan,.steps>.step{flex:0 0 var(--card-w);scroll-snap-align:center;scroll-snap-stop:always}
     .plan{padding:68px 26px 30px}
-    .step{padding:50px 28px 40px;min-height:270px}
+    .step{padding:48px 28px 36px}
     .step h3{font-size:23px}
 
     .cdots{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:14px}
@@ -564,9 +565,9 @@
       <h2 data-i18n="how_h">Three steps to your own booking site</h2>
     </div>
     <div class="steps" id="stepsTrack">
-      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">01</span></div><h3 data-i18n="step1">Send me your packages and prices</h3></div>
-      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">02</span></div><h3 data-i18n="step2">I build and host your site</h3></div>
-      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">03</span></div><h3 data-i18n="step3">Customers book and you get a text alert</h3></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">01</span></div><h3 data-i18n="step1">Send me your packages and prices</h3><p class="step-desc" data-i18n="step1_desc">Text me your services, prices and a few photos. Takes 5 minutes.</p></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">02</span></div><h3 data-i18n="step2">I build and host your site</h3><p class="step-desc" data-i18n="step2_desc">I build your site and send you a preview link to approve.</p></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">03</span></div><h3 data-i18n="step3">Customers book and you get a text alert</h3><p class="step-desc" data-i18n="step3_desc">You get a text the second someone books, with their name, car and time.</p></div>
     </div>
     <div class="cdots" data-for="stepsTrack" role="group" aria-label="How it works steps" data-i18n-aria="dots_steps_aria">
       <button type="button" class="cdot" aria-label="Show step 1" data-i18n-aria="dot_step1"><span></span></button>
@@ -709,6 +710,9 @@
       note4: "Pay by card, or with cash, Zelle, Venmo or Cash App.",
       how_h: "Three steps to your own booking site",
       step1: "Send me your packages and prices", step2: "I build and host your site", step3: "Customers book and you get a text alert",
+      step1_desc: "Text me your services, prices and a few photos. Takes 5 minutes.",
+      step2_desc: "I build your site and send you a preview link to approve.",
+      step3_desc: "You get a text the second someone books, with their name, car and time.",
       feat_k: "What you get", feat_h: "Everything a mobile detailer needs to take bookings",
       feat1: "Online booking with live price estimate", feat2: "Blocks already-booked times", feat3: "Instant text alert for every booking",
       feat4: "Custom QR code", feat5: "Before and after gallery", feat6: "Call and text buttons",
@@ -761,6 +765,9 @@
       note4: "Paga con tarjeta, o en efectivo, Zelle, Venmo o Cash App.",
       how_h: "Tres pasos para tener tu propio sitio de reservas",
       step1: "Mándame tus paquetes y precios", step2: "Yo creo y hospedo tu sitio", step3: "Tus clientes reservan y te llega un texto",
+      step1_desc: "Mándame tus servicios, precios y unas fotos. Toma 5 minutos.",
+      step2_desc: "Hago tu sitio y te mando un enlace para que lo apruebes.",
+      step3_desc: "Te llega un texto en cuanto alguien reserva, con su nombre, carro y hora.",
       feat_k: "Qué incluye", feat_h: "Todo lo que un detailer móvil necesita para recibir reservas",
       feat1: "Reservas en línea con precio estimado al momento", feat2: "Bloquea los horarios ya reservados", feat3: "Alerta por texto al instante con cada reserva",
       feat4: "Código QR personalizado", feat5: "Galería de antes y después", feat6: "Botones para llamar y mandar texto",
