@@ -352,6 +352,90 @@
     .final .sub-line{font-size:17px}
     .stage{width:100%}
   }
+
+  /* ===== v9: elegant glass cards + swipe carousels (Pricing, How it works) ===== */
+  :root{--gutter:64px;--glass-line:rgba(255,255,255,.20);--accent-line:#C9224E}
+  @media (max-width:600px){:root{--gutter:22px}}
+
+  .plan,.step{
+    position:relative;border-radius:28px;
+    border:1px solid var(--glass-line);
+    background:
+      linear-gradient(160deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.045) 32%,rgba(255,255,255,.02) 60%,rgba(4,22,46,.22) 100%),
+      rgba(8,34,68,.42);
+    -webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.03);
+  }
+  /* one thin, solid red line across the top, inset from the edges, rounded ends. No glow. */
+  .plan::before,.step::before{
+    content:"";position:absolute;top:18px;left:30px;right:30px;height:2px;border-radius:2px;
+    background:var(--accent-line);pointer-events:none}
+  .plan{padding:72px 34px 36px}
+  .plan hr{background:rgba(255,255,255,.14)}
+  /* Pro: same glass, tasteful emphasis = slightly brighter edge + the Most popular badge */
+  .plan.pro{
+    border:1px solid rgba(255,255,255,.36);
+    background:
+      linear-gradient(160deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.06) 32%,rgba(255,255,255,.025) 60%,rgba(4,22,46,.20) 100%),
+      rgba(10,40,78,.46);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .plan.pro hr{background:rgba(255,255,255,.18)}
+  .badge{top:30px;transform:translateX(-50%);padding:5px 14px;font-size:11px;letter-spacing:.16em;
+    border:1px solid rgba(255,255,255,.20);box-shadow:none}
+
+  /* How it works cards */
+  .steps{align-items:stretch}
+  .steps::before{display:none}
+  .step{text-align:left;padding:52px 34px 44px;display:flex;flex-direction:column;min-height:250px}
+  .step-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .step-kicker{font-size:12.5px;letter-spacing:.30em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.72)}
+  .step-num{width:auto;height:32px;min-width:54px;margin:0;padding:0 14px;border-radius:999px;
+    font-size:14px;font-weight:600;letter-spacing:.12em;color:#FFFFFF;
+    background:var(--red);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+  .step h3{margin-top:auto;padding-top:64px;font-size:24px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+
+  /* Dots (phones/tablets only) */
+  .cdots{display:none}
+
+  @media (max-width:1023px){
+    .plans,.steps{
+      --card-w:78vw;
+      display:flex;grid-template-columns:none;align-items:stretch;
+      gap:8px;max-width:none;
+      width:calc(100% + 2*var(--gutter));
+      margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));
+      padding:26px calc((100% + 2*var(--gutter) - var(--card-w)) / 2) 10px;
+      overflow-x:auto;overflow-y:hidden;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:auto;            /* JS turns on smooth after the initial position is set */
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior-x:contain;
+      scrollbar-width:none;-ms-overflow-style:none;
+    }
+    .plans::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
+    .plans.smooth,.steps.smooth{scroll-behavior:smooth}
+    .plans>.plan,.steps>.step{flex:0 0 var(--card-w);scroll-snap-align:center;scroll-snap-stop:always}
+    .plan{padding:68px 26px 30px}
+    .step{padding:50px 28px 40px;min-height:270px}
+    .step h3{font-size:23px}
+
+    .cdots{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:14px}
+    .cdots + .plan-note{margin-top:26px}
+    .cdot{border:0;background:transparent;padding:10px 5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+      -webkit-tap-highlight-color:transparent}
+    .cdot span{display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.30);
+      transition:width .3s ease,background .3s ease}
+    .cdot[aria-current="true"] span{width:28px;background:var(--red)}
+    .cdot:focus-visible{outline:2px solid #FFFFFF;outline-offset:-2px;border-radius:999px}
+  }
+  @media (min-width:601px) and (max-width:1023px){
+    .plans,.steps{--card-w:64vw;gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .plans.smooth,.steps.smooth{scroll-behavior:auto}
+    .cdot span{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -419,7 +503,7 @@
       <div class="sec-kicker" data-i18n="nav_pricing">Pricing</div>
       <h2 data-i18n="pricing_h">Simple plans, no surprises</h2>
     </div>
-    <div class="plans">
+    <div class="plans" id="plansTrack">
       <div class="plan">
         <div class="plan-name">Starter</div>
         <div class="price"><span class="amt">$29</span><span class="per" data-i18n="per_mo">/mo</span></div>
@@ -463,6 +547,11 @@
         <a class="btn btn-outline" href="#call" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
       </div>
     </div>
+    <div class="cdots" data-for="plansTrack" role="group" aria-label="Pricing plans" data-i18n-aria="dots_plans_aria">
+      <button type="button" class="cdot" aria-label="Show Starter plan" data-i18n-aria="dot_starter"><span></span></button>
+      <button type="button" class="cdot" aria-label="Show Pro plan" data-i18n-aria="dot_pro"><span></span></button>
+      <button type="button" class="cdot" aria-label="Show Premium plan" data-i18n-aria="dot_premium"><span></span></button>
+    </div>
     <p class="plan-note"><span data-i18n="note1">No contracts.</span><i>◆</i><span data-i18n="note2">Cancel anytime.</span><i class="dm">◆</i><br class="br-m"><span data-i18n="note3">Pay yearly, get 2 months free.</span></p>
     <p class="plan-note" data-i18n="note4">Pay by card, or with cash, Zelle, Venmo or Cash App.</p>
   </div>
@@ -474,10 +563,15 @@
       <div class="sec-kicker" data-i18n="nav_how">How it works</div>
       <h2 data-i18n="how_h">Three steps to your own booking site</h2>
     </div>
-    <div class="steps">
-      <div class="step"><div class="step-num">1</div><h3 data-i18n="step1">Send me your packages and prices</h3></div>
-      <div class="step"><div class="step-num">2</div><h3 data-i18n="step2">I build and host your site</h3></div>
-      <div class="step"><div class="step-num">3</div><h3 data-i18n="step3">Customers book and you get a text alert</h3></div>
+    <div class="steps" id="stepsTrack">
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">01</span></div><h3 data-i18n="step1">Send me your packages and prices</h3></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">02</span></div><h3 data-i18n="step2">I build and host your site</h3></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">03</span></div><h3 data-i18n="step3">Customers book and you get a text alert</h3></div>
+    </div>
+    <div class="cdots" data-for="stepsTrack" role="group" aria-label="How it works steps" data-i18n-aria="dots_steps_aria">
+      <button type="button" class="cdot" aria-label="Show step 1" data-i18n-aria="dot_step1"><span></span></button>
+      <button type="button" class="cdot" aria-label="Show step 2" data-i18n-aria="dot_step2"><span></span></button>
+      <button type="button" class="cdot" aria-label="Show step 3" data-i18n-aria="dot_step3"><span></span></button>
     </div>
   </div>
 </section>
@@ -597,6 +691,10 @@
       brand_aria: "AGT Sites, back to top", nav_aria: "Main", lang_aria: "Language",
       nav_pricing: "Pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
       cta: "Get started", submit: "Get my site",
+      step_word: "Step",
+      dots_plans_aria: "Pricing plans", dots_steps_aria: "How it works steps",
+      dot_starter: "Show Starter plan", dot_pro: "Show Pro plan", dot_premium: "Show Premium plan",
+      dot_step1: "Show step 1", dot_step2: "Show step 2", dot_step3: "Show step 3",
       choose_starter: "Choose Starter", choose_pro: "Choose Pro", choose_premium: "Choose Premium", sms_plan: "Plan", demo: "Try the live demo",
       eyebrow: "For mobile car detailers", h1_a: "Booking websites for", h1_b: "mobile detailers.",
       sub_a: "Your website. Your packages. Your prices.", sub_b: "Live in days.",
@@ -645,6 +743,10 @@
       brand_aria: "AGT Sites, volver arriba", nav_aria: "Principal", lang_aria: "Idioma",
       nav_pricing: "Precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
       cta: "Empezar", submit: "Quiero mi sitio",
+      step_word: "Paso",
+      dots_plans_aria: "Planes y precios", dots_steps_aria: "Pasos de cómo funciona",
+      dot_starter: "Ver plan Starter", dot_pro: "Ver plan Pro", dot_premium: "Ver plan Premium",
+      dot_step1: "Ver paso 1", dot_step2: "Ver paso 2", dot_step3: "Ver paso 3",
       choose_starter: "Elegir Starter", choose_pro: "Elegir Pro", choose_premium: "Elegir Premium", sms_plan: "Plan", demo: "Ver demo en vivo",
       eyebrow: "Para detailers móviles", h1_a: "Sitios web con reservas para", h1_b: "detailers móviles.",
       sub_a: "Tu sitio web. Tus paquetes. Tus precios.", sub_b: "Listo en días.",
@@ -821,5 +923,80 @@
   });
 </script>
 
+<script>
+  // ===== v9: swipe carousels (phones/tablets < 1024px) for Pricing and How it works =====
+  (function () {
+    const mq = window.matchMedia("(max-width:1023px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion:reduce)");
+    const setups = [
+      { track: document.getElementById("plansTrack"), start: 1 },  // open on Pro
+      { track: document.getElementById("stepsTrack"), start: 0 }   // open on Step 1
+    ];
+    setups.forEach(function (c) {
+      c.cards = Array.from(c.track.children);
+      const dotsBox = document.querySelector('.cdots[data-for="' + c.track.id + '"]');
+      c.dots = dotsBox ? Array.from(dotsBox.querySelectorAll(".cdot")) : [];
+      c.active = c.start;
+      c.dots.forEach(function (d, i) {
+        d.addEventListener("click", function () { goTo(c, i, true); });
+      });
+      let raf = 0;
+      c.track.addEventListener("scroll", function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; syncDots(c); });
+      }, { passive: true });
+    });
+
+    function targetLeft(c, i) {
+      const card = c.cards[i];
+      const tr = c.track.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      const left = c.track.scrollLeft + (cr.left - tr.left) - (c.track.clientWidth - cr.width) / 2;
+      const max = c.track.scrollWidth - c.track.clientWidth;
+      return Math.max(0, Math.min(max, left));
+    }
+    function nearest(c) {
+      let best = 0, bd = Infinity;
+      for (let i = 0; i < c.cards.length; i++) {
+        const d = Math.abs(targetLeft(c, i) - c.track.scrollLeft);
+        if (d < bd) { bd = d; best = i; }
+      }
+      return best;
+    }
+    function setDots(c, i) {
+      c.active = i;
+      c.dots.forEach(function (d, j) {
+        if (j === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+    }
+    function syncDots(c) { if (mq.matches) setDots(c, nearest(c)); }
+    function goTo(c, i, smooth) {
+      const behavior = (smooth && !reduce.matches) ? "smooth" : "auto";
+      c.track.scrollTo({ left: targetLeft(c, i), behavior: behavior });
+      setDots(c, i);
+    }
+    function place(c) {
+      c.track.classList.remove("smooth");
+      if (mq.matches) {
+        c.track.scrollLeft = targetLeft(c, c.start);
+        setDots(c, c.start);
+      } else {
+        c.track.scrollLeft = 0;
+      }
+      // enable smooth scrolling for swipes / dot clicks only after the initial position is set
+      requestAnimationFrame(function () { requestAnimationFrame(function () { c.track.classList.add("smooth"); }); });
+    }
+    setups.forEach(place);
+    let rt = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        setups.forEach(function (c) {
+          if (mq.matches) { const i = c.active; c.track.scrollLeft = targetLeft(c, i); }
+          else c.track.scrollLeft = 0;
+        });
+      }, 80);
+    });
+  })();
+</script>
 </body>
 </html>
