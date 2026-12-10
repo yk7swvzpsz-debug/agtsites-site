@@ -1242,8 +1242,9 @@
       if (!document.hidden) { lastChange = Date.now(); needed = AUTO_MS; }
     });
 
-    // Slow auto-rotate
-    setInterval(function () {
+    // Slow auto-rotate (disabled for now; set AUTOROTATE = true to re-enable)
+    const AUTOROTATE = false;
+    if (AUTOROTATE) setInterval(function () {
       if (reduce.matches || document.hidden || !inView || hovering || focused || dragging) return;
       if (Date.now() - lastChange >= needed) next(false);
     }, 250);
