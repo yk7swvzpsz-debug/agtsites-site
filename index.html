@@ -207,12 +207,7 @@
   .nav-ext{display:inline-flex;align-items:center;gap:5px}
   .top-actions{display:flex;align-items:center;gap:12px}
   .top-cta{padding:11px 22px;font-size:15px}
-  .burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:10px}
-  .burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--bg);transition:transform .25s ease,opacity .2s ease}
-  .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  .burger[aria-expanded=true] span:nth-child(2){opacity:0}
-  .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-  .brand:focus-visible,.nav a:focus-visible,.burger:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+  .brand:focus-visible,.nav a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
   #pricing,#how,#features,#faq,#call{scroll-margin-top:80px}
 
 
@@ -277,6 +272,7 @@
   .seg input:focus-visible + label{outline:2px solid #FFFFFF;outline-offset:2px}
   .call-card .btn-gold{width:100%;border:0;font-family:inherit;cursor:pointer;margin-top:6px}
   .call-card .btn-gold:hover{filter:brightness(1.06)}
+  .chosen-plan{margin:-2px 0 12px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--red-light)}
   .alt-text{margin-top:20px;text-align:center;color:var(--muted);font-size:15px}
   .alt-text a{color:var(--red-light);text-decoration:underline}
   .thanks{text-align:center;padding:14px 0 6px}
@@ -287,17 +283,11 @@
   .thanks a{color:var(--red-light);text-decoration:underline}
   [hidden]{display:none!important}
 
+  /* Phones and tablets: no menu; header = wordmark + EN|ES + Get started */
   @media (max-width:1159px){
     .top-inner{height:60px}
-    .burger{display:flex}
-    .nav{position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;align-items:stretch;gap:0;
-      background:#FFFFFF;border-bottom:1px solid #E3E7EE;box-shadow:0 18px 30px rgba(10,49,97,.14);
-      padding:6px 22px 18px;opacity:0;visibility:hidden;transform:translateY(-8px);
-      transition:opacity .22s ease,transform .22s ease,visibility .22s}
-    .nav.open{opacity:1;visibility:visible;transform:none}
-    .nav a{font-size:17px;font-weight:600;padding:15px 2px;border-bottom:1px solid #EEF1F5}
-    .nav a:last-child{border-bottom:0}
-    .nav-div{display:none}
+    .nav{display:none}
+    .top-actions{margin-left:auto}
   }
 
   @media (max-width:600px){
@@ -386,9 +376,6 @@
         <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button>
       </div>
       <a class="btn btn-gold btn-sm top-cta" href="#call" data-i18n="cta">Get started</a>
-      <button class="burger" type="button" aria-label="Open menu" data-i18n-aria="menu_open" aria-expanded="false" aria-controls="siteNav">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </div>
 </header>
@@ -444,7 +431,7 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Custom QR code</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">1 change request/month</span></li>
         </ul>
-        <a class="btn btn-outline" href="#call" data-i18n="cta">Get started</a>
+        <a class="btn btn-outline" href="#call" data-plan="Starter" data-i18n="choose_starter">Choose Starter</a>
       </div>
 
       <div class="plan pro">
@@ -460,7 +447,7 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">Monthly visitor report</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">3 change requests/month</span></li>
         </ul>
-        <a class="btn btn-gold" href="#call" data-i18n="cta">Get started</a>
+        <a class="btn btn-gold" href="#call" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
       </div>
 
       <div class="plan">
@@ -473,7 +460,7 @@
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x2">2 van QR decals</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x3">Digital business card with smart QR</span></li>
         </ul>
-        <a class="btn btn-outline" href="#call" data-i18n="cta">Get started</a>
+        <a class="btn btn-outline" href="#call" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
       </div>
     </div>
     <p class="plan-note"><span data-i18n="note1">No contracts.</span><i>◆</i><span data-i18n="note2">Cancel anytime.</span><i class="dm">◆</i><br class="br-m"><span data-i18n="note3">Pay yearly, get 2 months free.</span></p>
@@ -585,6 +572,7 @@
             </select>
           </div>
         </div>
+        <p class="chosen-plan" id="chosenPlan" hidden><span data-i18n="sms_plan">Plan</span>: <span id="chosenPlanName"></span></p>
         <button type="submit" class="btn btn-gold btn-lg" data-i18n="submit">Get my site</button>
       </form>
       <div class="thanks" id="thanks" hidden tabindex="-1">
@@ -601,25 +589,15 @@
 <footer class="tiny">&copy; 2026 <span class="brand-f">AGT Sites</span></footer>
 
 <script>
-  (function () {
-    var btn = document.querySelector(".burger"), nav = document.getElementById("siteNav");
-    function setOpen(o) { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", o ? "true" : "false"); btn.setAttribute("aria-label", (typeof t === "function") ? t(o ? "menu_close" : "menu_open") : (o ? "Close menu" : "Open menu")); }
-    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
-    document.addEventListener("click", function (e) { if (!e.target.closest("header.top")) setOpen(false); });
-  })();
-</script>
-<script>
   // ===== Language switch (EN | ES) =====
   // Choice is saved in localStorage. With no saved choice, Spanish is auto-selected only if the browser language starts with "es".
   const I18N = {
     en: {
       title: "AGT Sites | Booking Websites for Detailers",
       brand_aria: "AGT Sites, back to top", nav_aria: "Main", lang_aria: "Language",
-      menu_open: "Open menu", menu_close: "Close menu",
       nav_pricing: "Pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
-      cta: "Get started", submit: "Get my site", demo: "Try the live demo",
+      cta: "Get started", submit: "Get my site",
+      choose_starter: "Choose Starter", choose_pro: "Choose Pro", choose_premium: "Choose Premium", sms_plan: "Plan", demo: "Try the live demo",
       eyebrow: "For mobile car detailers", h1_a: "Booking websites for", h1_b: "mobile detailers.",
       sub_a: "Your website. Your packages. Your prices.", sub_b: "Live in days.",
       pt1: "Done for you", pt2: "No contracts", pt3: "South Bay local",
@@ -665,9 +643,9 @@
     es: {
       title: "AGT Sites | Sitios web con reservas para detailers",
       brand_aria: "AGT Sites, volver arriba", nav_aria: "Principal", lang_aria: "Idioma",
-      menu_open: "Abrir menú", menu_close: "Cerrar menú",
       nav_pricing: "Precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
-      cta: "Empezar", submit: "Quiero mi sitio", demo: "Ver demo en vivo",
+      cta: "Empezar", submit: "Quiero mi sitio",
+      choose_starter: "Elegir Starter", choose_pro: "Elegir Pro", choose_premium: "Elegir Premium", sms_plan: "Plan", demo: "Ver demo en vivo",
       eyebrow: "Para detailers móviles", h1_a: "Sitios web con reservas para", h1_b: "detailers móviles.",
       sub_a: "Tu sitio web. Tus paquetes. Tus precios.", sub_b: "Listo en días.",
       pt1: "Hecho por mí", pt2: "Sin contratos", pt3: "Del South Bay",
@@ -724,7 +702,6 @@
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       let k = el.getAttribute("data-i18n-aria");
-      if (el.classList.contains("burger")) k = el.getAttribute("aria-expanded") === "true" ? "menu_close" : "menu_open";
       el.setAttribute("aria-label", t(k));
     });
     document.querySelectorAll(".lang-btn").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"); });
@@ -758,6 +735,7 @@
   function buildSms(d) {
     let body = t("sms_intro") + " " + t("sms_name") + ": " + d.name + ".";
     if (d.business) body += " " + t("sms_business") + ": " + d.business + ".";
+    if (d.plan) body += " " + t("sms_plan") + ": " + d.plan + ".";
     body += " " + t("sms_phone") + ": " + d.phone + ". " + t("sms_prefer") + ": " + t(d.prefer === "Text" ? "opt_text" : "opt_call") + ", " + t("t_" + d.time.toLowerCase()) + ".";
     return "sms:" + AGT_PHONE + "?&body=" + encodeURIComponent(body);
   }
@@ -796,7 +774,8 @@
       business: form.business.value.trim(),
       phone: form.phone.value.trim(),
       prefer: form.prefer.value,
-      time: form.time.value
+      time: form.time.value,
+      plan: chosenPlan
     };
     const nameOk = d.name.length > 0;
     const phoneOk = d.phone.replace(/\D/g, "").length >= 10;
@@ -828,6 +807,17 @@
 
   ["name", "phone"].forEach(function (k) {
     form[k].addEventListener("input", function () { setBad("f-" + k, false); });
+  });
+
+  // ===== Plan chosen from pricing cards (Starter / Pro / Premium) =====
+  let chosenPlan = "";
+  function renderChosenPlan() {
+    const box = document.getElementById("chosenPlan");
+    document.getElementById("chosenPlanName").textContent = chosenPlan;
+    box.hidden = !chosenPlan;
+  }
+  document.querySelectorAll(".plans .plan .btn[data-plan]").forEach(function (a) {
+    a.addEventListener("click", function () { chosenPlan = a.getAttribute("data-plan"); renderChosenPlan(); });
   });
 </script>
 
