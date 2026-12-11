@@ -1102,7 +1102,6 @@ No cancellation fees either way.</div></details>
         <p id="thanks-extra" hidden><span data-i18n="thanks_extra_a">If your messages app didn't open,</span> <a id="sms-again" href="#" data-i18n="thanks_extra_b">tap here to send the text</a>.</p>
       </div>
     </div>
-    <p class="alt-text" id="alt-text"><span data-i18n="alt_a">Rather text?</span> <a href="sms:+13236287946" data-i18n="alt_b">Text AGT</a></p>
   </div>
 </section>
 
@@ -1453,7 +1452,7 @@ No cancellation fees either way.</div></details>
   function showThanks(d, viaSms, smsHref) {
     lastThanks = { d: d, viaSms: viaSms, smsHref: smsHref };
     form.hidden = true;
-    $("alt-text").hidden = true;
+    if ($("alt-text")) $("alt-text").hidden = true;
     $("thanks").hidden = false;
     renderThanks();
     $("thanks").focus({ preventScroll: true });
