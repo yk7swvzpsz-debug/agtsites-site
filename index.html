@@ -280,7 +280,7 @@
     transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s ease}
   .faq[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px);border-color:#FFFFFF}
   .faq summary:focus-visible,.btn:focus-visible,.browser:focus-visible,.stage-cap a:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
-  .faq .ans{padding:0 24px 22px;color:rgba(255,255,255,.82);font-size:16.5px;line-height:1.6;animation:faqin .3s ease}
+  .faq .ans{padding:0 24px 22px;color:rgba(255,255,255,.82);font-size:16.5px;line-height:1.6;animation:faqin .3s ease;white-space:pre-line}
   @keyframes faqin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
   /* Call request form */
@@ -314,6 +314,15 @@
     transition:all .2s ease}
   .seg input:checked + label{border-color:#FFFFFF;color:#FFFFFF;background:rgba(255,255,255,.12)}
   .seg input:focus-visible + label{outline:2px solid #FFFFFF;outline-offset:2px}
+  .field input[type=email],.field textarea{width:100%;font:inherit;font-size:16px;color:var(--text);
+    background:var(--field);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:14px 16px;min-height:50px;
+    transition:border-color .2s ease, box-shadow .2s ease;-webkit-appearance:none;appearance:none}
+  .field textarea{resize:vertical;min-height:110px;line-height:1.5}
+  .field textarea::placeholder{color:rgba(255,255,255,.45)}
+  .field input[type=email]:focus,.field textarea:focus{outline:none;border-color:rgba(255,255,255,.6);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+  .check{display:flex;align-items:center;gap:10px;margin:2px 0 18px;cursor:pointer;font-size:15px;color:var(--text)}
+  .check input{flex:none;width:20px;height:20px;margin:0;accent-color:#FFFFFF;cursor:pointer}
+  .check input:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
   .call-card .btn-gold{width:100%;border:0;font-family:inherit;cursor:pointer;margin-top:6px}
   .call-card .btn-gold:hover{filter:brightness(1.06)}
   .chosen-plan{margin:-2px 0 12px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--lg)}
@@ -900,7 +909,7 @@
         <div class="setup">+ <b data-i18n="setup_starter">$199</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s1">Your site on our domain</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s1">Your own .com domain</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s2">Booking form</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Email lead alerts</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages</span></li>
@@ -918,7 +927,6 @@
         <hr>
         <ul>
           <li class="lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p1">Everything in Starter</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p2">Your own .com domain</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p3">Email + text lead alerts</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">4 pages</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">Full before/after gallery</span></li>
@@ -971,9 +979,9 @@
       <h2 data-i18n="how_h">3 steps to your website</h2>
     </div>
     <div class="steps" id="stepsTrack">
-      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">01</span></div><h3 data-i18n="step1">Send me your packages and prices</h3><p class="step-desc" data-i18n="step1_desc">Text me your services, prices and a few photos. Takes 5 minutes.</p></div>
-      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">02</span></div><h3 data-i18n="step2">I build and host your site</h3><p class="step-desc" data-i18n="step2_desc">I build your site and send you a preview link to approve.</p></div>
-      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">03</span></div><h3 data-i18n="step3">Customers book and you get a text alert</h3><p class="step-desc" data-i18n="step3_desc">You get a text the second someone books, with their name, car and time.</p></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">01</span></div><h3 data-i18n="step1">Send your packages and prices</h3><p class="step-desc" data-i18n="step1_desc">Text or email your services, prices, and a few photos. Takes about 5 minutes.</p></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">02</span></div><h3 data-i18n="step2">We build and host your site</h3><p class="step-desc" data-i18n="step2_desc">We build your site and send you a preview link to approve.</p></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">03</span></div><h3 data-i18n="step3">Customers book and you get an alert</h3><p class="step-desc" data-i18n="step3_desc">You get a text or email the second someone books, with their name, car, and time.</p></div>
     </div>
     <div class="cdots" data-for="stepsTrack" role="group" aria-label="How it works steps" data-i18n-aria="dots_steps_aria">
       <button type="button" class="cdot" aria-label="Show step 1" data-i18n-aria="dot_step1"><span></span></button>
@@ -1008,7 +1016,7 @@
         <div class="ficon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 3l-2 4h3l-2 4"/></svg></div>
         <div class="ftext">
           <h3 data-i18n="feat3">Instant text alert for every booking</h3>
-          <p class="fdesc" data-i18n="feat3_desc">Your phone buzzes the moment someone books.</p>
+          <p class="fdesc" data-i18n="feat3_desc">You get a text or email the moment someone books.</p>
         </div>
       </div>
       <div class="feat">
@@ -1039,25 +1047,26 @@
 <section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker" data-i18n="nav_faq">FAQ</div>
-      <h2 data-i18n="faq_h">Questions? Quick answers</h2>
+      <h2 data-i18n="faq_h">FAQ</h2>
     </div>
     <div class="faq-list">
-      <details class="faq"><summary data-i18n="q1">How long does it take to get my site?</summary><div class="ans" data-i18n="a1">Usually within a week. Once I have your packages, prices and photos, it only takes a few days.</div></details>
-      <details class="faq"><summary data-i18n="q2">Do I need to know anything about tech?</summary><div class="ans" data-i18n="a2">Nope. It's done for you. I build it, host it and keep it running. You just send me your info.</div></details>
-      <details class="faq"><summary data-i18n="q3">Can I change my prices, services or photos?</summary><div class="ans" data-i18n="a3">Yes. Just text AGT and I'll update it for you. How many changes you get each month depends on your plan, listed above.</div></details>
+      <details class="faq"><summary data-i18n="q1">How long does it take to get my site?</summary><div class="ans" data-i18n="a1">Usually within a week. Once we have your packages, prices, and photos, it only takes a few days.</div></details>
+      <details class="faq"><summary data-i18n="q2">Do I need to know anything about tech?</summary><div class="ans" data-i18n="a2">No. We build it, host it, and keep it running. You just send us your info.</div></details>
+      <details class="faq"><summary data-i18n="q3">Can I change my prices, services, or photos?</summary><div class="ans" data-i18n="a3">Yes. Just text or email us and we'll update it. How many changes you get each month depends on your plan.</div></details>
       <details class="faq"><summary data-i18n="q4">Is there a contract?</summary><div class="ans" data-i18n="a4">No. It's month to month and you can cancel anytime.</div></details>
-      <details class="faq"><summary data-i18n="q5">How do I pay?</summary><div class="ans" data-i18n="a5">Pay the setup with a card, or with cash, Zelle, Venmo or Cash App. Your monthly fee can go on card autopay.</div></details>
-      <details class="faq"><summary data-i18n="q6">Do I get my own domain?</summary><div class="ans" data-i18n="a6">Pro and Premium include your own .com. Starter runs on our domain.</div></details>
-      <details class="faq"><summary data-i18n="q7">What happens if I cancel?</summary><div class="ans" data-i18n="a7">Your site goes offline at the end of the month you've paid for. There are no cancellation fees.</div></details>
+      <details class="faq"><summary data-i18n="q5">How do I pay?</summary><div class="ans" data-i18n="a5">Pay the setup with a card, or with cash, Zelle, Venmo, or Cash App. Your monthly fee can go on card autopay.</div></details>
+      <details class="faq"><summary data-i18n="q6">Do I get my own domain?</summary><div class="ans" data-i18n="a6">Yes. Every plan includes your own .com domain.</div></details>
+      <details class="faq"><summary data-i18n="q7">What happens if I cancel?</summary><div class="ans" data-i18n="a7">Starter: the site comes down at the end of the month you've paid for.
+Pro and Premium: you keep the site. We just stop making updates.
+No cancellation fees either way.</div></details>
     </div>
   </div>
 </section>
 
 <section class="final" id="call">
   <div class="wrap">
-    <h2><span data-i18n="form_h_a">Let's talk about</span> <span class="gold-text" data-i18n="form_h_b">your site</span></h2>
-    <p class="sub-line" data-i18n="form_sub">Pick a time and I'll reach out. No random calls.</p>
+    <h2><span data-i18n="form_h_a">Have questions?</span></h2>
+    <p class="sub-line" data-i18n="form_sub">Send us a message. We'll text or email you back.</p>
     <div class="call-card">
       <form id="callForm" novalidate>
         <div class="field" id="f-name">
@@ -1074,30 +1083,26 @@
           <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required>
           <span class="err" id="e-phone" role="alert" data-i18n="err_phone">Please add a phone number I can reach you at.</span>
         </div>
-        <div class="row2">
-          <fieldset class="field">
-            <legend data-i18n="l_prefer">Best way to reach you</legend>
-            <div class="seg">
-              <input type="radio" name="prefer" id="p-call" value="Call" checked><label for="p-call" data-i18n="opt_call">Call</label>
-              <input type="radio" name="prefer" id="p-text" value="Text"><label for="p-text" data-i18n="opt_text">Text</label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="time" data-i18n="l_time">Best time</label>
-            <select id="time" name="time">
-              <option value="Morning" data-i18n="t_morning">Morning</option>
-              <option value="Afternoon" selected data-i18n="t_afternoon">Afternoon</option>
-              <option value="Evening" data-i18n="t_evening">Evening</option>
-            </select>
-          </div>
+        <div class="field" id="f-email">
+          <label for="email" data-i18n="l_email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" data-i18n-ph="ph_email" required>
+          <span class="err" id="e-email" role="alert" data-i18n="err_email">Please add an email we can reach you at.</span>
         </div>
+        <div class="field">
+          <label for="message"><span data-i18n="l_message">Message</span> <span class="opt" data-i18n="optional">(optional)</span></label>
+          <textarea id="message" name="message" rows="4" placeholder="How can we help?" data-i18n-ph="ph_message"></textarea>
+        </div>
+        <label class="check" for="preferCall">
+          <input type="checkbox" id="preferCall" name="preferCall">
+          <span data-i18n="l_prefer_call">Prefer a call?</span>
+        </label>
         <p class="chosen-plan" id="chosenPlan" hidden><span data-i18n="sms_plan">Plan</span>: <span id="chosenPlanName"></span></p>
-        <button type="submit" class="btn btn-gold btn-lg" data-i18n="submit">Get my site</button>
+        <button type="submit" class="btn btn-gold btn-lg" data-i18n="submit">Send message</button>
       </form>
       <div class="thanks" id="thanks" hidden tabindex="-1">
         <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h3 id="thanks-h">Thanks! I'll reach out.</h3>
-        <p id="thanks-p">I'll contact you at the time you picked.</p>
+        <h3 id="thanks-h">Thanks! We'll get back to you.</h3>
+        <p id="thanks-p">We'll text or email you back.</p>
         <p id="thanks-extra" hidden><span data-i18n="thanks_extra_a">If your messages app didn't open,</span> <a id="sms-again" href="#" data-i18n="thanks_extra_b">tap here to send the text</a>.</p>
       </div>
     </div>
@@ -1115,7 +1120,7 @@
       title: "AGT Sites | Booking Websites for Detailers",
       brand_aria: "AGT Sites, back to top", nav_aria: "Main", lang_aria: "Language", lang_switch: "Switch to Spanish",
       nav_pricing: "Pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
-      cta: "Sign up", submit: "Get my site",
+      cta: "Sign up", submit: "Send message",
       step_word: "Step",
       dots_plans_aria: "Pricing plans", dots_steps_aria: "How it works steps",
       dot_starter: "Show Starter plan", dot_pro: "Show Pro plan", dot_premium: "Show Premium plan",
@@ -1134,7 +1139,7 @@
       cap_a: "A real site we built.", cap_b: "Tap to try it live", try_live: "Try the live demo",
       pricing_h: "Choose a plan that fits your business", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
       price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
-      pl_s1: "Your site on our domain", pl_s2: "Booking form", pl_s3: "Email lead alerts", pl_s4: "2 pages", pl_s5: "2 change requests/month", pl_s6: "Site comes down if you cancel",
+      pl_s1: "Your own .com domain", pl_s2: "Booking form", pl_s3: "Email lead alerts", pl_s4: "2 pages", pl_s5: "2 change requests/month", pl_s6: "Site comes down if you cancel",
       pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Email + text lead alerts", pl_p4: "4 pages", pl_p5: "Full before/after gallery", pl_p6: "Review request text", pl_p7: "4 change requests/month", pl_p8: "You keep the site if you cancel",
       pl_x1: "Everything in Pro", pl_x2: "6 pages", pl_x3: "6 change requests/month", pl_x4: "Priority changes", pl_x5: "2 van QR decals included", pl_x6: "Digital business card with smart QR", pl_x7: "You keep the site if you cancel",
       note_plan: "Month to month. Cancel anytime. Or pay yearly and get 2 months free.",
@@ -1144,50 +1149,54 @@
       note_decals: "Decals are included only on Premium (available as add-on on others if needed)",
       note_alerts: "Email alerts on Starter. Email + text on Pro and Premium.",
       how_h: "3 steps to your website",
-      step1: "Send me your packages and prices", step2: "I build and host your site", step3: "Customers book and you get a text alert",
-      step1_desc: "Text me your services, prices and a few photos. Takes 5 minutes.",
-      step2_desc: "I build your site and send you a preview link to approve.",
-      step3_desc: "You get a text the second someone books, with their name, car and time.",
+      step1: "Send your packages and prices", step2: "We build and host your site", step3: "Customers book and you get an alert",
+      step1_desc: "Text or email your services, prices, and a few photos. Takes about 5 minutes.",
+      step2_desc: "We build your site and send you a preview link to approve.",
+      step3_desc: "You get a text or email the second someone books, with their name, car, and time.",
       feat_k: "What you get", feat_h: "Everything a mobile detailer needs to take bookings",
       feat1: "Online booking with live price estimate", feat2: "Blocks already-booked times", feat3: "Instant text alert for every booking",
       feat4: "Custom QR code", feat5: "Before and after gallery", feat6: "Call and text buttons",
       feat1_desc: "Customers pick a service and see the price instantly.",
       feat2_desc: "No double bookings. Taken slots disappear automatically.",
-      feat3_desc: "Your phone buzzes the moment someone books.",
+      feat3_desc: "You get a text or email the moment someone books.",
       feat4_desc: "Put it on your van, cards, or flyers.",
       feat5_desc: "Show off your best work and win trust.",
       feat6_desc: "One tap to reach you from any phone.",
-      faq_h: "Questions? Quick answers",
-      q1: "How long does it take to get my site?", a1: "Usually within a week. Once I have your packages, prices and photos, it only takes a few days.",
-      q2: "Do I need to know anything about tech?", a2: "Nope. It's done for you. I build it, host it and keep it running. You just send me your info.",
-      q3: "Can I change my prices, services or photos?", a3: "Yes. Just text AGT and I'll update it for you. How many changes you get each month depends on your plan, listed above.",
+      faq_h: "FAQ",
+      q1: "How long does it take to get my site?", a1: "Usually within a week. Once we have your packages, prices, and photos, it only takes a few days.",
+      q2: "Do I need to know anything about tech?", a2: "No. We build it, host it, and keep it running. You just send us your info.",
+      q3: "Can I change my prices, services, or photos?", a3: "Yes. Just text or email us and we'll update it. How many changes you get each month depends on your plan.",
       q4: "Is there a contract?", a4: "No. It's month to month and you can cancel anytime.",
-      q5: "How do I pay?", a5: "Pay the setup with a card, or with cash, Zelle, Venmo or Cash App. Your monthly fee can go on card autopay.",
-      q6: "Do I get my own domain?", a6: "Pro and Premium include your own .com. Starter runs on our domain.",
-      q7: "What happens if I cancel?", a7: "Your site goes offline at the end of the month you've paid for. There are no cancellation fees.",
-      form_h_a: "Let's talk about", form_h_b: "your site",
-      form_sub: "Pick a time and I'll reach out. No random calls.",
+      q5: "How do I pay?", a5: "Pay the setup with a card, or with cash, Zelle, Venmo, or Cash App. Your monthly fee can go on card autopay.",
+      q6: "Do I get my own domain?", a6: "Yes. Every plan includes your own .com domain.",
+      q7: "What happens if I cancel?", a7: "Starter: the site comes down at the end of the month you've paid for.\nPro and Premium: you keep the site. We just stop making updates.\nNo cancellation fees either way.",
+      form_h_a: "Have questions?", form_h_b: "your site",
+      form_sub: "Send us a message. We'll text or email you back.",
       l_name: "Name", ph_name: "Your name", err_name: "Please add your name so I know who to ask for.",
       l_business: "Business name", optional: "(optional)", ph_business: "Your detailing business",
       l_phone: "Phone", err_phone: "Please add a phone number I can reach you at.",
+      l_email: "Email", ph_email: "you@example.com", err_email: "Please add an email we can reach you at.",
+      l_message: "Message", ph_message: "How can we help?", l_prefer_call: "Prefer a call?",
       l_prefer: "Best way to reach you", opt_call: "Call", opt_text: "Text",
       l_time: "Best time", t_morning: "Morning", t_afternoon: "Afternoon", t_evening: "Evening",
       thanks_sms_h: "One last step: send the text",
-      thanks_sms_p: "Your message to AGT is ready in your messages app. Hit send and I'll reach out at the time you picked.",
+      thanks_sms_p: "Your message to AGT is ready in your messages app. Hit send and we'll text or email you back.",
+      thanks_call: "Prefers a call.",
       thanks_extra_a: "If your messages app didn't open,", thanks_extra_b: "tap here to send the text",
-      thanks_ok_h: "Thanks, {name}! I'll reach out.",
-      thanks_ok_p: "I'll {prefer} you this {time} at {phone}.",
+      thanks_ok_h: "Thanks, {name}! We'll get back to you.",
+      thanks_ok_p: "We'll text or email you back at {phone} or {email}.",
       prefer_call: "call", prefer_text: "text",
       tw_morning: "morning", tw_afternoon: "afternoon", tw_evening: "evening",
       img_alt: "Screenshot of a detailer's booking website built by AGT Sites",
       alt_a: "Rather text?", alt_b: "Text AGT",
-      sms_intro: "Hi AGT, I'd like a call about a website.", sms_name: "Name", sms_business: "Business", sms_phone: "Phone", sms_prefer: "Prefer"
+      sms_intro: "Hi AGT, I have a question about a website.", sms_name: "Name", sms_business: "Business", sms_phone: "Phone", sms_prefer: "Prefer",
+      sms_email: "Email", sms_message: "Message", sms_call: "Prefers a call"
     },
     es: {
       title: "AGT Sites | Sitios web con reservas para detailers",
       brand_aria: "AGT Sites, volver arriba", nav_aria: "Principal", lang_aria: "Idioma", lang_switch: "Cambiar a inglés",
       nav_pricing: "Precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
-      cta: "Regístrate", submit: "Quiero mi sitio",
+      cta: "Regístrate", submit: "Enviar mensaje",
       step_word: "Paso",
       dots_plans_aria: "Planes y precios", dots_steps_aria: "Pasos de cómo funciona",
       dot_starter: "Ver plan Starter", dot_pro: "Ver plan Pro", dot_premium: "Ver plan Premium",
@@ -1206,7 +1215,7 @@
       cap_a: "Un sitio real que hicimos.", cap_b: "Tócalo para probarlo en vivo", try_live: "Pruébalo en vivo",
       pricing_h: "Elige un plan que se adapte a tu negocio", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular", best_value: "Mejor valor",
       price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
-      pl_s1: "Tu sitio en nuestro dominio", pl_s2: "Formulario de reservas", pl_s3: "Alertas de clientes por email", pl_s4: "2 páginas", pl_s5: "2 cambios al mes", pl_s6: "El sitio se da de baja si cancelas",
+      pl_s1: "Tu propio dominio .com", pl_s2: "Formulario de reservas", pl_s3: "Alertas de clientes por email", pl_s4: "2 páginas", pl_s5: "2 cambios al mes", pl_s6: "El sitio se da de baja si cancelas",
       pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Alertas de clientes por email + texto", pl_p4: "4 páginas", pl_p5: "Galería completa de antes y después", pl_p6: "Mensaje de texto para pedir reseñas", pl_p7: "4 cambios al mes", pl_p8: "Te quedas con el sitio si cancelas",
       pl_x1: "Todo lo de Pro", pl_x2: "6 páginas", pl_x3: "6 cambios al mes", pl_x4: "Cambios prioritarios", pl_x5: "2 calcomanías QR para tu van incluidas", pl_x6: "Tarjeta de presentación digital con QR inteligente", pl_x7: "Te quedas con el sitio si cancelas",
       note_plan: "Mes a mes. Cancela cuando quieras. O paga por año y llévate 2 meses gratis.",
@@ -1216,44 +1225,48 @@
       note_decals: "Las calcomanías solo vienen incluidas en Premium (disponibles como extra en los otros planes si las necesitas)",
       note_alerts: "Alertas por email en Starter. Email + texto en Pro y Premium.",
       how_h: "3 pasos para tu sitio web",
-      step1: "Mándame tus paquetes y precios", step2: "Yo creo y hospedo tu sitio", step3: "Tus clientes reservan y te llega un texto",
-      step1_desc: "Mándame tus servicios, precios y unas fotos. Toma 5 minutos.",
-      step2_desc: "Hago tu sitio y te mando un enlace para que lo apruebes.",
-      step3_desc: "Te llega un texto en cuanto alguien reserva, con su nombre, carro y hora.",
+      step1: "Mándanos tus paquetes y precios", step2: "Creamos y hospedamos tu sitio", step3: "Tus clientes reservan y te llega una alerta",
+      step1_desc: "Mándanos por texto o email tus servicios, precios y unas fotos. Toma unos 5 minutos.",
+      step2_desc: "Creamos tu sitio y te mandamos un enlace de vista previa para que lo apruebes.",
+      step3_desc: "Te llega un texto o email en cuanto alguien reserva, con su nombre, carro y hora.",
       feat_k: "Qué incluye", feat_h: "Todo lo que un detailer móvil necesita para recibir reservas",
       feat1: "Reservas en línea con precio estimado al momento", feat2: "Bloquea los horarios ya reservados", feat3: "Alerta por texto al instante con cada reserva",
       feat4: "Código QR personalizado", feat5: "Galería de antes y después", feat6: "Botones para llamar y mandar texto",
       feat1_desc: "Tus clientes eligen un servicio y ven el precio al instante.",
       feat2_desc: "Sin reservas dobles. Los horarios ocupados desaparecen solos.",
-      feat3_desc: "Tu teléfono suena en cuanto alguien reserva.",
+      feat3_desc: "Recibes un texto o email en cuanto alguien reserva.",
       feat4_desc: "Ponlo en tu van, tus tarjetas o tus volantes.",
       feat5_desc: "Muestra tus mejores trabajos y gana la confianza de tus clientes.",
       feat6_desc: "Con un toque te contactan desde cualquier teléfono.",
-      faq_h: "¿Preguntas? Respuestas rápidas",
-      q1: "¿Cuánto tarda en estar listo mi sitio?", a1: "Normalmente en menos de una semana. Cuando ya tengo tus paquetes, precios y fotos, solo toma unos días.",
-      q2: "¿Necesito saber de tecnología?", a2: "Para nada. Yo me encargo de todo. Lo creo, lo hospedo y lo mantengo funcionando. Tú solo me mandas tu información.",
-      q3: "¿Puedo cambiar mis precios, servicios o fotos?", a3: "Sí. Solo mándale un texto a AGT y yo lo actualizo. Cuántos cambios tienes al mes depende de tu plan, que está arriba.",
+      faq_h: "FAQ",
+      q1: "¿Cuánto tarda en estar listo mi sitio?", a1: "Normalmente en menos de una semana. Cuando ya tenemos tus paquetes, precios y fotos, solo toma unos días.",
+      q2: "¿Necesito saber de tecnología?", a2: "No. Nosotros lo creamos, lo hospedamos y lo mantenemos funcionando. Tú solo nos mandas tu información.",
+      q3: "¿Puedo cambiar mis precios, servicios o fotos?", a3: "Sí. Solo mándanos un texto o un email y lo actualizamos. Cuántos cambios tienes al mes depende de tu plan.",
       q4: "¿Hay contrato?", a4: "No. Es mes a mes y puedes cancelar cuando quieras.",
       q5: "¿Cómo pago?", a5: "La instalación la pagas con tarjeta, o en efectivo, Zelle, Venmo o Cash App. La mensualidad puede cobrarse automáticamente a tu tarjeta.",
-      q6: "¿Tengo mi propio dominio?", a6: "Pro y Premium incluyen tu propio .com. Starter va en nuestro dominio.",
-      q7: "¿Qué pasa si cancelo?", a7: "Tu sitio se apaga al terminar el mes que ya pagaste. No hay cargos por cancelar.",
-      form_h_a: "Hablemos de", form_h_b: "tu sitio",
-      form_sub: "Escoge un horario y yo te contacto. Nada de llamadas de sorpresa.",
+      q6: "¿Tengo mi propio dominio?", a6: "Sí. Todos los planes incluyen tu propio dominio .com.",
+      q7: "¿Qué pasa si cancelo?", a7: "Starter: el sitio se da de baja al terminar el mes que ya pagaste.\nPro y Premium: te quedas con el sitio. Solo dejamos de hacer actualizaciones.\nNo hay cargos por cancelar en ningún caso.",
+      form_h_a: "¿Tienes preguntas?", form_h_b: "tu sitio",
+      form_sub: "Mándanos un mensaje. Te respondemos por texto o email.",
       l_name: "Nombre", ph_name: "Tu nombre", err_name: "Por favor escribe tu nombre para saber a quién buscar.",
       l_business: "Nombre del negocio", optional: "(opcional)", ph_business: "Tu negocio de detailing",
-      l_phone: "Teléfono", err_phone: "Por favor escribe un número de teléfono donde pueda contactarte.",
+      l_phone: "Teléfono", err_phone: "Por favor escribe un número de teléfono donde podamos contactarte.",
+      l_email: "Email", ph_email: "tuemail@ejemplo.com", err_email: "Por favor escribe un email donde podamos contactarte.",
+      l_message: "Mensaje", ph_message: "¿En qué te podemos ayudar?", l_prefer_call: "¿Prefieres una llamada?",
       l_prefer: "¿Cómo te contacto?", opt_call: "Llamada", opt_text: "Texto",
       l_time: "Mejor horario", t_morning: "Mañana", t_afternoon: "Tarde", t_evening: "Noche",
       thanks_sms_h: "Un último paso: manda el texto",
-      thanks_sms_p: "Tu mensaje para AGT ya está listo en tu app de mensajes. Dale enviar y te contacto en el horario que escogiste.",
+      thanks_sms_p: "Tu mensaje para AGT ya está listo en tu app de mensajes. Dale enviar y te respondemos por texto o email.",
+      thanks_call: "Prefiere una llamada.",
       thanks_extra_a: "Si no se abrió tu app de mensajes,", thanks_extra_b: "toca aquí para mandar el texto",
-      thanks_ok_h: "¡Gracias, {name}! Te contacto pronto.",
-      thanks_ok_p: "Te contacto por {prefer} durante {time} al {phone}.",
+      thanks_ok_h: "¡Gracias, {name}! Te responderemos pronto.",
+      thanks_ok_p: "Te respondemos por texto o email al {phone} o a {email}.",
       prefer_call: "llamada", prefer_text: "texto",
       tw_morning: "la mañana", tw_afternoon: "la tarde", tw_evening: "la noche",
       img_alt: "Captura de un sitio de reservas para detailers hecho por AGT Sites",
       alt_a: "¿Prefieres mandar texto?", alt_b: "Escríbele a AGT",
-      sms_intro: "Hola AGT, me gustaría una llamada sobre un sitio web.", sms_name: "Nombre", sms_business: "Negocio", sms_phone: "Teléfono", sms_prefer: "Prefiero"
+      sms_intro: "Hola AGT, tengo una pregunta sobre un sitio web.", sms_name: "Nombre", sms_business: "Negocio", sms_phone: "Teléfono", sms_prefer: "Prefiero",
+      sms_email: "Email", sms_message: "Mensaje", sms_call: "Prefiere una llamada"
     }
   };
 
@@ -1404,7 +1417,10 @@
     let body = t("sms_intro") + " " + t("sms_name") + ": " + d.name + ".";
     if (d.business) body += " " + t("sms_business") + ": " + d.business + ".";
     if (d.plan) body += " " + t("sms_plan") + ": " + d.plan + ".";
-    body += " " + t("sms_phone") + ": " + d.phone + ". " + t("sms_prefer") + ": " + t(d.prefer === "Text" ? "opt_text" : "opt_call") + ", " + t("t_" + d.time.toLowerCase()) + ".";
+    body += " " + t("sms_phone") + ": " + d.phone + ". " + t("sms_email") + ": " + d.email + ".";
+    if (d.message) body += " " + t("sms_message") + ": " + d.message;
+    if (d.message && !/[.!?]$/.test(d.message)) body += ".";
+    if (d.preferCall) body += " " + t("sms_call") + ".";
     return "sms:" + AGT_PHONE + "?&body=" + encodeURIComponent(body);
   }
 
@@ -1427,12 +1443,11 @@
       $("sms-again").href = lastThanks.smsHref;
     } else {
       $("thanks-h").textContent = t("thanks_ok_h").replace("{name}", d.name.split(" ")[0]);
-      const tk = d.time.toLowerCase();
       $("thanks-p").textContent = t("thanks_ok_p")
-        .replace("{prefer}", t(d.prefer === "Text" ? "prefer_text" : "prefer_call"))
-        .replace("{time}", t("tw_" + tk))
-        .replace("{phone}", d.phone);
+        .replace("{phone}", d.phone)
+        .replace("{email}", d.email);
     }
+    if (d.preferCall) $("thanks-p").textContent += " " + t("thanks_call");
   }
 
   form.addEventListener("submit", function (e) {
@@ -1441,16 +1456,20 @@
       name: form.name.value.trim(),
       business: form.business.value.trim(),
       phone: form.phone.value.trim(),
-      prefer: form.prefer.value,
-      time: form.time.value,
+      email: form.email.value.trim(),
+      message: form.message.value.trim(),
+      preferCall: form.preferCall.checked,
       plan: chosenPlan
     };
     const nameOk = d.name.length > 0;
     const phoneOk = d.phone.replace(/\D/g, "").length >= 10;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
     setBad("f-name", !nameOk);
     setBad("f-phone", !phoneOk);
+    setBad("f-email", !emailOk);
     if (!nameOk) { form.name.focus(); return; }
     if (!phoneOk) { form.phone.focus(); return; }
+    if (!emailOk) { form.email.focus(); return; }
 
     if (FORM_ENDPOINT) {
       d.submittedAt = new Date().toISOString();
@@ -1473,7 +1492,7 @@
     }
   });
 
-  ["name", "phone"].forEach(function (k) {
+  ["name", "phone", "email"].forEach(function (k) {
     form[k].addEventListener("input", function () { setBad("f-" + k, false); });
   });
 
