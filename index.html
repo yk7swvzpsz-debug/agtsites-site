@@ -1151,13 +1151,17 @@
     }
   };
 
-  // ===== Page text from the Google Sheet "AGT Sites - Page Text" (tab "Text": key | Section | English | Spanish) =====
-  // The built-in text above always renders first. The sheet then overrides any non-empty cell for the current language.
-  // If the sheet can't be read (offline, not shared, blocked), the built-in text simply stays.
+  // ===== Page text from the Google Sheet "AGT Sites - Page Text" =====
+  // The text lives in several tabs (one per part of the page). Each tab has columns: key | What it is | English | Spanish.
+  // The built-in text above always renders first. Every tab is fetched in parallel and merged by key; non-empty cells
+  // override the built-in text for the current language. A tab that can't be read only falls back for its own keys.
   const SHEET_ID = "1FEeK6STmJYsC_nTRvt90fM5H82jReeTU0KperOJgBJQ";
-  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=Text";
-  const SHEET_CACHE_KEY = "agtSheetText:" + SHEET_ID;
+  const SHEET_TABS = ["Header, Hero & Demos", "Pricing", "Features & Steps", "FAQ", "Form & Messages", "Advanced (don't need to touch)"];
+  const SHEET_CACHE_KEY = "agtSheetTabs:" + SHEET_ID;
   const I18N_BASE = JSON.parse(JSON.stringify(I18N));     // untouched built-in copy
+  function sheetTabURL(name) {
+    return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(name);
+  }
 
   // Small, correct CSV parser: quoted fields, "" escapes, commas and newlines inside quotes, CRLF/LF.
   function parseCSV(text) {
@@ -1179,12 +1183,13 @@
     return rows;
   }
 
-  // Turn CSV text into {en:{key:text}, es:{key:text}}; returns null if it doesn't look like our sheet.
+  // Turn one tab's CSV text into {en:{key:text}, es:{key:text}}; returns null if it doesn't look like a text tab.
   function sheetOverrides(csv) {
     const rows = parseCSV(csv);
     if (!rows.length) return null;
     const head = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
-    const ik = head.indexOf("key"), ie = head.indexOf("english"), is = head.indexOf("spanish");
+    const ik = head.findIndex(function (h) { return h === "key" || h.indexOf("key ") === 0; });   // "key" or "key (don't edit)"
+    const ie = head.indexOf("english"), is = head.indexOf("spanish");
     if (ik < 0 || ie < 0 || is < 0) return null;
     const out = { en: {}, es: {} };
     for (let r = 1; r < rows.length; r++) {
@@ -1197,17 +1202,30 @@
     return out;
   }
 
+  // Last good CSV of each tab, by tab name.
+  let sheetTabs = {};
+  try {
+    const c = JSON.parse(localStorage.getItem(SHEET_CACHE_KEY) || "null");
+    if (c && typeof c === "object") sheetTabs = c;
+  } catch (e) {}
+
   let sheetSig = "";
-  function useSheetCSV(csv, save) {
-    let ov = null;
-    try { ov = sheetOverrides(csv); } catch (e) { ov = null; }
-    if (!ov) return false;
-    const sig = JSON.stringify(ov);
-    if (sig === sheetSig) return true;                       // nothing changed, no re-render
+  function applySheetTabs() {
+    const merged = { en: {}, es: {} };
+    SHEET_TABS.forEach(function (name) {
+      const csv = sheetTabs[name];
+      if (typeof csv !== "string") return;
+      let ov = null;
+      try { ov = sheetOverrides(csv); } catch (e) { ov = null; }
+      if (!ov) return;
+      Object.assign(merged.en, ov.en);
+      Object.assign(merged.es, ov.es);
+    });
+    const sig = JSON.stringify(merged);
+    if (sig === sheetSig) return false;                      // nothing changed, no re-render
     sheetSig = sig;
-    I18N.en = Object.assign({}, I18N_BASE.en, ov.en);
-    I18N.es = Object.assign({}, I18N_BASE.es, ov.es);
-    if (save) { try { localStorage.setItem(SHEET_CACHE_KEY, csv); } catch (e) {} }
+    I18N.en = Object.assign({}, I18N_BASE.en, merged.en);
+    I18N.es = Object.assign({}, I18N_BASE.es, merged.es);
     return true;
   }
 
@@ -1215,14 +1233,20 @@
     if (!window.fetch) return;
     const ctl = window.AbortController ? new AbortController() : null;
     const timer = ctl ? setTimeout(function () { ctl.abort(); }, 10000) : null;
-    fetch(SHEET_CSV_URL, { credentials: "omit", signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error("sheet " + r.status); return r.text(); })
-      .then(function (csv) {
-        const before = sheetSig;
-        if (useSheetCSV(csv, true) && sheetSig !== before) applyLang(LANG, false);   // only the text swaps
-      })
-      .catch(function () { /* keep built-in (or last cached) text */ })
-      .then(function () { if (timer) clearTimeout(timer); });
+    let changedCache = false;
+    Promise.all(SHEET_TABS.map(function (name) {
+      return fetch(sheetTabURL(name), { credentials: "omit", signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error("sheet " + r.status); return r.text(); })
+        .then(function (csv) {
+          if (!sheetOverrides(csv)) return;                 // not a text tab (e.g. tab renamed): keep what we had
+          if (sheetTabs[name] !== csv) { sheetTabs[name] = csv; changedCache = true; }
+        })
+        .catch(function () { /* this tab keeps its cached text, or the built-in text */ });
+    })).then(function () {
+      if (timer) clearTimeout(timer);
+      if (changedCache) { try { localStorage.setItem(SHEET_CACHE_KEY, JSON.stringify(sheetTabs)); } catch (e) {} }
+      if (applySheetTabs()) applyLang(LANG, false);          // only the text swaps
+    });
   }
 
   let LANG = "en";
@@ -1250,7 +1274,7 @@
     try { saved = localStorage.getItem("agtLang"); } catch (e) {}
     const auto = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
     // last sheet text seen on this device (so repeat visits don't flash the old wording), then built-in as the base
-    try { const cached = localStorage.getItem(SHEET_CACHE_KEY); if (cached) useSheetCSV(cached, false); } catch (e) {}
+    applySheetTabs();   // last sheet text seen on this device (so repeat visits don't flash the old wording)
     applyLang(saved || auto, false);
     loadSheetText();
     const lt = document.getElementById("langToggle");
