@@ -824,6 +824,10 @@
   .stage-cap a.try-pill:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);text-decoration:none}
   .try-pill .try-dot{width:6px;height:6px;border-radius:50%;background:#FF3B30;flex:none;box-shadow:0 0 6px rgba(255,59,48,.55)}
   @media (prefers-reduced-motion:reduce){ .stage-cap a.try-pill{transition:none} }
+  /* v45: all three plan "Choose" buttons share one ice-blue style (card tier accents and badges unchanged) */
+  .plans .plan .btn,.plans .plan.premium .btn-outline{background:#8FD3FF;color:#0A0A0B;border:1px solid #8FD3FF;
+    box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .2s ease,border-color .2s ease}
+  .plans .plan .btn:hover,.plans .plan.premium .btn-outline:hover{background:#AEE0FF;border-color:#AEE0FF;filter:none}
 </style>
 </head>
 <body>
