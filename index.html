@@ -792,6 +792,15 @@
   @media (prefers-reduced-motion:reduce){
     .steps.sweep .step .step-sweep::before,.steps.sweep .step .step-sweep::after{animation:none;opacity:0}
   }
+
+  /* ===== v35: pricing plans update ===== */
+  .plan li.own-off svg{color:rgba(255,255,255,.38)}
+  .plan li.own-off span{color:rgba(255,255,255,.66)}
+  .plan-notes{max-width:760px;margin:30px auto 0;padding:16px 22px;border:1px solid rgba(255,255,255,.10);border-radius:18px;
+    background:rgba(255,255,255,.025);color:rgba(255,255,255,.62);font-size:14.5px;line-height:1.55;text-align:left}
+  .plan-notes p+p{margin-top:7px}
+  .plan-notes + .plan-note{margin-top:26px}
+  @media (max-width:600px){ .plan-notes{margin-top:24px;padding:14px 16px;font-size:13.5px} }
 </style>
 </head>
 <body>
@@ -882,9 +891,11 @@
         <hr>
         <ul>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s1">Your site on our domain</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s2">Booking + text alerts</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Custom QR code</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">1 change request/month</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s2">Booking form</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Email lead alerts</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s5">2 change requests/month</span></li>
+          <li class="own-off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span data-i18n="pl_s6">Site comes down if you cancel</span></li>
         </ul>
         <a class="btn btn-outline" href="#call" data-plan="Starter" data-i18n="choose_starter">Choose Starter</a>
       </div>
@@ -892,15 +903,18 @@
       <div class="plan pro">
         <div class="badge" data-i18n="popular">Most popular</div>
         <div class="plan-name">Pro</div>
-        <div class="price"><span class="amt gold-text" data-i18n="price_pro">$49</span><span class="per" data-i18n="per_mo">/mo</span></div>
-        <div class="setup">+ <b data-i18n="setup_pro">$349</b> <span data-i18n="setup">one-time setup</span></div>
+        <div class="price"><span class="amt gold-text" data-i18n="price_pro">$39</span><span class="per" data-i18n="per_mo">/mo</span></div>
+        <div class="setup">+ <b data-i18n="setup_pro">$499</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
           <li class="lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p1">Everything in Starter</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p2">Your own .com domain</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p3">Before and after gallery setup</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">Monthly visitor report</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">3 change requests/month</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p3">Email + text lead alerts</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">4 pages</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">Full before/after gallery</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p6">Review request text</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p7">4 change requests/month</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p8">You keep the site if you cancel</span></li>
         </ul>
         <a class="btn btn-gold" href="#call" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
       </div>
@@ -909,13 +923,17 @@
         <div class="badge badge-gold" data-i18n="best_value">Best value</div>
         <span class="sheen" aria-hidden="true"></span>
         <div class="plan-name"><svg class="pdiamond" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 11.4 6 6 11.4.6 6Z" fill="currentColor"/></svg>Premium</div>
-        <div class="price"><span class="amt" data-i18n="price_premium">$79</span><span class="per" data-i18n="per_mo">/mo</span></div>
-        <div class="setup">+ <b data-i18n="setup_premium">$549</b> <span data-i18n="setup">one-time setup</span></div>
+        <div class="price"><span class="amt" data-i18n="price_premium">$49</span><span class="per" data-i18n="per_mo">/mo</span></div>
+        <div class="setup">+ <b data-i18n="setup_premium">$799</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
           <li class="lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x1">Everything in Pro</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x2">2 van QR decals</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x3">Digital business card with smart QR</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x2">6 pages</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x3">6 change requests/month</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x4">Priority changes</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x5">2 van QR decals included</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x6">Digital business card with smart QR</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x7">You keep the site if you cancel</span></li>
         </ul>
         <a class="btn btn-outline" href="#call" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
       </div>
@@ -924,6 +942,12 @@
       <button type="button" class="cdot" aria-label="Show Starter plan" data-i18n-aria="dot_starter"><span></span></button>
       <button type="button" class="cdot" aria-label="Show Pro plan" data-i18n-aria="dot_pro"><span></span></button>
       <button type="button" class="cdot" aria-label="Show Premium plan" data-i18n-aria="dot_premium"><span></span></button>
+    </div>
+    <div class="plan-notes">
+      <p data-i18n="note_changes">Changes = simple updates (prices, add/remove service, photos, text)</p>
+      <p data-i18n="note_ownership">Ownership: Starter site is removed on cancel; Pro and Premium keep the site</p>
+      <p data-i18n="note_decals">Decals are included only on Premium (available as add-on on others if needed)</p>
+      <p data-i18n="note_alerts">Lead alerts: email only on Starter, email + text on Pro and Premium</p>
     </div>
     <p class="plan-note" data-i18n="note_plan">Month to month, cancel anytime. Or pay yearly and get 2 months free.</p>
     <p class="plan-note" data-i18n="note4">Pay by card, or with cash, Zelle, Venmo or Cash App.</p>
@@ -1099,12 +1123,16 @@
       browser_aria: "Open the live demo site, agtdetail.com",
       cap_a: "A real site we built.", cap_b: "Tap to try it live",
       pricing_h: "Simple plans, no surprises", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
-      price_starter: "$29", setup_starter: "$199", price_pro: "$49", setup_pro: "$349", price_premium: "$79", setup_premium: "$549",
-      pl_s1: "Your site on our domain", pl_s2: "Booking + text alerts", pl_s3: "Custom QR code", pl_s4: "1 change request/month",
-      pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Before and after gallery setup", pl_p4: "Monthly visitor report", pl_p5: "3 change requests/month",
-      pl_x1: "Everything in Pro", pl_x2: "2 van QR decals", pl_x3: "Digital business card with smart QR",
+      price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
+      pl_s1: "Your site on our domain", pl_s2: "Booking form", pl_s3: "Email lead alerts", pl_s4: "2 pages", pl_s5: "2 change requests/month", pl_s6: "Site comes down if you cancel",
+      pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Email + text lead alerts", pl_p4: "4 pages", pl_p5: "Full before/after gallery", pl_p6: "Review request text", pl_p7: "4 change requests/month", pl_p8: "You keep the site if you cancel",
+      pl_x1: "Everything in Pro", pl_x2: "6 pages", pl_x3: "6 change requests/month", pl_x4: "Priority changes", pl_x5: "2 van QR decals included", pl_x6: "Digital business card with smart QR", pl_x7: "You keep the site if you cancel",
       note_plan: "Month to month, cancel anytime. Or pay yearly and get 2 months free.",
       note4: "Pay by card, or with cash, Zelle, Venmo or Cash App.",
+      note_changes: "Changes = simple updates (prices, add/remove service, photos, text)",
+      note_ownership: "Ownership: Starter site is removed on cancel; Pro and Premium keep the site",
+      note_decals: "Decals are included only on Premium (available as add-on on others if needed)",
+      note_alerts: "Lead alerts: email only on Starter, email + text on Pro and Premium",
       how_h: "Three steps to your own booking site",
       step1: "Send me your packages and prices", step2: "I build and host your site", step3: "Customers book and you get a text alert",
       step1_desc: "Text me your services, prices and a few photos. Takes 5 minutes.",
@@ -1167,12 +1195,16 @@
       browser_aria: "Abrir el sitio demo en vivo, agtdetail.com",
       cap_a: "Un sitio real que hicimos.", cap_b: "Tócalo para probarlo en vivo",
       pricing_h: "Planes claros, sin sorpresas", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular", best_value: "Mejor valor",
-      price_starter: "$29", setup_starter: "$199", price_pro: "$49", setup_pro: "$349", price_premium: "$79", setup_premium: "$549",
-      pl_s1: "Tu sitio en nuestro dominio", pl_s2: "Reservas + alertas por texto", pl_s3: "Código QR personalizado", pl_s4: "1 cambio al mes",
-      pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Galería de antes y después", pl_p4: "Reporte mensual de visitas", pl_p5: "3 cambios al mes",
-      pl_x1: "Todo lo de Pro", pl_x2: "2 calcomanías QR para tu van", pl_x3: "Tarjeta de presentación digital con QR inteligente",
+      price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
+      pl_s1: "Tu sitio en nuestro dominio", pl_s2: "Formulario de reservas", pl_s3: "Alertas de clientes por email", pl_s4: "2 páginas", pl_s5: "2 cambios al mes", pl_s6: "El sitio se da de baja si cancelas",
+      pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Alertas de clientes por email + texto", pl_p4: "4 páginas", pl_p5: "Galería completa de antes y después", pl_p6: "Mensaje de texto para pedir reseñas", pl_p7: "4 cambios al mes", pl_p8: "Te quedas con el sitio si cancelas",
+      pl_x1: "Todo lo de Pro", pl_x2: "6 páginas", pl_x3: "6 cambios al mes", pl_x4: "Cambios prioritarios", pl_x5: "2 calcomanías QR para tu van incluidas", pl_x6: "Tarjeta de presentación digital con QR inteligente", pl_x7: "Te quedas con el sitio si cancelas",
       note_plan: "Mes a mes, cancela cuando quieras. O paga por año y llévate 2 meses gratis.",
       note4: "Paga con tarjeta, o en efectivo, Zelle, Venmo o Cash App.",
+      note_changes: "Cambios = actualizaciones sencillas (precios, agregar o quitar servicios, fotos, texto)",
+      note_ownership: "Propiedad: el sitio Starter se elimina al cancelar; con Pro y Premium te quedas con el sitio",
+      note_decals: "Las calcomanías solo vienen incluidas en Premium (disponibles como extra en los otros planes si las necesitas)",
+      note_alerts: "Alertas de clientes: solo email en Starter, email + texto en Pro y Premium",
       how_h: "Tres pasos para tener tu propio sitio de reservas",
       step1: "Mándame tus paquetes y precios", step2: "Yo creo y hospedo tu sitio", step3: "Tus clientes reservan y te llega un texto",
       step1_desc: "Mándame tus servicios, precios y unas fotos. Toma 5 minutos.",
