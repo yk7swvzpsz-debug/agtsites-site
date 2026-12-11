@@ -833,6 +833,22 @@
     box-shadow:none;transition:background .2s ease,border-color .2s ease}
   .top-cta.btn-gold:hover,.call-card .btn-gold:hover,.hero-copy .cta-row .btn-gold:hover{background:#AEE0FF;border-color:#AEE0FF;filter:none}
   .top-cta.btn-gold:focus-visible,.call-card .btn-gold:focus-visible,.hero-copy .cta-row .btn-gold:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+  /* v47: subtle 3D look on the rounded-square ice-blue buttons (hero Sign up, Choose buttons, Send message). Header Sign up pill stays flat. */
+  .hero-copy .cta-row .btn-gold,.plans .plan .btn,.plans .plan.premium .btn-outline,.call-card .btn-gold{
+    background:linear-gradient(180deg,#B8E6FF 0%,#8FD3FF 52%,#6CC4F5 100%);color:#0A0A0B;
+    border:1px solid rgba(108,196,245,.9);border-top-color:rgba(220,242,255,.95);border-bottom-color:rgba(58,150,205,.75);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 12px rgba(255,255,255,.28), inset 0 -2px 0 rgba(36,120,175,.30),
+      0 2px 0 rgba(40,125,180,.35), 0 6px 18px rgba(143,211,255,.28), 0 2px 6px rgba(143,211,255,.18);
+    transition:background .2s ease,box-shadow .15s ease,transform .12s ease,filter .2s ease}
+  .hero-copy .cta-row .btn-gold:hover,.plans .plan .btn:hover,.plans .plan.premium .btn-outline:hover,.call-card .btn-gold:hover{
+    background:linear-gradient(180deg,#C8ECFF 0%,#A2DBFF 52%,#7ECCF8 100%);filter:none;
+    border-color:rgba(126,204,248,.95);border-top-color:#E6F5FF;border-bottom-color:rgba(58,150,205,.75);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 14px rgba(255,255,255,.34), inset 0 -2px 0 rgba(36,120,175,.28),
+      0 2px 0 rgba(40,125,180,.35), 0 8px 22px rgba(143,211,255,.38), 0 2px 6px rgba(143,211,255,.22)}
+  .hero-copy .cta-row .btn-gold:active,.plans .plan .btn:active,.plans .plan.premium .btn-outline:active,.call-card .btn-gold:active{transform:translateY(1px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 10px rgba(255,255,255,.22), inset 0 -1px 0 rgba(36,120,175,.26),
+      0 1px 0 rgba(40,125,180,.3), 0 3px 10px rgba(143,211,255,.22)}
+  @media (prefers-reduced-motion:reduce){ .hero-copy .cta-row .btn-gold,.plans .plan .btn,.plans .plan.premium .btn-outline,.call-card .btn-gold{transition:none} .hero-copy .cta-row .btn-gold:active,.plans .plan .btn:active,.plans .plan.premium .btn-outline:active,.call-card .btn-gold:active{transform:none} }
 </style>
 </head>
 <body>
