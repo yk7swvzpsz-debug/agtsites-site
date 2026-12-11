@@ -729,6 +729,37 @@
     .sec{padding:36px 0}
     .final{padding:38px 0 34px}
   }
+
+  /* ===== v32: ice-blue step cards, hero text centered on the demo window, demo glow ===== */
+  /* 1. How it works: ice blue top line, number pill and STEP label */
+  :root{--ice:#8FD3FF}
+  .step::before{background:var(--ice)}
+  .step-kicker{color:rgba(143,211,255,.62)}
+  .step-num{color:var(--ice);border:1px solid rgba(143,211,255,.75);background:rgba(143,211,255,.08);
+    box-shadow:0 0 14px rgba(143,211,255,.32), 0 0 4px rgba(143,211,255,.22)}
+
+  /* 2. Desktop hero: center the text column on the demo window (not the dots/caption below it).
+     The window sits ~54.5px above the middle of the whole stage, so shift the text up by that much. */
+  @media (min-width:1025px){
+    .hero-copy{margin-bottom:109px}
+  }
+
+  /* 3. Soft glow behind the active demo window, in that demo's own color */
+  :root{
+    --glow-og:#C9A227;        /* OG Design: gold */
+    --glow-theme-a:#FF3B1F;   /* Theme A: neon red-orange */
+    --glow-theme-b:#1565D8;   /* Theme B: blue */
+    --glow-strength:.42;      /* 0 = off, higher = stronger */
+  }
+  .cf-glow{position:absolute;left:50%;top:20px;width:var(--cw);height:calc(100% - 60px);
+    transform:translateX(-50%);pointer-events:none;z-index:0}
+  .cf-glow span{position:absolute;inset:-16% -12%;border-radius:50%;opacity:0;
+    filter:blur(38px);transition:opacity .7s ease}
+  .cf-glow .g-og{background:radial-gradient(ellipse at center,var(--glow-og) 0%,transparent 68%)}
+  .cf-glow .g-a{background:radial-gradient(ellipse at center,var(--glow-theme-a) 0%,transparent 68%)}
+  .cf-glow .g-b{background:radial-gradient(ellipse at center,var(--glow-theme-b) 0%,transparent 68%)}
+  .cf-glow[data-theme="og"] .g-og,.cf-glow[data-theme="a"] .g-a,.cf-glow[data-theme="b"] .g-b{opacity:var(--glow-strength)}
+  @media (prefers-reduced-motion:reduce){ .cf-glow span{transition:none} }
 </style>
 </head>
 <body>
@@ -776,6 +807,7 @@
 
     <div class="stage">
       <div class="cflow" id="cflow" role="group" aria-roledescription="carousel" aria-label="Live demo sites" data-i18n-aria="cf_aria" tabindex="0">
+        <div class="cf-glow" id="cfGlow" aria-hidden="true" data-theme="og"><span class="g-og"></span><span class="g-a"></span><span class="g-b"></span></div>
         <div class="cf-sizer" aria-hidden="true"></div>
         <div class="cf-track">
         <a class="cf-card" href="https://yk7swvzpsz-debug.github.io/agtsites-site/demo-2/" target="_blank" rel="noopener" data-cap="cap_demo_a" aria-label="Open Theme A demo" data-i18n-aria="aria_demo_a">
@@ -1520,6 +1552,9 @@
       capText.textContent = t(key);
       capLink.setAttribute("href", cards[active].getAttribute("href"));
       cap.classList.remove("swap");
+      // v32: glow color follows the active demo
+      const glow = document.getElementById("cfGlow");
+      if (glow) glow.setAttribute("data-theme", key === "cap_demo_a" ? "a" : key === "cap_demo_b" ? "b" : "og");
     }
     function goTo(i, user) {
       if (LOOP) i = ((i % N) + N) % N;
