@@ -761,23 +761,36 @@
   .cf-glow[data-theme="og"] .g-og,.cf-glow[data-theme="a"] .g-a,.cf-glow[data-theme="b"] .g-b{opacity:var(--glow-strength)}
   @media (prefers-reduced-motion:reduce){ .cf-glow span{transition:none} }
 
-  /* ===== v33: ice-blue light sweeps along each step card's top line, 01 then 02 then 03, once per time the section comes into view ===== */
-  .step .step-sweep{position:absolute;top:18px;left:30px;right:30px;height:2px;border-radius:2px;overflow:hidden;pointer-events:none}
-  .step .step-sweep::before{content:"";position:absolute;top:-3px;bottom:-3px;left:0;width:38%;
-    background:linear-gradient(90deg,rgba(143,211,255,0) 0%,#8FD3FF 30%,#FFFFFF 50%,#8FD3FF 70%,rgba(143,211,255,0) 100%);
-    box-shadow:0 0 10px rgba(143,211,255,.9);
-    opacity:0;transform:translateX(-110%)}
-  .steps.sweep .step .step-sweep::before{animation:stepSweep .9s cubic-bezier(.45,.05,.35,1) both}
-  .steps.sweep .step:nth-child(2) .step-sweep::before{animation-delay:.35s}
-  .steps.sweep .step:nth-child(3) .step-sweep::before{animation-delay:.7s}
-  @keyframes stepSweep{
-    0%{transform:translateX(-110%);opacity:0}
+  /* ===== v33/v34: ice-blue light beam sweeps along each step card's top line, 01 then 02 then 03, once per time the section comes into view ===== */
+  /* the sweep layer covers the whole card and clips to its rounded shape, so the beam can be taller than the 2px line */
+  .step .step-sweep{position:absolute;inset:0;border-radius:28px;overflow:hidden;pointer-events:none}
+  .step .step-sweep::before{content:"";position:absolute;left:0;top:11px;width:100px;height:16px;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0%,rgba(190,228,255,.8) 14%,rgba(143,211,255,.5) 36%,rgba(143,211,255,.16) 60%,rgba(143,211,255,0) 76%);
+    filter:blur(1.5px) drop-shadow(0 0 6px rgba(143,211,255,.55));
+    opacity:0}
+  /* white-hot core right on the line */
+  .step .step-sweep::after{content:"";position:absolute;left:0;top:18px;width:64px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,255,255,0) 0%,#FFFFFF 50%,rgba(255,255,255,0) 100%);
+    box-shadow:0 0 6px rgba(255,255,255,.8),0 0 12px rgba(143,211,255,.8);
+    opacity:0}
+  .steps.sweep .step .step-sweep::before{animation:stepBeam 2s ease-in-out both}
+  .steps.sweep .step .step-sweep::after{animation:stepCore 2s ease-in-out both}
+  .steps.sweep .step:nth-child(2) .step-sweep::before,.steps.sweep .step:nth-child(2) .step-sweep::after{animation-delay:.6s}
+  .steps.sweep .step:nth-child(3) .step-sweep::before,.steps.sweep .step:nth-child(3) .step-sweep::after{animation-delay:1.2s}
+  @keyframes stepBeam{
+    0%{left:-80px;opacity:0}
     12%{opacity:1}
     88%{opacity:1}
-    100%{transform:translateX(265%);opacity:0}
+    100%{left:calc(100% - 20px);opacity:0}
+  }
+  @keyframes stepCore{
+    0%{left:-62px;opacity:0}
+    12%{opacity:1}
+    88%{opacity:1}
+    100%{left:calc(100% - 2px);opacity:0}
   }
   @media (prefers-reduced-motion:reduce){
-    .steps.sweep .step .step-sweep::before{animation:none;opacity:0}
+    .steps.sweep .step .step-sweep::before,.steps.sweep .step .step-sweep::after{animation:none;opacity:0}
   }
 </style>
 </head>
