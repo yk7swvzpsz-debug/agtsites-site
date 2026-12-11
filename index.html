@@ -749,17 +749,36 @@
     --glow-og:#C9A227;        /* OG Design: gold */
     --glow-theme-a:#FF3B1F;   /* Theme A: neon red-orange */
     --glow-theme-b:#1565D8;   /* Theme B: blue */
-    --glow-strength:.42;      /* 0 = off, higher = stronger */
+    --glow-strength:.8;       /* 0 = off, higher = stronger */
   }
   .cf-glow{position:absolute;left:50%;top:20px;width:var(--cw);height:calc(100% - 60px);
     transform:translateX(-50%);pointer-events:none;z-index:0}
-  .cf-glow span{position:absolute;inset:-16% -12%;border-radius:50%;opacity:0;
-    filter:blur(38px);transition:opacity .7s ease}
+  .cf-glow span{position:absolute;inset:-26% -18%;border-radius:50%;opacity:0;
+    filter:blur(44px);transition:opacity .7s ease}
   .cf-glow .g-og{background:radial-gradient(ellipse at center,var(--glow-og) 0%,transparent 68%)}
   .cf-glow .g-a{background:radial-gradient(ellipse at center,var(--glow-theme-a) 0%,transparent 68%)}
   .cf-glow .g-b{background:radial-gradient(ellipse at center,var(--glow-theme-b) 0%,transparent 68%)}
   .cf-glow[data-theme="og"] .g-og,.cf-glow[data-theme="a"] .g-a,.cf-glow[data-theme="b"] .g-b{opacity:var(--glow-strength)}
   @media (prefers-reduced-motion:reduce){ .cf-glow span{transition:none} }
+
+  /* ===== v33: ice-blue light sweeps along each step card's top line, 01 then 02 then 03, once per time the section comes into view ===== */
+  .step .step-sweep{position:absolute;top:18px;left:30px;right:30px;height:2px;border-radius:2px;overflow:hidden;pointer-events:none}
+  .step .step-sweep::before{content:"";position:absolute;top:-3px;bottom:-3px;left:0;width:38%;
+    background:linear-gradient(90deg,rgba(143,211,255,0) 0%,#8FD3FF 30%,#FFFFFF 50%,#8FD3FF 70%,rgba(143,211,255,0) 100%);
+    box-shadow:0 0 10px rgba(143,211,255,.9);
+    opacity:0;transform:translateX(-110%)}
+  .steps.sweep .step .step-sweep::before{animation:stepSweep .9s cubic-bezier(.45,.05,.35,1) both}
+  .steps.sweep .step:nth-child(2) .step-sweep::before{animation-delay:.35s}
+  .steps.sweep .step:nth-child(3) .step-sweep::before{animation-delay:.7s}
+  @keyframes stepSweep{
+    0%{transform:translateX(-110%);opacity:0}
+    12%{opacity:1}
+    88%{opacity:1}
+    100%{transform:translateX(265%);opacity:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .steps.sweep .step .step-sweep::before{animation:none;opacity:0}
+  }
 </style>
 </head>
 <body>
@@ -1723,6 +1742,37 @@
     window.addEventListener("pageshow", req);   // refresh-to-top / back-forward cache
     window.addEventListener("load", req);
     upd();
+  })();
+</script>
+
+<script>
+  // ===== v33: step line sweep, triggered when the How it works section enters the viewport; replays each time it comes back =====
+  (function () {
+    var sec = document.getElementById("how");
+    var track = document.getElementById("stepsTrack");
+    if (!sec || !track || !("IntersectionObserver" in window)) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    Array.prototype.forEach.call(track.querySelectorAll(".step"), function (st) {
+      var el = document.createElement("span");
+      el.className = "step-sweep";
+      el.setAttribute("aria-hidden", "true");
+      st.appendChild(el);
+    });
+    var inside = false;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !inside) {
+          inside = true;
+          if (reduce.matches) return;
+          track.classList.remove("sweep");
+          void track.offsetWidth;            // restart the animation
+          track.classList.add("sweep");
+        } else if (!en.isIntersecting && inside) {
+          inside = false;
+          track.classList.remove("sweep");
+        }
+      });
+    }, { threshold: 0.3 }).observe(sec);
   })();
 </script>
 </body>
