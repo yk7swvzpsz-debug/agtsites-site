@@ -22,6 +22,7 @@
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
 <title data-i18n="title">AGT Sites | Booking Websites for Detailers</title>
 <style>
   :root{
@@ -41,7 +42,11 @@
     --card-accent:#8FD3FF;   /* ice blue: pricing card accents (plan names, checks, top line, badge). Soft gold backup: #E2C275 */
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--text);
+  /* v24: iPhone Safari tints the status-bar / top overscroll area from the <html> background.
+     White top half keeps the area above the white sticky header white; navy bottom half keeps bottom overscroll navy.
+     The root background paints the canvas behind everything, so body stays navy and nothing on the page changes. */
+  html{background-color:#FFFFFF;background-image:linear-gradient(to bottom,#FFFFFF 0,#FFFFFF 50%,var(--bg) 50%,var(--bg) 100%);background-repeat:no-repeat}
+  body{background:var(--bg);color:var(--text);
     font-family:"Inter",system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased;}
   h1,h2,h3,.brand,.price,.step-num{font-family:"Sora","Inter",sans-serif}
