@@ -212,11 +212,18 @@
 
 
   /* Language switch */
-  .lang{display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1px solid #D5DBE5;background:#F4F6F9;gap:2px}
-  .lang-btn{border:0;background:transparent;cursor:pointer;font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;
-    color:#5B6B82;padding:7px 10px;border-radius:999px;transition:background .15s ease,color .15s ease}
-  .lang-btn[aria-pressed=true]{background:var(--bg);color:#FFFFFF}
-  .lang-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .lang{position:relative;display:inline-flex;align-items:center;padding:3px;border-radius:999px;border:1px solid #D5DBE5;background:#F4F6F9;gap:2px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  /* one button: tapping anywhere flips the language; the highlight slides to the active language */
+  .lang-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 4px);border-radius:999px;background:var(--bg);
+    transition:transform .25s cubic-bezier(.22,.8,.22,1);pointer-events:none}
+  .lang[data-active="es"] .lang-thumb{transform:translateX(calc(100% + 2px))}
+  .lang-opt{position:relative;z-index:1;font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;color:#5B6B82;
+    padding:7px 10px;border-radius:999px;transition:color .2s ease;pointer-events:none;min-width:30px;text-align:center}
+  .lang[data-active="en"] .lang-opt[data-lang="en"],.lang[data-active="es"] .lang-opt[data-lang="es"]{color:#FFFFFF}
+  .lang:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  @media (max-width:1159px){ .lang{min-height:44px} .lang-opt{padding:8px 11px} }
+  @media (prefers-reduced-motion:reduce){ .lang-thumb{transition:none} }
 
   /* Gothic wordmark (Pirata One, same as the AGT Detail demo) */
   header.top .brand{font-family:"Pirata One",serif;font-weight:400;font-size:32px;letter-spacing:.02em;line-height:1;color:var(--bg)}
@@ -293,7 +300,7 @@
   @media (max-width:600px){
     header.top .brand{font-size:26px}
     .top-actions{gap:8px}
-    .lang-btn{padding:6px 8px;font-size:12px}
+    .lang-opt{font-size:12px}
   }
 
   /* ===== PHONE LAYOUT ===== */
@@ -573,10 +580,11 @@
       </a>
     </nav>
     <div class="top-actions">
-      <div class="lang" role="group" aria-label="Language / Idioma" data-i18n-aria="lang_aria">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" lang="es">ES</button>
-      </div>
+      <button type="button" class="lang" id="langToggle" data-active="en" aria-label="Switch to Spanish" data-i18n-aria="lang_switch">
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <span class="lang-opt" data-lang="en" lang="en" aria-hidden="true">EN</span>
+        <span class="lang-opt" data-lang="es" lang="es" aria-hidden="true">ES</span>
+      </button>
       <a class="btn btn-gold btn-sm top-cta" href="#pricing" data-i18n="cta">Sign up</a>
     </div>
   </div>
@@ -824,7 +832,7 @@
   const I18N = {
     en: {
       title: "AGT Sites | Booking Websites for Detailers",
-      brand_aria: "AGT Sites, back to top", nav_aria: "Main", lang_aria: "Language",
+      brand_aria: "AGT Sites, back to top", nav_aria: "Main", lang_aria: "Language", lang_switch: "Switch to Spanish",
       nav_pricing: "Pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
       cta: "Sign up", submit: "Get my site",
       step_word: "Step",
@@ -885,7 +893,7 @@
     },
     es: {
       title: "AGT Sites | Sitios web con reservas para detailers",
-      brand_aria: "AGT Sites, volver arriba", nav_aria: "Principal", lang_aria: "Idioma",
+      brand_aria: "AGT Sites, volver arriba", nav_aria: "Principal", lang_aria: "Idioma", lang_switch: "Cambiar a inglés",
       nav_pricing: "Precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
       cta: "Regístrate", submit: "Quiero mi sitio",
       step_word: "Paso",
@@ -960,7 +968,8 @@
       let k = el.getAttribute("data-i18n-aria");
       el.setAttribute("aria-label", t(k));
     });
-    document.querySelectorAll(".lang-btn").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"); });
+    const lt = document.getElementById("langToggle");
+    if (lt) lt.setAttribute("data-active", LANG);
     if (lastThanks) renderThanks();
     if (save) { try { localStorage.setItem("agtLang", LANG); } catch (e) {} }
   }
@@ -970,9 +979,8 @@
     try { saved = localStorage.getItem("agtLang"); } catch (e) {}
     const auto = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
     applyLang(saved || auto, false);
-    document.querySelectorAll(".lang-btn").forEach(function (b) {
-      b.addEventListener("click", function () { applyLang(b.dataset.lang, true); });
-    });
+    const lt = document.getElementById("langToggle");
+    if (lt) lt.addEventListener("click", function () { applyLang(LANG === "es" ? "en" : "es", true); });
   })();
 </script>
 <script>
