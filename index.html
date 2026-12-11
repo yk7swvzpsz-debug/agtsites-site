@@ -1797,7 +1797,7 @@
 </script>
 
 <script>
-  // ===== v37: one beam flowing across the step cards' top lines, repeating every 5s (start to start) while the section is visible =====
+  // ===== v37: one beam flowing across the step cards' top lines, repeating every 7s (start to start) while the section is visible =====
   (function () {
     var sec = document.getElementById("how");
     var track = document.getElementById("stepsTrack");
@@ -1816,8 +1816,8 @@
     });
     var BEAM_W = 100;          // glow width
     var LINE_INSET = 30;       // the top line is inset 30px from each card edge
-    var LINE_MS = 2000;        // ~2s to cross one card's line (same speed as before)
-    var CYCLE_MS = 5000;       // repeat from start to start
+    var LINE_MS = 1365;        // ~1.35s to cross one card's line; one full pass ~5.5s
+    var CYCLE_MS = 7000;       // repeat from start to start
     var raf = 0, startT = 0, running = false;
 
     function hideAll() { beams.forEach(function (b) { b.style.opacity = "0"; }); }
@@ -1836,13 +1836,12 @@
       var g = geom();
       var lineW = g[0].lineR - g[0].lineL;
       var speed = lineW / LINE_MS;                                  // px per ms
-      // one timeline. Restarts every 5s from start to start, but never before the pass has fully crossed card 03,
-      // so if the pass takes longer than 5s the next pass starts as soon as this one ends.
+      // one timeline. A pass (~5.5s, fade-out included) finishes, the beam rests invisible, and the next pass starts exactly 7s after the previous start.
       // beam centre travels from just left of the first line to just right of the last line
       var x0 = g[0].lineL - BEAM_W / 2 - 10;
       var x1 = g[g.length - 1].lineR + BEAM_W / 2 + 10;
       var pass = (x1 - x0) / speed;
-      var cycle = Math.max(CYCLE_MS, pass + 150);
+      var cycle = CYCLE_MS;
       var t = (now - startT) % cycle;
       var cx = x0 + speed * t;
       var op = 0;
