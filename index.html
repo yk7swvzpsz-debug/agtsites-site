@@ -794,13 +794,27 @@
   }
 
   /* ===== v35: pricing plans update ===== */
-  .plan li.own-off svg{color:rgba(255,255,255,.38)}
-  .plan li.own-off span{color:rgba(255,255,255,.66)}
-  .plan-notes{max-width:760px;margin:30px auto 0;padding:16px 22px;border:1px solid rgba(255,255,255,.10);border-radius:18px;
-    background:rgba(255,255,255,.025);color:rgba(255,255,255,.62);font-size:14.5px;line-height:1.55;text-align:left}
-  .plan-notes p+p{margin-top:7px}
-  .plan-notes + .plan-note{margin-top:26px}
-  @media (max-width:600px){ .plan-notes{margin-top:24px;padding:14px 16px;font-size:13.5px} }
+  .plan li.own-off svg{color:rgba(255,255,255,.36)}
+  .plan li.own-off span{color:rgba(255,255,255,.62)}
+  /* elegant: smaller, thinner, softer feature icons */
+  .plan li svg{width:15px;height:15px;stroke-width:2;margin-top:4px;opacity:.8}
+  .plan li{gap:11px}
+  /* setup fee: smaller gray line */
+  .plan .setup{margin-top:10px;font-size:13.5px;color:rgba(255,255,255,.5)}
+  .plan .setup b{color:rgba(255,255,255,.68);font-weight:500}
+  /* divider: hairline only */
+  .plan hr{background:rgba(255,255,255,.08)}
+  .plan.pro hr{background:rgba(255,255,255,.10)}
+  /* notes: quiet small-text list, no panel */
+  .plan-notes{max-width:680px;margin:34px auto 0;padding:0;border:0;background:none;
+    color:rgba(255,255,255,.5);font-size:13.5px;line-height:1.6;text-align:center}
+  .plan-notes p+p{margin-top:4px}
+  .plan-notes + .plan-note{margin-top:22px}
+  @media (max-width:600px){
+    .plan-notes{margin-top:26px;font-size:12.5px;line-height:1.55;padding:0 6px}
+    .plan li{line-height:1.35}
+    .plan ul{gap:12px}
+  }
 </style>
 </head>
 <body>
