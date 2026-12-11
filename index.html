@@ -909,7 +909,7 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1><span data-i18n="h1_a" data-i18n-price>Websites for mobile detailers. Starting at $199.</span></h1>
+      <h1><span data-i18n="h1_a" data-i18n-price>Websites for mobile detailers Starting at $199</span></h1>
       <p class="sub"><span data-i18n="sub_a">You don't have to spend thousands or figure it out yourself. We build the site, set up the booking form, and keep it running. You focus on your customers.</span><strong data-i18n="sub_b"></strong></p>
       <div class="cta-row">
         <a class="btn btn-outline btn-lg" href="#how" data-i18n="demo">Learn more</a>
@@ -1189,7 +1189,7 @@ No cancellation fees either way.</div></details>
       cf_aria: "Live demo sites", cf_prev: "Previous demo", cf_next: "Next demo", cf_dots_aria: "Demo sites",
       dot_demo_a: "Show Theme A demo", dot_demo_0: "Show OG Design demo", dot_demo_b: "Show Theme B demo",
       choose_starter: "Choose Starter", choose_pro: "Choose Pro", choose_premium: "Choose Premium", sms_plan: "Plan", demo: "Learn more",
-      eyebrow: "For mobile car detailers", h1_a: "Websites for mobile detailers. Starting at $199.",
+      eyebrow: "For mobile car detailers", h1_a: "Websites for mobile detailers Starting at $199",
       sub_a: "You don't have to spend thousands or figure it out yourself. We build the site, set up the booking form, and keep it running. You focus on your customers.", sub_b: "",
       pt1: "Done for you", pt2: "No contracts", pt3: "South Bay local",
       browser_aria: "Open the live demo site, agtdetail.com",
@@ -1266,7 +1266,7 @@ No cancellation fees either way.</div></details>
       cf_aria: "Sitios demo en vivo", cf_prev: "Demo anterior", cf_next: "Demo siguiente", cf_dots_aria: "Sitios demo",
       dot_demo_a: "Ver el demo del Tema A", dot_demo_0: "Ver el demo de OG Design", dot_demo_b: "Ver el demo del Tema B",
       choose_starter: "Elegir Starter", choose_pro: "Elegir Pro", choose_premium: "Elegir Premium", sms_plan: "Plan", demo: "Más información",
-      eyebrow: "Para detailers móviles", h1_a: "Sitios web para detailers móviles. Desde $199.",
+      eyebrow: "Para detailers móviles", h1_a: "Sitios web para detailers móviles Desde $199",
       sub_a: "No tienes que gastar miles ni hacerlo tú solo. Nosotros creamos el sitio, configuramos el formulario de reservas y lo mantenemos funcionando. Tú enfócate en tus clientes.", sub_b: "",
       pt1: "Hecho por mí", pt2: "Sin contratos", pt3: "Del South Bay",
       browser_aria: "Abrir el sitio demo en vivo, agtdetail.com",
@@ -1869,6 +1869,42 @@ No cancellation fees either way.</div></details>
     }, 250);
 
     window.__cfActive = function () { return active; };
+
+    // ===== v51: demo carousel auto-advance once, every 3s, starting when it scrolls into view =====
+    // Starts only when the carousel is in view. Advances forward every 3s and stops for good after
+    // one full loop (N advances), back on the card it started from. Any touch, swipe, click, drag,
+    // arrow/dot press or arrow key on the carousel or its controls stops it for good.
+    // Never starts when prefers-reduced-motion is set.
+    (function () {
+      if (reduce.matches || !("IntersectionObserver" in window)) return;
+      const STEP_MS = 3000;
+      let started = false, stopped = false, steps = 0, timer = 0, visible = false;
+      const zone = root.closest(".stage") || root;
+      function stop() { stopped = true; if (timer) { clearInterval(timer); timer = 0; } }
+      function tick() {
+        if (stopped) return;
+        if (document.hidden || !visible) return;       // wait while the tab or carousel is out of view
+        next(false);
+        steps++;
+        if (steps >= N) stop();                        // one full loop: back on the starting card
+      }
+      function start() {
+        if (started || stopped) return;
+        started = true;
+        timer = setInterval(tick, STEP_MS);
+      }
+      ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach(function (ev) {
+        zone.addEventListener(ev, function (e) {
+          if (ev === "keydown" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          stop();
+        }, { passive: true, capture: true });
+      });
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+      }, { threshold: 0.5 }).observe(root);
+      reduce.addEventListener && reduce.addEventListener("change", function () { if (reduce.matches) stop(); });
+    })();
   })();
 </script>
 
