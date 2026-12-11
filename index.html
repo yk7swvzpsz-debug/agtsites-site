@@ -1074,10 +1074,6 @@ No cancellation fees either way.</div></details>
           <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" data-i18n-ph="ph_name" required>
           <span class="err" id="e-name" role="alert" data-i18n="err_name">Please add your name so I know who to ask for.</span>
         </div>
-        <div class="field">
-          <label for="business"><span data-i18n="l_business">Business name</span> <span class="opt" data-i18n="optional">(optional)</span></label>
-          <input type="text" id="business" name="business" autocomplete="organization" placeholder="Your detailing business" data-i18n-ph="ph_business">
-        </div>
         <div class="field" id="f-phone">
           <label for="phone" data-i18n="l_phone">Phone</label>
           <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required>
@@ -1446,7 +1442,6 @@ No cancellation fees either way.</div></details>
 
   function buildSms(d) {
     let body = t("sms_intro") + " " + t("sms_name") + ": " + d.name + ".";
-    if (d.business) body += " " + t("sms_business") + ": " + d.business + ".";
     if (d.plan) body += " " + t("sms_plan") + ": " + d.plan + ".";
     body += " " + t("sms_phone") + ": " + d.phone + ". " + t("sms_email") + ": " + d.email + ".";
     if (d.message) body += " " + t("sms_message") + ": " + d.message;
@@ -1485,7 +1480,6 @@ No cancellation fees either way.</div></details>
     e.preventDefault();
     const d = {
       name: form.name.value.trim(),
-      business: form.business.value.trim(),
       phone: form.phone.value.trim(),
       email: form.email.value.trim(),
       message: form.message.value.trim(),
