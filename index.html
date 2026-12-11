@@ -693,6 +693,18 @@
     .faq summary{padding:20px 2px}
     .faq .ans{padding:0 2px 20px}
   }
+
+  /* ===== v28: one continuous black page (no alternate section bands or divider lines) ===== */
+  .sec.alt{background:none;border-top:0;border-bottom:0}
+  .trust{border-bottom:0}
+  footer.tiny{border-top:0}
+
+  /* ===== v28: tighter gap between the How it works heading and the step cards on phones/tablets
+     (the swipe slider's 26px top padding, meant for the pricing badges, added to the 44px heading margin) ===== */
+  @media (max-width:1023px){
+    #how .sec-head{margin-bottom:26px}
+    #how .steps{padding-top:6px}
+  }
 </style>
 </head>
 <body>
@@ -729,12 +741,12 @@
       <p class="sub"><span data-i18n="sub_a">Your website. Your packages. Your prices.</span> <strong data-i18n="sub_b">Live in days.</strong></p>
       <div class="cta-row">
         <div class="btn-stack">
-          <a class="btn btn-gold btn-lg" href="#how">
-            <span data-i18n="demo">Learn more</span>
+          <a class="btn btn-gold btn-lg" href="#pricing">
+            <span data-i18n="cta">Sign up</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
         </div>
-        <a class="btn btn-outline btn-lg" href="#pricing" data-i18n="cta">Sign up</a>
+        <a class="btn btn-outline btn-lg" href="#how" data-i18n="demo">Learn more</a>
       </div>
       <div class="hero-points">
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pt1">Done for you</span></span>
