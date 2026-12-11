@@ -849,6 +849,21 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 10px rgba(255,255,255,.22), inset 0 -1px 0 rgba(36,120,175,.26),
       0 1px 0 rgba(40,125,180,.3), 0 3px 10px rgba(143,211,255,.22)}
   @media (prefers-reduced-motion:reduce){ .hero-copy .cta-row .btn-gold,.plans .plan .btn,.plans .plan.premium .btn-outline,.call-card .btn-gold{transition:none} .hero-copy .cta-row .btn-gold:active,.plans .plan .btn:active,.plans .plan.premium .btn-outline:active,.call-card .btn-gold:active{transform:none} }
+  /* v49: back-to-top button (iOS-style dark circle, up chevron), shown only near the bottom of the page */
+  .to-top{position:fixed;z-index:60;
+    right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    width:44px;height:44px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:rgba(31,31,33,.86);border:1px solid rgba(255,255,255,.12);color:#FFFFFF;
+    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    box-shadow:0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    opacity:0;visibility:hidden;transform:translateY(8px) scale(.94);pointer-events:none;
+    transition:opacity .28s ease,transform .28s cubic-bezier(.22,.8,.22,1),visibility 0s linear .28s,background .2s ease}
+  .to-top.is-visible{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .28s ease,transform .28s cubic-bezier(.22,.8,.22,1),visibility 0s,background .2s ease}
+  .to-top:hover{background:rgba(44,44,47,.9)}
+  .to-top:active{transform:scale(.94)}
+  .to-top:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+  .to-top svg{display:block}
+  @media (prefers-reduced-motion:reduce){ .to-top,.to-top.is-visible{transition:none;transform:none} }
 </style>
 </head>
 <body>
@@ -873,7 +888,9 @@
         <span class="lang-opt" data-lang="en" lang="en" aria-hidden="true">EN</span>
         <span class="lang-opt" data-lang="es" lang="es" aria-hidden="true">ES</span>
       </button></span>
-      <a class="btn btn-gold btn-sm top-cta" href="#pricing" data-i18n="cta">Sign up</a>
+      <!-- v49: header Sign up hidden for now (Geo may bring it back).
+           TO RESTORE: remove the "hidden" attribute from the link below (keep everything else as is). -->
+      <a class="btn btn-gold btn-sm top-cta" href="#pricing" data-i18n="cta" hidden>Sign up</a>
     </div>
   </div>
 </header>
@@ -938,11 +955,11 @@
         <div class="setup">+ <b data-i18n="setup_starter">$199</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s1">Your own .com domain</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s2">Booking form</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Email booking alerts</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s5">2 change requests/month</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s1">Your own .com domain</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s2">Booking form</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Email booking alerts</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s5">2 change requests/month</span></li>
           <li class="own-off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span data-i18n="pl_s6">Site comes down if you cancel</span></li>
         </ul>
         <a class="btn btn-outline" href="#call" data-plan="Starter" data-i18n="choose_starter">Choose Starter</a>
@@ -955,13 +972,13 @@
         <div class="setup">+ <b data-i18n="setup_pro">$499</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
-          <li class="lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p1">Everything in Starter</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p3">Email + text booking alerts</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">4 pages</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">Full before/after gallery</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p6">Review request text</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p7">4 change requests/month</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p8">You keep the site if you cancel</span></li>
+          <li class="lead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p1">Everything in Starter</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p3">Email + text booking alerts</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">4 pages</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">Full before/after gallery</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p6">Review request text</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p7">4 change requests/month</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p8">You keep the site if you cancel</span></li>
         </ul>
         <a class="btn btn-gold" href="#call" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
       </div>
@@ -974,13 +991,13 @@
         <div class="setup">+ <b data-i18n="setup_premium">$799</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
-          <li class="lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x1">Everything in Pro</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x2">6 pages</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x3">6 change requests/month</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x4">Priority changes</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x5">2 van QR decals included</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x6">Digital business card with smart QR</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x7">You keep the site if you cancel</span></li>
+          <li class="lead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x1">Everything in Pro</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x2">6 pages</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x3">6 change requests/month</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x4">Priority changes</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x5">2 van QR decals included</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x6">Digital business card with smart QR</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x7">You keep the site if you cancel</span></li>
         </ul>
         <a class="btn btn-outline" href="#call" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
       </div>
@@ -1138,7 +1155,7 @@ No cancellation fees either way.</div></details>
   const I18N = {
     en: {
       title: "AGT Sites | Booking Websites for Detailers",
-      brand_aria: "AGT Sites, back to top", nav_aria: "Main", lang_aria: "Language", lang_switch: "Switch to Spanish",
+      brand_aria: "AGT Sites, back to top", to_top: "Back to top", nav_aria: "Main", lang_aria: "Language", lang_switch: "Switch to Spanish",
       nav_pricing: "Pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
       cta: "Sign up", submit: "Send message",
       step_word: "Step",
@@ -1215,7 +1232,7 @@ No cancellation fees either way.</div></details>
     },
     es: {
       title: "AGT Sites | Sitios web con reservas para detailers",
-      brand_aria: "AGT Sites, volver arriba", nav_aria: "Principal", lang_aria: "Idioma", lang_switch: "Cambiar a inglés",
+      brand_aria: "AGT Sites, volver arriba", to_top: "Volver arriba", nav_aria: "Principal", lang_aria: "Idioma", lang_switch: "Cambiar a inglés",
       nav_pricing: "Precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
       cta: "Regístrate", submit: "Enviar mensaje",
       step_word: "Paso",
@@ -1949,6 +1966,44 @@ No cancellation fees either way.</div></details>
         else if (!en.isIntersecting && inside) { inside = false; stop(); }
       });
     }, { threshold: 0.3 }).observe(sec);
+  })();
+</script>
+<button type="button" class="to-top" id="toTop" aria-label="Back to top" data-i18n-aria="to_top">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+</button>
+<script>
+  // ===== v49: back-to-top button, appears within ~600px of the end of the page =====
+  (function () {
+    var btn = document.getElementById("toTop");
+    if (!btn) return;
+    var ticking = false;
+    function upd() {
+      ticking = false;
+      var doc = document.documentElement;
+      var left = doc.scrollHeight - ((window.scrollY || window.pageYOffset || 0) + window.innerHeight);
+      var show = left <= 600;
+      // never cover the Send message button: wait until it has scrolled above the back-to-top button
+      var send = document.querySelector("#callForm button[type=submit]");
+      if (show && send) {
+        var sr = send.getBoundingClientRect();
+        var br = btn.getBoundingClientRect();
+        var topEdge = window.innerHeight - 16 - 44;   // button's top edge (fixed position)
+        var rightEdge = window.innerWidth - 16 - 44;
+        if (sr.right > rightEdge - 8 && sr.bottom > topEdge - 8 && sr.top < window.innerHeight) show = false;
+      }
+      btn.classList.toggle("is-visible", show);
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    window.addEventListener("load", req);
+    btn.addEventListener("click", function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      var brand = document.querySelector("header.top .brand");
+      if (brand) { try { brand.focus({ preventScroll: true }); } catch (e) {} }
+    });
+    upd();
   })();
 </script>
 </body>
