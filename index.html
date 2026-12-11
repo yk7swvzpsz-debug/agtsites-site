@@ -505,6 +505,7 @@
   .cf-card[data-pos="0"]:hover::after{box-shadow:0 52px 100px rgba(0,10,30,.64), 0 20px 40px rgba(0,10,30,.4), 0 0 80px rgba(179,25,66,.2)}
   .cf-arrow[disabled]{opacity:.3;cursor:default}
   .cf-arrow[disabled]:hover{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),rgba(8,34,68,.38)}
+  .cf-card.noanim,.cf-card.noanim::before,.cf-card.noanim::after,.cf-card.noanim>.cf-dim{transition:none!important}
   .cf-card:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
   .cf-card .browser-bar{height:36px}
   .cf-card img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
@@ -1173,7 +1174,7 @@
     let hovering = false, focused = false, dragging = false, inView = true;
 
     // Loop off by default: 3 positions, stops at the ends. Set LOOP = true to wrap around again.
-    const LOOP = false;
+    const LOOP = true;
     let dir = 1;                             // ping-pong direction for auto-rotate when LOOP is false
     const prevBtn = root.querySelector(".cf-prev");
     const nextBtn = root.querySelector(".cf-next");
@@ -1183,6 +1184,15 @@
         let d = i - active;
         if (LOOP) { d = (d + N) % N; if (d === N - 1) d = -1; }   // 0 = front, 1 = right, -1 = left
         const pos = String(Math.max(-2, Math.min(2, d)));          // |d| >= 2 -> parked off-stage (±2)
+        const prev = c.getAttribute("data-pos");
+        if (!first && LOOP && ((prev === "-1" && pos === "1") || (prev === "1" && pos === "-1"))) {
+          // wrapping card: never cross the front. Jump it (no animation) to the hidden parked spot
+          // on its destination side, then let it glide in from there.
+          c.classList.add("noanim");
+          c.setAttribute("data-pos", pos === "1" ? "2" : "-2");
+          void c.offsetWidth;
+          c.classList.remove("noanim");
+        }
         c.setAttribute("data-pos", pos);
         if (d === 0) { c.removeAttribute("aria-hidden"); c.removeAttribute("tabindex"); }
         else { c.setAttribute("aria-hidden", "true"); c.setAttribute("tabindex", "-1"); }
