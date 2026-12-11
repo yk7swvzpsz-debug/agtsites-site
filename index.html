@@ -485,7 +485,7 @@
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
     transition:opacity .65s cubic-bezier(.22,.8,.22,1)}
   .cf-card::before{box-shadow:0 18px 36px rgba(0,10,30,.30);opacity:1}
-  .cf-card::after{box-shadow:0 46px 90px rgba(0,10,30,.58), 0 18px 36px rgba(0,10,30,.38), opacity:0}
+  .cf-card::after{box-shadow:0 46px 90px rgba(0,10,30,.58), 0 18px 36px rgba(0,10,30,.38); opacity:0}
   /* side-card darkening: an overlay whose opacity is animated (no filter animation, which blurs rasters on iOS) */
   .cf-card .browser-bar::after,.cf-card img{-webkit-user-select:none;user-select:none}
   .cf-card .browser-bar{border-radius:15px 15px 0 0}
@@ -516,7 +516,7 @@
   }
   .cf-card[data-pos="2"]{--fx:1}
   .cf-card[data-pos="-2"]{--fx:-1}
-  .cf-card[data-pos="0"]:hover::after{box-shadow:0 52px 100px rgba(0,10,30,.64), 0 20px 40px rgba(0,10,30,.4), }
+  .cf-card[data-pos="0"]:hover::after{box-shadow:0 52px 100px rgba(0,10,30,.64), 0 20px 40px rgba(0,10,30,.4)}
   .cf-arrow[disabled]{opacity:.3;cursor:default}
   .cf-arrow[disabled]:hover{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),rgba(8,34,68,.38)}
   .cf-card.noanim,.cf-card.noanim::before,.cf-card.noanim::after,.cf-card.noanim>.cf-dim{transition:none!important}
