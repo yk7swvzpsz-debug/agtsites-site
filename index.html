@@ -589,36 +589,101 @@
     opacity:var(--aurora-fade,1);contain:strict}
   .aurora i{position:absolute;display:block;border-radius:50%;will-change:transform,opacity}
   .aurora .a1{ /* teal-green curtain, upper right */
-    width:30vw;height:125vh;right:2vw;top:-30vh;opacity:.25;
+    width:30vw;height:125vh;right:2vw;top:-30vh;opacity:.45;
     background:radial-gradient(ellipse at 50% 45%,rgba(47,224,176,.95) 0%,rgba(31,191,154,.55) 32%,rgba(31,191,154,.18) 55%,transparent 74%);
     transform:rotate(14deg);
     animation:auroraA 52s ease-in-out infinite alternate}
   .aurora .a2{ /* ice-blue veil, upper left */
-    width:26vw;height:105vh;left:-2vw;top:-22vh;opacity:.22;
+    width:26vw;height:105vh;left:-2vw;top:-22vh;opacity:.40;
     background:radial-gradient(ellipse at 50% 45%,rgba(143,211,255,.9) 0%,rgba(143,211,255,.45) 34%,rgba(143,211,255,.14) 58%,transparent 76%);
     transform:rotate(-12deg);
     animation:auroraB 60s ease-in-out infinite alternate}
   .aurora .a3{ /* soft teal ribbon across the hero */
-    width:70vw;height:60vh;left:22vw;top:18vh;opacity:.17;
+    width:70vw;height:60vh;left:22vw;top:18vh;opacity:.30;
     background:radial-gradient(ellipse at 50% 50%,rgba(47,224,176,.8) 0%,rgba(31,191,154,.35) 38%,transparent 72%);
     transform:rotate(-20deg);
     animation:auroraC 46s ease-in-out infinite alternate}
-  @keyframes auroraA{from{transform:rotate(14deg) translate3d(0,0,0);opacity:.25}to{transform:rotate(17deg) translate3d(-3vw,4vh,0);opacity:.19}}
-  @keyframes auroraB{from{transform:rotate(-12deg) translate3d(0,0,0);opacity:.22}to{transform:rotate(-9deg) translate3d(3vw,3vh,0);opacity:.16}}
-  @keyframes auroraC{from{transform:rotate(-20deg) translate3d(0,0,0);opacity:.17}to{transform:rotate(-16deg) translate3d(2vw,-3vh,0);opacity:.12}}
+  @keyframes auroraA{from{transform:rotate(14deg) translate3d(0,0,0);opacity:.45}to{transform:rotate(17deg) translate3d(-3vw,4vh,0);opacity:.36}}
+  @keyframes auroraB{from{transform:rotate(-12deg) translate3d(0,0,0);opacity:.40}to{transform:rotate(-9deg) translate3d(3vw,3vh,0);opacity:.31}}
+  @keyframes auroraC{from{transform:rotate(-20deg) translate3d(0,0,0);opacity:.30}to{transform:rotate(-16deg) translate3d(2vw,-3vh,0);opacity:.23}}
+  /* v20: large diagonal beam, upper right -> lower left, soft edges with a brighter core (layered gradients, no filter) */
+  .aurora .beam{
+    width:150vmax;height:46vh;left:50%;top:34vh;margin-left:-75vmax;
+    opacity:.5;
+    background:
+      linear-gradient(180deg,
+        transparent 0%,
+        rgba(143,211,255,.10) 18%,
+        rgba(47,224,176,.30) 36%,
+        rgba(120,240,210,.62) 47%,
+        rgba(143,230,235,.55) 53%,
+        rgba(143,211,255,.26) 66%,
+        rgba(143,211,255,.08) 82%,
+        transparent 100%);
+    transform:translate3d(0,-50%,0) rotate(-32deg);
+    animation:auroraBeam 56s ease-in-out infinite alternate}
+  .aurora .beam::after{ /* brighter narrow core */
+    content:"";position:absolute;left:0;right:0;top:44%;height:12%;
+    background:linear-gradient(90deg,transparent 0%,rgba(180,255,232,.55) 30%,rgba(210,245,255,.6) 60%,transparent 100%);
+    border-radius:50%}
+  @keyframes auroraBeam{from{transform:translate3d(0,-50%,0) rotate(-32deg);opacity:.5}to{transform:translate3d(-2vw,calc(-50% + 3vh),0) rotate(-29deg);opacity:.4}}
+  /* subtle dark scrim behind hero text so the headline stays clearly readable over the beam */
+  .hero-copy{position:relative}
+  .hero-copy::before{content:"";position:absolute;inset:-8% -12%;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 40% 45%,rgba(6,28,58,.42) 0%,rgba(6,28,58,.26) 45%,transparent 72%)}
   @media (max-width:600px){
-    
     .aurora .a3{width:110vw;left:-5vw}
+    .aurora .beam{height:40vh;top:30vh;opacity:.55;
+      transform:translate3d(0,-50%,0) rotate(-38deg)}
+    @keyframes auroraBeam{from{transform:translate3d(0,-50%,0) rotate(-38deg);opacity:.55}to{transform:translate3d(-2vw,calc(-50% + 3vh),0) rotate(-35deg);opacity:.44}}
   }
   /* keep all page content above the aurora */
   body > header.top{z-index:50}
   body > section, body > footer{position:relative;z-index:1}
-  @media (prefers-reduced-motion:reduce){ .aurora i{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .aurora i, .aurora .beam{animation:none} }
+
+  /* ===== v20: one accent per pricing tier (per-card variable --tier) ===== */
+  .plan{--tier:var(--card-accent)}
+  .plan.starter{--tier:#C9D1DC}
+  .plan.pro{--tier:var(--card-accent)}
+  .plan.premium{--tier:#E2C275;--tier-hi:#F3DFA2}
+  .plan .plan-name{color:var(--tier)}
+  .plan li svg{color:var(--tier)}
+  .plan::before{background:var(--tier)}
+  .plan.premium .pdiamond{display:inline-block;margin-right:8px;vertical-align:1px;color:var(--tier-hi)}
+  .badge.badge-gold{background:linear-gradient(180deg,var(--tier-hi),var(--tier));color:#08203F}
+  /* Premium: thin gold gradient border (masked ::after keeps rounded corners), faint warm glow */
+  .plan.premium{
+    border-color:transparent;
+    box-shadow:inset 0 1px 0 rgba(255,240,200,.22), 0 0 34px rgba(226,194,117,.16), 0 18px 40px rgba(0,10,30,.30);
+    overflow:hidden;
+  }
+  .plan.premium::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+    background:linear-gradient(135deg,var(--tier-hi) 0%,var(--tier) 35%,rgba(226,194,117,.45) 60%,var(--tier-hi) 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
+  /* Premium: slow diagonal light sheen, sweeps across then rests (transform only) */
+  .plan.premium .sheen{position:absolute;top:-40%;bottom:-40%;left:-60%;width:45%;pointer-events:none;z-index:1;
+    background:linear-gradient(90deg,transparent,rgba(243,223,162,.16) 45%,rgba(255,245,215,.24) 50%,rgba(243,223,162,.16) 55%,transparent);
+    transform:translate3d(0,0,0) rotate(18deg);
+    animation:goldSheen 7s ease-in-out infinite}
+  @keyframes goldSheen{
+    0%{transform:translate3d(0,0,0) rotate(18deg)}
+    28%{transform:translate3d(420%,0,0) rotate(18deg)}
+    100%{transform:translate3d(420%,0,0) rotate(18deg)}
+  }
+  .plan.premium .btn-outline{border-color:rgba(226,194,117,.75);color:#F6EBC8}
+  .plan.premium .btn-outline:hover{border-color:var(--tier-hi)}
+  @media (prefers-reduced-motion:reduce){ .plan.premium .sheen{animation:none;opacity:0} }
 </style>
 </head>
 <body>
 
-<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="beam"></i></div>
 
 <header class="top" id="siteHeader">
   <div class="top-strip" aria-hidden="true"></div>
@@ -703,7 +768,7 @@
       <h2 data-i18n="pricing_h">Simple plans, no surprises</h2>
     </div>
     <div class="plans" id="plansTrack">
-      <div class="plan">
+      <div class="plan starter">
         <div class="plan-name">Starter</div>
         <div class="price"><span class="amt">$29</span><span class="per" data-i18n="per_mo">/mo</span></div>
         <div class="setup">+ <b>$199</b> <span data-i18n="setup">one-time setup</span></div>
@@ -733,8 +798,10 @@
         <a class="btn btn-gold" href="#call" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
       </div>
 
-      <div class="plan">
-        <div class="plan-name">Premium</div>
+      <div class="plan premium">
+        <div class="badge badge-gold" data-i18n="best_value">Best value</div>
+        <span class="sheen" aria-hidden="true"></span>
+        <div class="plan-name"><svg class="pdiamond" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 11.4 6 6 11.4.6 6Z" fill="currentColor"/></svg>Premium</div>
         <div class="price"><span class="amt">$79</span><span class="per" data-i18n="per_mo">/mo</span></div>
         <div class="setup">+ <b>$549</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
@@ -906,7 +973,7 @@
       pt1: "Done for you", pt2: "No contracts", pt3: "South Bay local",
       browser_aria: "Open the live demo site, agtdetail.com",
       cap_a: "A real site we built.", cap_b: "Tap to try it live",
-      pricing_h: "Simple plans, no surprises", per_mo: "/mo", setup: "one-time setup", popular: "Most popular",
+      pricing_h: "Simple plans, no surprises", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
       pl_s1: "Your site on our domain", pl_s2: "Booking + text alerts", pl_s3: "Custom QR code", pl_s4: "1 change request/month",
       pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Before and after gallery setup", pl_p4: "Monthly visitor report", pl_p5: "3 change requests/month",
       pl_x1: "Everything in Pro", pl_x2: "2 van QR decals", pl_x3: "Digital business card with smart QR",
@@ -967,7 +1034,7 @@
       pt1: "Hecho por mí", pt2: "Sin contratos", pt3: "Del South Bay",
       browser_aria: "Abrir el sitio demo en vivo, agtdetail.com",
       cap_a: "Un sitio real que hicimos.", cap_b: "Tócalo para probarlo en vivo",
-      pricing_h: "Planes claros, sin sorpresas", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular",
+      pricing_h: "Planes claros, sin sorpresas", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular", best_value: "Mejor valor",
       pl_s1: "Tu sitio en nuestro dominio", pl_s2: "Reservas + alertas por texto", pl_s3: "Código QR personalizado", pl_s4: "1 cambio al mes",
       pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Galería de antes y después", pl_p4: "Reporte mensual de visitas", pl_p5: "3 cambios al mes",
       pl_x1: "Todo lo de Pro", pl_x2: "2 calcomanías QR para tu van", pl_x3: "Tarjeta de presentación digital con QR inteligente",
