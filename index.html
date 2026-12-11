@@ -83,6 +83,9 @@
     color:var(--red-light);font-weight:600;margin-bottom:26px}
   .eyebrow::before{content:"";width:34px;height:1px;background:var(--red-light)}
   h1{font-size:68px;line-height:1.04;letter-spacing:-.02em;font-weight:700}
+  h1{text-wrap:balance}
+  h1 .h1-price{color:#FFFFFF;font-size:1.2em;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+  h1 .h1-price sup{font-size:.42em;font-weight:700;letter-spacing:0;line-height:0;vertical-align:super;margin-left:.04em}
   .sub{margin-top:26px;font-size:22px;line-height:1.5;color:var(--muted)}
   .sub strong{color:var(--text);font-weight:500}
   .sub strong:empty{display:none}
@@ -803,6 +806,7 @@
   .plan-notes{max-width:680px;margin:34px auto 0;padding:0;border:0;background:none;
     color:rgba(255,255,255,.5);font-size:13.5px;line-height:1.6;text-align:center}
   .plan-notes p+p{margin-top:4px}
+  .plan-notes .note-foot{margin-bottom:10px}
   .plan-notes + .plan-note{margin-top:22px}
   @media (max-width:600px){
     .plan-notes{margin-top:26px;font-size:12.5px;line-height:1.55;padding:0 6px}
@@ -852,8 +856,8 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1><span data-i18n="h1_a">A website doesn't have to cost thousands.</span></h1>
-      <p class="sub"><span data-i18n="sub_a">We build simple sites for small businesses. Starting at $199 + $29 a month. No big agency prices. No confusing contracts.</span><strong data-i18n="sub_b"></strong></p>
+      <h1><span data-i18n="h1_a" data-i18n-price>Websites for small businesses. Starting at $199.</span></h1>
+      <p class="sub"><span data-i18n="sub_a">You don't have to spend thousands or figure it out yourself. We build the site, set up the booking form, and keep it running. You focus on the work.</span><strong data-i18n="sub_b"></strong></p>
       <div class="cta-row">
         <a class="btn btn-outline btn-lg" href="#how" data-i18n="demo">Learn more</a>
         <div class="btn-stack">
@@ -962,6 +966,7 @@
       <button type="button" class="cdot" aria-label="Show Premium plan" data-i18n-aria="dot_premium"><span></span></button>
     </div>
     <div class="plan-notes">
+      <p class="note-foot" data-i18n="note_monthly">*Plus a monthly plan starting at $29/mo.</p>
       <p data-i18n="note_changes">Changes = simple updates (prices, add/remove service, photos, text)</p>
       <p data-i18n="note_ownership">Ownership: Starter site is removed on cancel; Pro and Premium keep the site</p>
       <p data-i18n="note_decals">Decals are included only on Premium (available as add-on on others if needed)</p>
@@ -1132,8 +1137,8 @@ No cancellation fees either way.</div></details>
       cf_aria: "Live demo sites", cf_prev: "Previous demo", cf_next: "Next demo", cf_dots_aria: "Demo sites",
       dot_demo_a: "Show Theme A demo", dot_demo_0: "Show OG Design demo", dot_demo_b: "Show Theme B demo",
       choose_starter: "Choose Starter", choose_pro: "Choose Pro", choose_premium: "Choose Premium", sms_plan: "Plan", demo: "Learn more",
-      eyebrow: "For mobile car detailers", h1_a: "A website doesn't have to cost thousands.",
-      sub_a: "We build simple sites for small businesses. Starting at $199 + $29 a month. No big agency prices. No confusing contracts.", sub_b: "",
+      eyebrow: "For mobile car detailers", h1_a: "Websites for small businesses. Starting at $199.",
+      sub_a: "You don't have to spend thousands or figure it out yourself. We build the site, set up the booking form, and keep it running. You focus on the work.", sub_b: "",
       pt1: "Done for you", pt2: "No contracts", pt3: "South Bay local",
       browser_aria: "Open the live demo site, agtdetail.com",
       cap_a: "A real site we built.", cap_b: "Tap to try it live", try_live: "Try the live demo",
@@ -1144,6 +1149,7 @@ No cancellation fees either way.</div></details>
       pl_x1: "Everything in Pro", pl_x2: "6 pages", pl_x3: "6 change requests/month", pl_x4: "Priority changes", pl_x5: "2 van QR decals included", pl_x6: "Digital business card with smart QR", pl_x7: "You keep the site if you cancel",
       note_plan: "Month to month. Cancel anytime. Or pay yearly and get 2 months free.",
       note4: "Pay by card, cash, Zelle, Venmo, or Cash App.",
+      note_monthly: "*Plus a monthly plan starting at $29/mo.",
       note_changes: "Changes = simple updates (prices, add/remove service, photos, text)",
       note_ownership: "Ownership: Starter site is removed on cancel; Pro and Premium keep the site",
       note_decals: "Decals are included only on Premium (available as add-on on others if needed)",
@@ -1208,8 +1214,8 @@ No cancellation fees either way.</div></details>
       cf_aria: "Sitios demo en vivo", cf_prev: "Demo anterior", cf_next: "Demo siguiente", cf_dots_aria: "Sitios demo",
       dot_demo_a: "Ver el demo del Tema A", dot_demo_0: "Ver el demo de OG Design", dot_demo_b: "Ver el demo del Tema B",
       choose_starter: "Elegir Starter", choose_pro: "Elegir Pro", choose_premium: "Elegir Premium", sms_plan: "Plan", demo: "Más información",
-      eyebrow: "Para detailers móviles", h1_a: "Un sitio web no tiene que costar miles.",
-      sub_a: "Creamos sitios sencillos para pequeños negocios. Desde $199 + $29 al mes. Sin precios de grandes agencias. Sin contratos confusos.", sub_b: "",
+      eyebrow: "Para detailers móviles", h1_a: "Sitios web para pequeños negocios. Desde $199.",
+      sub_a: "No tienes que gastar miles ni hacerlo tú solo. Nosotros creamos el sitio, configuramos el formulario de reservas y lo mantenemos funcionando. Tú enfócate en tu trabajo.", sub_b: "",
       pt1: "Hecho por mí", pt2: "Sin contratos", pt3: "Del South Bay",
       browser_aria: "Abrir el sitio demo en vivo, agtdetail.com",
       cap_a: "Un sitio real que hicimos.", cap_b: "Tócalo para probarlo en vivo", try_live: "Pruébalo en vivo",
@@ -1220,6 +1226,7 @@ No cancellation fees either way.</div></details>
       pl_x1: "Todo lo de Pro", pl_x2: "6 páginas", pl_x3: "6 cambios al mes", pl_x4: "Cambios prioritarios", pl_x5: "2 calcomanías QR para tu van incluidas", pl_x6: "Tarjeta de presentación digital con QR inteligente", pl_x7: "Te quedas con el sitio si cancelas",
       note_plan: "Mes a mes. Cancela cuando quieras. O paga por año y llévate 2 meses gratis.",
       note4: "Paga con tarjeta, efectivo, Zelle, Venmo o Cash App.",
+      note_monthly: "*Más un plan mensual desde $29 al mes.",
       note_changes: "Cambios = actualizaciones sencillas (precios, agregar o quitar servicios, fotos, texto)",
       note_ownership: "Propiedad: el sitio Starter se elimina al cancelar; con Pro y Premium te quedas con el sitio",
       note_decals: "Las calcomanías solo vienen incluidas en Premium (disponibles como extra en los otros planes si las necesitas)",
@@ -1372,10 +1379,39 @@ No cancellation fees either way.</div></details>
   let lastThanks = null; // remember thank-you state so it re-renders when the language changes
   const t = (k) => (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : I18N.en[k];
 
+  // Hero headline: the price ("$199", or a {price} placeholder followed by the amount) is shown larger and extra bold,
+  // with a small superscript asterisk right after it. Text is inserted as text nodes only (no HTML from the sheet).
+  function renderPriceHeadline(el, txt) {
+    txt = String(txt);
+    let i = -1, len = 0;
+    const ph = txt.indexOf("{price}");
+    const m = /\$\s?\d[\d,.]*/.exec(ph >= 0 ? txt.slice(ph + 7) : txt);
+    if (ph >= 0) { i = ph; len = 7 + (m && m.index === 0 ? m[0].replace(/[.,]+$/, "").length : 0); }
+    else if (m) { i = m.index; len = m[0].replace(/[.,]+$/, "").length; }
+    el.textContent = "";
+    if (i < 0) { el.textContent = txt; return; }
+    let price = txt.slice(i, i + len).replace("{price}", "");
+    let rest = txt.slice(i + len);
+    if (rest.charAt(0) === "*") rest = rest.slice(1);          // avoid a doubled asterisk
+    el.appendChild(document.createTextNode(txt.slice(0, i)));
+    const span = document.createElement("span");
+    span.className = "h1-price";
+    span.appendChild(document.createTextNode(price));
+    const sup = document.createElement("sup");
+    sup.textContent = "*";
+    span.appendChild(sup);
+    el.appendChild(span);
+    el.appendChild(document.createTextNode(rest));
+  }
+
   function applyLang(lang, save) {
     LANG = (lang === "es") ? "es" : "en";
     document.documentElement.lang = LANG;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const txt = t(el.getAttribute("data-i18n"));
+      if (el.hasAttribute("data-i18n-price")) { renderPriceHeadline(el, txt); return; }
+      el.textContent = txt;
+    });
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"))); });
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
