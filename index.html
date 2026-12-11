@@ -45,9 +45,9 @@
   /* v26: black page; iPhone Safari status-bar / overscroll areas follow the black <html> background (theme-color #0A0A0B). */
   html{background-color:var(--bg)}
   body{background:var(--bg);color:var(--text);
-    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;}
-  h1,h2,h3,.brand,.price,.step-num{font-family:"Sora","Inter",sans-serif}
+  h1,h2,h3,.brand,.price,.step-num{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif}
   a{color:inherit;text-decoration:none}
   .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 64px}
   .nw{white-space:nowrap}
@@ -71,7 +71,7 @@
   .top-inner{display:flex;align-items:center;justify-content:space-between;height:84px}
   .brand{display:flex;align-items:center;gap:14px;font-weight:600;font-size:19px;letter-spacing:.01em;white-space:nowrap}
   .brand .mono{width:40px;height:40px;border-radius:10px;border:1px solid var(--red-light);
-    display:flex;align-items:center;justify-content:center;font-family:"Sora",sans-serif;
+    display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
     font-weight:700;font-size:16px;background:linear-gradient(145deg,#1C1C1F,#0F0F11)}
   .brand .mono span{background:linear-gradient(180deg,#FFFFFF,#FFD6DF);-webkit-background-clip:text;color:transparent}
   .brand small{color:var(--red-light);font-weight:500}
@@ -82,7 +82,7 @@
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--red-light);font-weight:600;margin-bottom:26px}
   .eyebrow::before{content:"";width:34px;height:1px;background:var(--red-light)}
-  h1{font-size:68px;line-height:1.06;letter-spacing:-.025em;font-weight:600}
+  h1{font-size:68px;line-height:1.04;letter-spacing:-.02em;font-weight:700}
   .sub{margin-top:26px;font-size:22px;line-height:1.5;color:var(--muted)}
   .sub strong{color:var(--text);font-weight:500}
   .cta-row{display:flex;gap:16px;margin-top:42px;align-items:flex-start}
@@ -113,7 +113,7 @@
   .sec.alt{background:var(--bg2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
     .sec-head{text-align:center;max-width:900px;margin:0 auto 56px}
   .sec-kicker{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--lg);font-weight:600}
-  h2{font-size:44px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin-top:14px}
+  h2{font-size:44px;line-height:1.1;letter-spacing:-.02em;font-weight:700;margin-top:14px}
 
   /* Steps */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
@@ -176,7 +176,7 @@
   .trust{padding:64px 0;border-bottom:1px solid var(--line-soft)}
   .trust-inner{display:flex;align-items:center;justify-content:center;gap:22px;text-align:center}
   .trust .pin{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--red-light)}
-  .trust p{font-family:"Sora",sans-serif;font-size:26px;font-weight:500;line-height:1.4}
+  .trust p{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;font-size:26px;font-weight:500;line-height:1.4}
   .trust p span{color:var(--red-light)}
 
   /* Footer CTA */
@@ -227,7 +227,7 @@
     box-shadow:0 1px 0 rgba(0,0,0,.03)}
   .top-strip{display:none}
   .top-inner{height:64px}
-  header.top .brand{font-family:"Sora","Inter",sans-serif;font-weight:800;font-size:25px;letter-spacing:-.03em;color:var(--bg);gap:7px}
+  header.top .brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;font-weight:800;font-size:25px;letter-spacing:-.03em;color:var(--bg);gap:7px}
   header.top .brand span{font-weight:800;color:var(--bg);margin-left:7px}
   .nav{display:flex;align-items:center;gap:30px;margin-left:48px;margin-right:auto}
   .nav a{font-size:15.5px;font-weight:500;color:var(--bg);white-space:nowrap;transition:color .15s ease}
@@ -247,7 +247,7 @@
   .lang-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 4px);border-radius:999px;background:var(--bg);
     transition:transform .25s cubic-bezier(.22,.8,.22,1);pointer-events:none}
   .lang[data-active="es"] .lang-thumb{transform:translateX(calc(100% + 2px))}
-  .lang-opt{position:relative;z-index:1;font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;color:#5C5C63;
+  .lang-opt{position:relative;z-index:1;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:.06em;color:#5C5C63;
     padding:7px 10px;border-radius:999px;transition:color .2s ease;pointer-events:none;min-width:30px;text-align:center}
   .lang[data-active="en"] .lang-opt[data-lang="en"],.lang[data-active="es"] .lang-opt[data-lang="es"]{color:#FFFFFF}
   .lang:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
@@ -269,7 +269,7 @@
   .faq{border:1px solid rgba(255,255,255,.10);border-radius:16px;background:var(--card);transition:border-color .2s ease,background .2s ease}
   .faq[open]{border-color:rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(255,255,255,.06),var(--card) 70%)}
   .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;
-    padding:20px 24px;font-family:"Sora","Inter",sans-serif;font-size:18px;font-weight:500;line-height:1.4;border-radius:16px;
+    padding:20px 24px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;font-size:18px;font-weight:500;line-height:1.4;border-radius:16px;
     -webkit-tap-highlight-color:transparent}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"";flex:none;width:11px;height:11px;margin-right:4px;border-right:2px solid var(--lg);border-bottom:2px solid var(--lg);
@@ -705,6 +705,30 @@
     #how .sec-head{margin-bottom:26px}
     #how .steps{padding-top:6px}
   }
+
+  /* ===== v29: trueHuman-style buttons, tighter section spacing ===== */
+  .btn{border-radius:14px}
+  .btn-gold{background:#B31942;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.14), 0 8px 22px rgba(179,25,66,.32)}
+  .btn-outline{border:1px solid rgba(255,255,255,.18);color:#FFFFFF;background:rgba(255,255,255,.08);
+    -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+  /* hero buttons side by side on every width: Learn more (glass) left, Sign up (red) right */
+  .hero-copy .cta-row{flex-direction:row;align-items:stretch;gap:12px}
+  .hero-copy .cta-row > .btn-outline,.hero-copy .cta-row > .btn-stack{flex:0 1 auto}
+  @media (max-width:600px){
+    .hero-copy .cta-row{flex-direction:row;align-items:stretch;gap:12px;margin-top:28px}
+    .hero-copy .cta-row > .btn-outline,.hero-copy .cta-row .btn-stack{width:auto;flex:1 1 0}
+    .hero-copy .cta-row .btn-stack .btn{width:100%}
+    .hero-copy .cta-row .btn-lg{padding:15px 14px;font-size:16px}
+  }
+  @media (max-width:359px){ .hero-copy .cta-row .btn-lg{font-size:15px;padding:14px 10px;gap:6px} }
+  /* section spacing roughly halved */
+  .sec{padding:52px 0}
+  .final{padding:56px 0 48px}
+  @media (max-width:600px){
+    .sec{padding:36px 0}
+    .final{padding:38px 0 34px}
+  }
 </style>
 </head>
 <body>
@@ -740,18 +764,13 @@
       <h1><span data-i18n="h1_a">Booking Websites for</span> <span class="gold-text" data-i18n="h1_b">Mobile Detailers.</span></h1>
       <p class="sub"><span data-i18n="sub_a">Your website. Your packages. Your prices.</span> <strong data-i18n="sub_b">Live in days.</strong></p>
       <div class="cta-row">
+        <a class="btn btn-outline btn-lg" href="#how" data-i18n="demo">Learn more</a>
         <div class="btn-stack">
           <a class="btn btn-gold btn-lg" href="#pricing">
             <span data-i18n="cta">Sign up</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
         </div>
-        <a class="btn btn-outline btn-lg" href="#how" data-i18n="demo">Learn more</a>
-      </div>
-      <div class="hero-points">
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pt1">Done for you</span></span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pt2">No contracts</span></span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pt3">South Bay local</span></span>
       </div>
     </div>
 
