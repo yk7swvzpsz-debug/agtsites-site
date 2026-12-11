@@ -670,6 +670,29 @@
     header.top .wrap{padding:0 12px 0 16px}
     header.top .top-inner{height:56px}
   }
+
+  /* ===== v27: EN/ES toggle fades out + collapses once the page is scrolled past ~40px ===== */
+  .lang-slot{display:inline-flex;align-items:center;justify-content:flex-end;overflow:hidden;
+    max-width:160px;opacity:1;
+    transition:max-width .25s cubic-bezier(.22,.8,.22,1), margin-right .25s cubic-bezier(.22,.8,.22,1), opacity .25s ease}
+  .lang-slot > .lang{flex:none;
+    transition:transform .25s cubic-bezier(.22,.8,.22,1)}
+  .lang-slot.is-away{max-width:0;margin-right:-12px;opacity:0;pointer-events:none}
+  .lang-slot.is-away > .lang{transform:scale(.85)}
+  @media (max-width:600px){ .lang-slot.is-away{margin-right:-8px} }
+  @media (prefers-reduced-motion:reduce){
+    .lang-slot,.lang-slot > .lang{transition:none}
+  }
+
+  /* ===== v27: FAQ as a clean list (no card boxes), hairline dividers between rows ===== */
+  .faq-list{gap:0;border-bottom:1px solid rgba(255,255,255,.10)}
+  .faq,.faq[open]{border:0;border-top:1px solid rgba(255,255,255,.10);border-radius:0;background:none;transition:none}
+  .faq summary{padding:20px 4px;border-radius:6px}
+  .faq .ans{padding:0 4px 22px}
+  @media (max-width:600px){
+    .faq summary{padding:20px 2px}
+    .faq .ans{padding:0 2px 20px}
+  }
 </style>
 </head>
 <body>
@@ -689,11 +712,11 @@
       </a>
     </nav>
     <div class="top-actions">
-      <button type="button" class="lang" id="langToggle" data-active="en" aria-label="Switch to Spanish" data-i18n-aria="lang_switch">
+      <span class="lang-slot" id="langSlot"><button type="button" class="lang" id="langToggle" data-active="en" aria-label="Switch to Spanish" data-i18n-aria="lang_switch">
         <span class="lang-thumb" aria-hidden="true"></span>
         <span class="lang-opt" data-lang="en" lang="en" aria-hidden="true">EN</span>
         <span class="lang-opt" data-lang="es" lang="es" aria-hidden="true">ES</span>
-      </button>
+      </button></span>
       <a class="btn btn-gold btn-sm top-cta" href="#pricing" data-i18n="cta">Sign up</a>
     </div>
   </div>
@@ -1503,6 +1526,34 @@
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
     cards.forEach(function (c) { io.observe(c); });
+  })();
+</script>
+<script>
+  // ===== v27: hide the EN/ES toggle after scrolling past ~40px; show it again at the top =====
+  (function () {
+    var slot = document.getElementById("langSlot");
+    var btn = document.getElementById("langToggle");
+    if (!slot || !btn) return;
+    var away = null, ticking = false;
+    function set(hide) {
+      if (hide === away) return;
+      away = hide;
+      slot.classList.toggle("is-away", hide);
+      if (hide) {
+        if (document.activeElement === btn) btn.blur();
+        btn.setAttribute("aria-hidden", "true");
+        btn.setAttribute("tabindex", "-1");
+      } else {
+        btn.removeAttribute("aria-hidden");
+        btn.removeAttribute("tabindex");
+      }
+    }
+    function upd() { ticking = false; set((window.scrollY || window.pageYOffset || 0) > 40); }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("pageshow", req);   // refresh-to-top / back-forward cache
+    window.addEventListener("load", req);
+    upd();
   })();
 </script>
 </body>
