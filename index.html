@@ -85,6 +85,7 @@
   h1{font-size:68px;line-height:1.04;letter-spacing:-.02em;font-weight:700}
   .sub{margin-top:26px;font-size:22px;line-height:1.5;color:var(--muted)}
   .sub strong{color:var(--text);font-weight:500}
+  .sub strong:empty{display:none}
   .cta-row{display:flex;gap:16px;margin-top:42px;align-items:flex-start}
   .hero-points{display:flex;gap:28px;margin-top:40px;color:rgba(255,255,255,.84);font-size:15px}
   .hero-points span{display:flex;align-items:center;gap:8px}
@@ -206,6 +207,9 @@
     .hero-inner{gap:36px}
     .hero-copy .cta-row{flex-direction:column;align-items:flex-start;gap:14px}
     .hero-copy .cta-row .btn-stack,.hero-copy .cta-row .btn-lg{width:min(100%,300px)}
+  }
+  @media (min-width:1200px){
+    h1{font-size:56px}
   }
   @media (min-width:601px) and (max-width:1024px){
     .hero-inner{grid-template-columns:1fr;gap:56px;text-align:center}
@@ -839,8 +843,8 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1><span data-i18n="h1_a">Your Website, Booking Jobs While You Work.</span></h1>
-      <p class="sub"><span data-i18n="sub_a">Your website. Your packages. Your prices.</span> <strong data-i18n="sub_b">Live in days.</strong></p>
+      <h1><span data-i18n="h1_a">A website doesn't have to cost thousands.</span></h1>
+      <p class="sub"><span data-i18n="sub_a">We build simple sites for small businesses. Starting at $199 + $29 a month. No big agency prices. No confusing contracts.</span><strong data-i18n="sub_b"></strong></p>
       <div class="cta-row">
         <a class="btn btn-outline btn-lg" href="#how" data-i18n="demo">Learn more</a>
         <div class="btn-stack">
@@ -887,7 +891,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-kicker" data-i18n="nav_pricing">Pricing</div>
-      <h2 data-i18n="pricing_h">Simple plans, no surprises</h2>
+      <h2 data-i18n="pricing_h">Choose a plan that fits your business</h2>
     </div>
     <div class="plans" id="plansTrack">
       <div class="plan starter">
@@ -964,7 +968,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-kicker" data-i18n="nav_how">How it works</div>
-      <h2 data-i18n="how_h">Three steps to your own booking site</h2>
+      <h2 data-i18n="how_h">3 steps to your website</h2>
     </div>
     <div class="steps" id="stepsTrack">
       <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">01</span></div><h3 data-i18n="step1">Send me your packages and prices</h3><p class="step-desc" data-i18n="step1_desc">Text me your services, prices and a few photos. Takes 5 minutes.</p></div>
@@ -1123,12 +1127,12 @@
       cf_aria: "Live demo sites", cf_prev: "Previous demo", cf_next: "Next demo", cf_dots_aria: "Demo sites",
       dot_demo_a: "Show Theme A demo", dot_demo_0: "Show OG Design demo", dot_demo_b: "Show Theme B demo",
       choose_starter: "Choose Starter", choose_pro: "Choose Pro", choose_premium: "Choose Premium", sms_plan: "Plan", demo: "Learn more",
-      eyebrow: "For mobile car detailers", h1_a: "Your Website, Booking Jobs While You Work.",
-      sub_a: "Your website. Your packages. Your prices.", sub_b: "Live in days.",
+      eyebrow: "For mobile car detailers", h1_a: "A website doesn't have to cost thousands.",
+      sub_a: "We build simple sites for small businesses. Starting at $199 + $29 a month. No big agency prices. No confusing contracts.", sub_b: "",
       pt1: "Done for you", pt2: "No contracts", pt3: "South Bay local",
       browser_aria: "Open the live demo site, agtdetail.com",
       cap_a: "A real site we built.", cap_b: "Tap to try it live", try_live: "Try the live demo",
-      pricing_h: "Simple plans, no surprises", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
+      pricing_h: "Choose a plan that fits your business", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
       price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
       pl_s1: "Your site on our domain", pl_s2: "Booking form", pl_s3: "Email lead alerts", pl_s4: "2 pages", pl_s5: "2 change requests/month", pl_s6: "Site comes down if you cancel",
       pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Email + text lead alerts", pl_p4: "4 pages", pl_p5: "Full before/after gallery", pl_p6: "Review request text", pl_p7: "4 change requests/month", pl_p8: "You keep the site if you cancel",
@@ -1139,7 +1143,7 @@
       note_ownership: "Ownership: Starter site is removed on cancel; Pro and Premium keep the site",
       note_decals: "Decals are included only on Premium (available as add-on on others if needed)",
       note_alerts: "Lead alerts: email only on Starter, email + text on Pro and Premium",
-      how_h: "Three steps to your own booking site",
+      how_h: "3 steps to your website",
       step1: "Send me your packages and prices", step2: "I build and host your site", step3: "Customers book and you get a text alert",
       step1_desc: "Text me your services, prices and a few photos. Takes 5 minutes.",
       step2_desc: "I build your site and send you a preview link to approve.",
@@ -1195,12 +1199,12 @@
       cf_aria: "Sitios demo en vivo", cf_prev: "Demo anterior", cf_next: "Demo siguiente", cf_dots_aria: "Sitios demo",
       dot_demo_a: "Ver el demo del Tema A", dot_demo_0: "Ver el demo de OG Design", dot_demo_b: "Ver el demo del Tema B",
       choose_starter: "Elegir Starter", choose_pro: "Elegir Pro", choose_premium: "Elegir Premium", sms_plan: "Plan", demo: "Más información",
-      eyebrow: "Para detailers móviles", h1_a: "Tu sitio web, agendando trabajos mientras trabajas.",
-      sub_a: "Tu sitio web. Tus paquetes. Tus precios.", sub_b: "Listo en días.",
+      eyebrow: "Para detailers móviles", h1_a: "Un sitio web no tiene que costar miles.",
+      sub_a: "Creamos sitios sencillos para pequeños negocios. Desde $199 + $29 al mes. Sin precios de grandes agencias. Sin contratos confusos.", sub_b: "",
       pt1: "Hecho por mí", pt2: "Sin contratos", pt3: "Del South Bay",
       browser_aria: "Abrir el sitio demo en vivo, agtdetail.com",
       cap_a: "Un sitio real que hicimos.", cap_b: "Tócalo para probarlo en vivo", try_live: "Pruébalo en vivo",
-      pricing_h: "Planes claros, sin sorpresas", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular", best_value: "Mejor valor",
+      pricing_h: "Elige un plan que se adapte a tu negocio", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular", best_value: "Mejor valor",
       price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
       pl_s1: "Tu sitio en nuestro dominio", pl_s2: "Formulario de reservas", pl_s3: "Alertas de clientes por email", pl_s4: "2 páginas", pl_s5: "2 cambios al mes", pl_s6: "El sitio se da de baja si cancelas",
       pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Alertas de clientes por email + texto", pl_p4: "4 páginas", pl_p5: "Galería completa de antes y después", pl_p6: "Mensaje de texto para pedir reseñas", pl_p7: "4 cambios al mes", pl_p8: "Te quedas con el sitio si cancelas",
@@ -1211,7 +1215,7 @@
       note_ownership: "Propiedad: el sitio Starter se elimina al cancelar; con Pro y Premium te quedas con el sitio",
       note_decals: "Las calcomanías solo vienen incluidas en Premium (disponibles como extra en los otros planes si las necesitas)",
       note_alerts: "Alertas de clientes: solo email en Starter, email + texto en Pro y Premium",
-      how_h: "Tres pasos para tener tu propio sitio de reservas",
+      how_h: "3 pasos para tu sitio web",
       step1: "Mándame tus paquetes y precios", step2: "Yo creo y hospedo tu sitio", step3: "Tus clientes reservan y te llega un texto",
       step1_desc: "Mándame tus servicios, precios y unas fotos. Toma 5 minutos.",
       step2_desc: "Hago tu sitio y te mando un enlace para que lo apruebes.",
