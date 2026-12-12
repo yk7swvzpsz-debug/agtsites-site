@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0A0B">
+<title>Terms | AGT Sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A0A0B;--ice:#8FD3FF;--text:#FFFFFF;--body:rgba(255,255,255,.74);--muted:rgba(255,255,255,.42)}
+  *{box-sizing:border-box}
+  html{background:var(--bg);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+
+  /* top bar: wordmark left, EN/ES right */
+  header.top{padding:22px 0 6px}
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-family:"Pirata One",serif;font-weight:400;font-size:26px;letter-spacing:.02em;line-height:1;color:#FFFFFF;text-decoration:none}
+  .brand span{margin-left:6px}
+  .brand:focus-visible,.lang:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:6px}
+
+  .lang{position:relative;display:inline-flex;align-items:center;padding:3px;border-radius:999px;gap:2px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .lang-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 4px);border-radius:999px;background:#FFFFFF;
+    transition:transform .25s cubic-bezier(.22,.8,.22,1);pointer-events:none}
+  .lang[data-active="es"] .lang-thumb{transform:translateX(calc(100% + 2px))}
+  .lang-opt{position:relative;z-index:1;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:.06em;
+    color:rgba(255,255,255,.70);padding:7px 10px;border-radius:999px;transition:color .2s ease;pointer-events:none;min-width:30px;text-align:center}
+  .lang[data-active="en"] .lang-opt[data-lang="en"],.lang[data-active="es"] .lang-opt[data-lang="es"]{color:#0A0A0B}
+  @media (max-width:600px){ .lang{min-height:44px} .lang-opt{padding:8px 11px} }
+  @media (prefers-reduced-motion:reduce){ .lang-thumb{transition:none} }
+
+  main{padding:48px 0 24px}
+  h1{margin:0;font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+  .updated{margin:12px 0 0;font-size:13px;color:var(--muted)}
+
+  .terms{margin-top:44px}
+  .terms section{padding:26px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .terms section:first-child{border-top:0;padding-top:0}
+  h2{margin:0 0 8px;font-size:19px;font-weight:600;letter-spacing:-.01em;color:#FFFFFF}
+  h2::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ice);opacity:.85;
+    margin-right:10px;vertical-align:3px}
+  .terms p{margin:0;font-size:16px;color:var(--body)}
+  .terms ul.terms-list{margin:14px 0 0;padding:0;list-style:none}
+  .terms ul.terms-list li{position:relative;margin:0 0 10px;padding-left:18px;font-size:15.5px;line-height:1.6;color:var(--body)}
+  .terms ul.terms-list li:last-child{margin-bottom:0}
+  .terms ul.terms-list li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.38)}
+  .terms ul.terms-list strong{font-weight:600;color:#FFFFFF}
+  .terms a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(143,211,255,.35)}
+  .terms a:hover{border-bottom-color:var(--ice)}
+
+  footer.foot{padding:28px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:center}
+  footer.foot a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none}
+  footer.foot a:hover{color:#FFFFFF}
+
+  @media (max-width:600px){
+    main{padding-top:36px}
+    h1{font-size:42px}
+    .terms{margin-top:34px}
+    .terms section{padding:22px 0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="https://agtsites.com/" aria-label="AGT Sites" data-i18n-aria="brand_aria">AGT<span>Sites</span></a>
+    <button type="button" class="lang" id="langToggle" data-active="en" aria-label="Switch to Spanish" data-i18n-aria="lang_switch">
+      <span class="lang-thumb" aria-hidden="true"></span>
+      <span class="lang-opt" data-lang="en" lang="en" aria-hidden="true">EN</span>
+      <span class="lang-opt" data-lang="es" lang="es" aria-hidden="true">ES</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n="h1">Terms</h1>
+  <p class="updated" data-i18n="updated">Last updated December 11, 2026</p>
+
+  <div class="terms">
+    <section>
+      <h2 data-i18n="h_build">What we build</h2>
+      <p data-i18n="p_build">AGT Sites builds and hosts booking websites for mobile detailers. Each plan includes the pages listed for it. Extra pages or big redesigns are quoted before any work starts.</p>
+    </section>
+    <section>
+      <h2 data-i18n="h_domain">Domain</h2>
+      <p data-i18n="p_domain">Every plan includes a .com of your choice. We cover up to $20 a year; pricier domains are quoted first.</p>
+    </section>
+    <section>
+      <h2 data-i18n="h_refunds">Refunds</h2>
+      <p data-i18n="p_refunds">Full refund if you cancel before we start. If you cancel mid-build, we refund half the setup fee. Once your site is delivered, the setup fee is non-refundable.</p>
+    </section>
+    <section>
+      <h2 data-i18n="h_cancel">Canceling</h2>
+      <p data-i18n="p_cancel">Cancel anytime, no cancellation fees. No refunds for partial months.</p>
+      <ul class="terms-list">
+        <li><strong data-i18n="li_starter_k">Starter:</strong> <span data-i18n="li_starter">your site stays live until the end of the month you've paid for, then comes down. The domain stays with AGT Sites.</span></li>
+        <li><strong data-i18n="li_pro_k">Pro and Premium:</strong> <span data-i18n="li_pro">you keep the site. When you cancel, we transfer your domain to you, send your site files and photos, and stop making updates. Booking and contact forms only work while we host your site.</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2 data-i18n="h_missed">Missed payments</h2>
+      <p data-i18n="p_missed">If a monthly payment fails and isn't fixed within 7 days, your site is paused until it's paid.</p>
+    </section>
+    <section>
+      <h2 data-i18n="h_photos">Photos and logos</h2>
+      <p data-i18n="p_photos">Only send photos and logos you have the right to use. If any aren't yours, we can swap in stock photos.</p>
+    </section>
+    <section>
+      <h2 data-i18n="h_pay">Payments and bookings</h2>
+      <p data-i18n="p_pay">If your site takes payments, the Stripe account and its fees are yours. No-shows, cancellations, and disputes with your customers are between you and them.</p>
+    </section>
+    <section>
+      <h2 data-i18n="h_down">Downtime</h2>
+      <p data-i18n="p_down">We work hard to keep your site running, but we're not responsible for outages or lost bookings. Our liability is limited to what you've paid us.</p>
+    </section>
+    <section>
+      <h2 data-i18n="h_questions">Questions</h2>
+      <p><span data-i18n="p_questions_a">Text or message us through</span> <a href="https://agtsites.com/">agtsites.com</a><span data-i18n="p_questions_b">.</span></p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><a href="https://agtsites.com/" data-i18n="back">Back to AGT Sites</a></div>
+</footer>
+
+<script>
+  var T = {
+    en: {
+      title: "Terms | AGT Sites", h1: "Terms", updated: "Last updated December 11, 2026",
+      h_build: "What we build",
+      p_build: "AGT Sites builds and hosts booking websites for mobile detailers. Each plan includes the pages listed for it. Extra pages or big redesigns are quoted before any work starts.",
+      h_domain: "Domain",
+      p_domain: "Every plan includes a .com of your choice. We cover up to $20 a year; pricier domains are quoted first.",
+      h_refunds: "Refunds",
+      p_refunds: "Full refund if you cancel before we start. If you cancel mid-build, we refund half the setup fee. Once your site is delivered, the setup fee is non-refundable.",
+      h_cancel: "Canceling",
+      p_cancel: "Cancel anytime, no cancellation fees. No refunds for partial months.",
+      li_starter_k: "Starter:",
+      li_starter: "your site stays live until the end of the month you've paid for, then comes down. The domain stays with AGT Sites.",
+      li_pro_k: "Pro and Premium:",
+      li_pro: "you keep the site. When you cancel, we transfer your domain to you, send your site files and photos, and stop making updates. Booking and contact forms only work while we host your site.",
+      h_missed: "Missed payments",
+      p_missed: "If a monthly payment fails and isn't fixed within 7 days, your site is paused until it's paid.",
+      h_photos: "Photos and logos",
+      p_photos: "Only send photos and logos you have the right to use. If any aren't yours, we can swap in stock photos.",
+      h_pay: "Payments and bookings",
+      p_pay: "If your site takes payments, the Stripe account and its fees are yours. No-shows, cancellations, and disputes with your customers are between you and them.",
+      h_down: "Downtime",
+      p_down: "We work hard to keep your site running, but we're not responsible for outages or lost bookings. Our liability is limited to what you've paid us.",
+      h_questions: "Questions", p_questions_a: "Text or message us through", p_questions_b: ".",
+      back: "Back to AGT Sites", brand_aria: "AGT Sites", lang_switch: "Switch to Spanish"
+    },
+    es: {
+      title: "Términos | AGT Sites", h1: "Términos", updated: "Última actualización: 11 de diciembre de 2026",
+      h_build: "Lo que hacemos",
+      p_build: "AGT Sites crea y hospeda sitios web con reservas para detailers móviles. Cada plan incluye las páginas que se indican para ese plan. Las páginas extra o los rediseños grandes se cotizan antes de empezar cualquier trabajo.",
+      h_domain: "Dominio",
+      p_domain: "Todos los planes incluyen un dominio .com a tu elección. Nosotros cubrimos hasta $20 al año; los dominios más caros se cotizan primero.",
+      h_refunds: "Reembolsos",
+      p_refunds: "Reembolso completo si cancelas antes de que empecemos. Si cancelas a mitad del proceso, te reembolsamos la mitad del costo de configuración. Una vez entregado tu sitio, el costo de configuración no es reembolsable.",
+      h_cancel: "Cancelación",
+      p_cancel: "Cancela cuando quieras, sin cargos por cancelación. No hay reembolsos por meses parciales.",
+      li_starter_k: "Starter:",
+      li_starter: "tu sitio sigue activo hasta el final del mes que ya pagaste y después se da de baja. El dominio se queda con AGT Sites.",
+      li_pro_k: "Pro y Premium:",
+      li_pro: "te quedas con el sitio. Cuando cancelas, te transferimos tu dominio, te mandamos los archivos y las fotos de tu sitio, y dejamos de hacer actualizaciones. Los formularios de reservas y de contacto solo funcionan mientras nosotros hospedamos tu sitio.",
+      h_missed: "Pagos atrasados",
+      p_missed: "Si un pago mensual falla y no se resuelve en 7 días, tu sitio se pausa hasta que se pague.",
+      h_photos: "Fotos y logos",
+      p_photos: "Mándanos solo fotos y logos que tengas derecho a usar. Si alguno no es tuyo, podemos cambiarlo por fotos de stock.",
+      h_pay: "Pagos y reservas",
+      p_pay: "Si tu sitio acepta pagos, la cuenta de Stripe y sus comisiones son tuyas. Las inasistencias, cancelaciones y disputas con tus clientes son asunto entre tú y ellos.",
+      h_down: "Interrupciones del servicio",
+      p_down: "Trabajamos duro para mantener tu sitio funcionando, pero no somos responsables por interrupciones ni por reservas perdidas. Nuestra responsabilidad se limita a lo que nos hayas pagado.",
+      h_questions: "Preguntas", p_questions_a: "Mándanos un texto o un mensaje por", p_questions_b: ".",
+      back: "Volver a AGT Sites", brand_aria: "AGT Sites", lang_switch: "Cambiar a inglés"
+    }
+  };
+  var LANG = "en";
+  function applyLang(lang, save) {
+    LANG = (lang === "es") ? "es" : "en";
+    var d = T[LANG];
+    document.documentElement.lang = LANG;
+    document.title = d.title;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (d[k] != null) el.textContent = d[k];
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria");
+      if (d[k] != null) el.setAttribute("aria-label", d[k]);
+    });
+    var lt = document.getElementById("langToggle");
+    if (lt) lt.setAttribute("data-active", LANG);
+    if (save) { try { localStorage.setItem("agtLang", LANG); } catch (e) {} }   // same key as the main page
+  }
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("agtLang"); } catch (e) {}
+    var auto = (navigator.language || "").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+    applyLang(saved || auto, false);
+    var lt = document.getElementById("langToggle");
+    if (lt) lt.addEventListener("click", function () { applyLang(LANG === "es" ? "en" : "es", true); });
+  })();
+</script>
+</body>
+</html>
