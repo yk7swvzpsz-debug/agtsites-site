@@ -51,6 +51,7 @@
   .terms ul.terms-list li:last-child{margin-bottom:0}
   .terms ul.terms-list li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.38)}
   .terms ul.terms-list strong{font-weight:600;color:#FFFFFF}
+  .terms ul.terms-list li.sub{margin:-4px 0 10px 18px;font-size:14.5px;color:rgba(255,255,255,.62)}
   .terms a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(143,211,255,.35)}
   .terms a:hover{border-bottom-color:var(--ice)}
 
@@ -101,6 +102,7 @@
       <ul class="terms-list">
         <li><strong data-i18n="li_starter_k">Starter:</strong> <span data-i18n="li_starter">your site stays live until the end of the month you've paid for, then comes down. The domain stays with AGT Sites.</span></li>
         <li><strong data-i18n="li_pro_k">Pro and Premium:</strong> <span data-i18n="li_pro">you keep the site. When you cancel, we transfer your domain to you, send your site files and photos, and stop making updates. Booking and contact forms only work while we host your site.</span></li>
+        <li class="sub"><span data-i18n="li_premium">Premium: your digital business card and its smart QR stop working when you cancel. Van decals still point to your site, but booking forms stop working.</span></li>
       </ul>
     </section>
     <section>
@@ -121,7 +123,7 @@
     </section>
     <section>
       <h2 data-i18n="h_questions">Questions</h2>
-      <p><span data-i18n="p_questions_a">Text or message us through</span> <a href="https://agtsites.com/">agtsites.com</a><span data-i18n="p_questions_b">.</span></p>
+      <p><span data-i18n="p_questions_a">Message us through the contact form at</span> <a href="https://agtsites.com/">agtsites.com</a><span data-i18n="p_questions_b">.</span></p>
     </section>
   </div>
 </main>
@@ -146,6 +148,7 @@
       li_starter: "your site stays live until the end of the month you've paid for, then comes down. The domain stays with AGT Sites.",
       li_pro_k: "Pro and Premium:",
       li_pro: "you keep the site. When you cancel, we transfer your domain to you, send your site files and photos, and stop making updates. Booking and contact forms only work while we host your site.",
+      li_premium: "Premium: your digital business card and its smart QR stop working when you cancel. Van decals still point to your site, but booking forms stop working.",
       h_missed: "Missed payments",
       p_missed: "If a monthly payment fails and isn't fixed within 7 days, your site is paused until it's paid.",
       h_photos: "Photos and logos",
@@ -154,7 +157,7 @@
       p_pay: "If your site takes payments, the Stripe account and its fees are yours. No-shows, cancellations, and disputes with your customers are between you and them.",
       h_down: "Downtime",
       p_down: "We work hard to keep your site running, but we're not responsible for outages or lost bookings. Our liability is limited to what you've paid us.",
-      h_questions: "Questions", p_questions_a: "Text or message us through", p_questions_b: ".",
+      h_questions: "Questions", p_questions_a: "Message us through the contact form at", p_questions_b: ".",
       back: "Back to AGT Sites", brand_aria: "AGT Sites", lang_switch: "Switch to Spanish"
     },
     es: {
@@ -171,6 +174,7 @@
       li_starter: "tu sitio sigue activo hasta el final del mes que ya pagaste y después se da de baja. El dominio se queda con AGT Sites.",
       li_pro_k: "Pro y Premium:",
       li_pro: "te quedas con el sitio. Cuando cancelas, te transferimos tu dominio, te mandamos los archivos y las fotos de tu sitio, y dejamos de hacer actualizaciones. Los formularios de reservas y de contacto solo funcionan mientras nosotros hospedamos tu sitio.",
+      li_premium: "Premium: tu tarjeta de presentación digital y su QR inteligente dejan de funcionar cuando cancelas. Las calcomanías de la van siguen llevando a tu sitio, pero los formularios de reserva dejan de funcionar.",
       h_missed: "Pagos atrasados",
       p_missed: "Si un pago mensual falla y no se resuelve en 7 días, tu sitio se pausa hasta que se pague.",
       h_photos: "Fotos y logos",
@@ -179,7 +183,7 @@
       p_pay: "Si tu sitio acepta pagos, la cuenta de Stripe y sus comisiones son tuyas. Las inasistencias, cancelaciones y disputas con tus clientes son asunto entre tú y ellos.",
       h_down: "Interrupciones del servicio",
       p_down: "Trabajamos duro para mantener tu sitio funcionando, pero no somos responsables por interrupciones ni por reservas perdidas. Nuestra responsabilidad se limita a lo que nos hayas pagado.",
-      h_questions: "Preguntas", p_questions_a: "Mándanos un texto o un mensaje por", p_questions_b: ".",
+      h_questions: "Preguntas", p_questions_a: "Escríbenos por el formulario de contacto en", p_questions_b: ".",
       back: "Volver a AGT Sites", brand_aria: "AGT Sites", lang_switch: "Cambiar a inglés"
     }
   };
