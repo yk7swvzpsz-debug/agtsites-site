@@ -875,6 +875,10 @@
   footer.site-footer .foot-privacy{margin:14px 0 0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.62)}
   footer.site-footer .foot-copy{margin:8px 0 0;font-size:12px;line-height:1.5;color:rgba(255,255,255,.38)}
   /* keep the back-to-top arrow clear of the centered footer text on phones */
+  footer.site-footer .foot-sep{margin:0 8px;color:rgba(255,255,255,.28)}
+  footer.site-footer .foot-terms{color:inherit;text-decoration:none;padding:4px 2px}
+  footer.site-footer .foot-terms:hover{color:rgba(255,255,255,.7)}
+  footer.site-footer .foot-terms:focus-visible{outline:2px solid #8FD3FF;outline-offset:2px;border-radius:4px}
   @media (max-width:600px){ footer.site-footer{padding-left:76px;padding-right:76px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))} }
 </style>
 </head>
@@ -974,7 +978,7 @@
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s5">2 change requests/month</span></li>
           <li class="own-off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span data-i18n="pl_s6">Site comes down if you cancel</span></li>
         </ul>
-        <a class="btn btn-outline" href="#call" data-plan="Starter" data-i18n="choose_starter">Choose Starter</a>
+        <a class="btn btn-outline" href="https://buy.stripe.com/00wbIUe20gUYboeeZXfbq00" data-plan="Starter" data-i18n="choose_starter">Choose Starter</a>
       </div>
 
       <div class="plan pro">
@@ -991,7 +995,7 @@
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p7">4 change requests/month</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p8">You keep the site if you cancel</span></li>
         </ul>
-        <a class="btn btn-gold" href="#call" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/dRm5kw6zygUYeAq2dbfbq01" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
       </div>
 
       <div class="plan premium">
@@ -1010,7 +1014,7 @@
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x6">Digital business card with smart QR, built for you after signup</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x7">You keep the site if you cancel</span></li>
         </ul>
-        <a class="btn btn-outline" href="#call" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
+        <a class="btn btn-outline" href="https://buy.stripe.com/eVq14g3nm8os8c2053fbq02" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
       </div>
     </div>
     <div class="cdots" data-for="plansTrack" role="group" aria-label="Pricing plans" data-i18n-aria="dots_plans_aria">
@@ -1166,7 +1170,7 @@ No cancellation fees either way.</div></details>
 <footer class="tiny site-footer">
   <div class="foot-brand" aria-hidden="true">AGT<span>Sites</span></div>
   <p class="foot-privacy" data-i18n="footer_privacy">We never sell your info.</p>
-  <p class="foot-copy">&copy; 2026 AGT Sites</p>
+  <p class="foot-copy">&copy; 2026 AGT Sites<span class="foot-sep" aria-hidden="true">·</span><a class="foot-terms" href="/terms/" data-i18n="footer_terms">Terms</a></p>
 </footer>
 
 <script>
@@ -1242,7 +1246,7 @@ No cancellation fees either way.</div></details>
       thanks_call: "Prefers a call.",
       thanks_extra_a: "If your messages app didn't open,", thanks_extra_b: "tap here to send the text",
       thanks_ok_h: "Thanks, {name}! We'll get back to you.",
-      footer_privacy: "We never sell your info.", thanks_ok_p: "We'll text or email you back at {phone} or {email}.",
+      footer_terms: "Terms", footer_privacy: "We never sell your info.", thanks_ok_p: "We'll text or email you back at {phone} or {email}.",
       prefer_call: "call", prefer_text: "text",
       tw_morning: "morning", tw_afternoon: "afternoon", tw_evening: "evening",
       img_alt: "Screenshot of a detailer's booking website built by AGT Sites",
@@ -1319,7 +1323,7 @@ No cancellation fees either way.</div></details>
       thanks_call: "Prefiere una llamada.",
       thanks_extra_a: "Si no se abrió tu app de mensajes,", thanks_extra_b: "toca aquí para mandar el texto",
       thanks_ok_h: "¡Gracias, {name}! Te responderemos pronto.",
-      footer_privacy: "Nunca vendemos tu información.", thanks_ok_p: "Te respondemos por texto o email al {phone} o a {email}.",
+      footer_terms: "Términos", footer_privacy: "Nunca vendemos tu información.", thanks_ok_p: "Te respondemos por texto o email al {phone} o a {email}.",
       prefer_call: "llamada", prefer_text: "texto",
       tw_morning: "la mañana", tw_afternoon: "la tarde", tw_evening: "la noche",
       img_alt: "Captura de un sitio de reservas para detailers hecho por AGT Sites",
@@ -2033,13 +2037,106 @@ No cancellation fees either way.</div></details>
       raf = 0;
       hideAll();
     }
-    reduce.addEventListener && reduce.addEventListener("change", function () { if (reduce.matches) stop(); });
+    // ===== v52: phone/tablet swipe layout (same media query that makes .steps a scroll-snap row):
+    // the beam runs ONCE across the centered card's top line each time a card snaps to center,
+    // plus once on the centered card when the section first scrolls into view. No 7s repeat here.
+    var swipeMq = window.matchMedia("(max-width:1023px)");
+    var pRaf = 0, pT0 = 0, pCard = -1, pRunning = false, pInside = false, pShown = false;
+    var lastCentered = -1, settleT = 0;
+
+    function phoneFrame(now) {
+      if (!pRunning) return;
+      var st = steps[pCard];
+      var r = st.getBoundingClientRect();
+      var lineL = LINE_INSET, lineR = r.width - LINE_INSET;
+      var speed = (lineR - lineL) / LINE_MS;                         // same speed as desktop
+      var x0 = lineL - BEAM_W / 2 - 10, x1 = lineR + BEAM_W / 2 + 10;
+      var pass = (x1 - x0) / speed;
+      var t = now - pT0;
+      if (t >= pass) { hideAll(); pRunning = false; pRaf = 0; return; }   // one run, then rest invisible
+      var cx = x0 + speed * t;
+      var f = t / pass;
+      var op = Math.min(1, f / 0.06, (1 - f) / 0.06);
+      beams.forEach(function (b, i) {
+        if (i === pCard) {
+          b.style.transform = "translateX(" + (cx - BEAM_W / 2) + "px)";   // card-local: follows the card while it settles
+          b.style.opacity = String(op);
+        } else b.style.opacity = "0";
+      });
+      pRaf = requestAnimationFrame(phoneFrame);
+    }
+    function phoneStop() {
+      pRunning = false;
+      if (pRaf) cancelAnimationFrame(pRaf);
+      pRaf = 0;
+      hideAll();
+    }
+    function phoneRun(i) {
+      if (reduce.matches || !pInside || document.hidden) return;
+      phoneStop();
+      pCard = i;
+      pRunning = true;
+      pT0 = performance.now();
+      pRaf = requestAnimationFrame(phoneFrame);
+    }
+    function centeredIndex() {
+      var tr = track.getBoundingClientRect();
+      var mid = tr.left + tr.width / 2;
+      var best = 0, bd = Infinity;
+      steps.forEach(function (st, i) {
+        var r = st.getBoundingClientRect();
+        var d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bd) { bd = d; best = i; }
+      });
+      return best;
+    }
+    // fire when scrolling settles on a new centered card
+    function settled() {
+      if (!swipeMq.matches) return;
+      var c = centeredIndex();
+      if (c !== lastCentered) { lastCentered = c; phoneRun(c); }
+    }
+    function onTrackScroll() {
+      if (!swipeMq.matches) return;
+      if (settleT) clearTimeout(settleT);
+      settleT = setTimeout(settled, 140);
+    }
+    track.addEventListener("scroll", onTrackScroll, { passive: true });
+    if ("onscrollend" in window) track.addEventListener("scrollend", function () {
+      if (settleT) clearTimeout(settleT);
+      settleT = 0;
+      settled();
+    });
+
+    function enter() {
+      if (swipeMq.matches) {
+        if (pShown) return;                   // only the first time the section comes into view
+        pShown = true;
+        lastCentered = centeredIndex();
+        phoneRun(lastCentered);
+      } else start();
+    }
+    function leave() { if (swipeMq.matches) phoneStop(); else stop(); }
+
+    function layoutChanged() {
+      stop(); phoneStop();
+      if (settleT) clearTimeout(settleT);
+      lastCentered = -1;
+      if (pInside) {
+        if (swipeMq.matches) { pShown = true; lastCentered = centeredIndex(); phoneRun(lastCentered); }
+        else start();
+      }
+    }
+    if (swipeMq.addEventListener) swipeMq.addEventListener("change", layoutChanged);
+    else if (swipeMq.addListener) swipeMq.addListener(layoutChanged);
+
+    reduce.addEventListener && reduce.addEventListener("change", function () { if (reduce.matches) { stop(); phoneStop(); } });
 
     var inside = false;
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && !inside) { inside = true; start(); }
-        else if (!en.isIntersecting && inside) { inside = false; stop(); }
+        if (en.isIntersecting && !inside) { inside = true; pInside = true; enter(); }
+        else if (!en.isIntersecting && inside) { inside = false; pInside = false; leave(); }
       });
     }, { threshold: 0.3 }).observe(sec);
   })();
