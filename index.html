@@ -142,10 +142,12 @@
   @media (max-width:1023px){ .bill-wrap{margin:-18px 0 34px} }
   @media (max-width:380px){ .bill-opt{padding:9px 12px;min-width:0} .bill-free{font-size:12.5px} }
   /* v60: yearly price details */
-  .save-tag{align-self:center;margin-left:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
+  .save-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;line-height:1;letter-spacing:.04em;white-space:nowrap;
     color:#8FD3FF;background:rgba(143,211,255,.12);border:1px solid rgba(143,211,255,.35);padding:4px 9px;border-radius:999px}
-  .save-tag[hidden],.billed-yr[hidden]{display:none}
-  .billed-yr{margin-top:8px;font-size:13.5px;color:rgba(255,255,255,.55);letter-spacing:.01em}
+  /* v62: billed line + Save pill share one reserved row, so card heights don't change between Monthly and Yearly */
+  .billed-yr{margin-top:8px;min-height:24px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;
+    font-size:13.5px;line-height:1.3;color:rgba(255,255,255,.55);letter-spacing:.01em}
+  .billed-yr.is-off{visibility:hidden}
   .plan li.own-off svg{color:#FF5A5F;opacity:.9}
   .faq .ans.ans-terms{padding-top:0;margin-top:-12px}
   .faq .ans a{color:#8FD3FF;text-decoration:none;border-bottom:1px solid rgba(143,211,255,.35)}
@@ -185,7 +187,7 @@
   }
 
   /* Pricing */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}  /* v62: equal columns even when content is wide */
   .plan{position:relative;border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:40px 34px 36px;background:var(--card);
     display:flex;flex-direction:column}
   .plan.pro{border:1.5px solid var(--red);
@@ -907,6 +909,7 @@
   footer.site-footer .foot-brand span{margin-left:6px}
   footer.site-footer .foot-privacy{margin:14px 0 0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.62)}
   footer.site-footer .foot-copy{margin:8px 0 0;font-size:12px;line-height:1.5;color:rgba(255,255,255,.38)}
+  footer.site-footer .foot-email{margin:4px 0 0;font-size:12px;line-height:1.5;color:rgba(255,255,255,.38)}
   /* keep the back-to-top arrow clear of the centered footer text on phones */
   footer.site-footer .foot-sep{margin:0 8px;color:rgba(255,255,255,.28)}
   footer.site-footer .foot-terms{color:inherit;text-decoration:none;padding:4px 2px}
@@ -1009,8 +1012,8 @@
     <div class="plans" id="plansTrack">
       <div class="plan starter">
         <div class="plan-name">Starter</div>
-        <div class="price"><span class="amt" data-i18n="price_starter" data-monthly="$29" data-yearly="$24.17">$29</span><span class="per" data-i18n="per_mo">/mo</span><span class="save-tag" data-i18n="save_starter" hidden>Save $58</span></div>
-        <div class="billed-yr" data-i18n="billed_starter" hidden>billed $290/yr</div>
+        <div class="price"><span class="amt" data-i18n="price_starter" data-monthly="$29" data-yearly="$24.17">$29</span><span class="per" data-i18n="per_mo">/mo</span></div>
+        <div class="billed-yr is-off" aria-hidden="true"><span class="billed-text" data-i18n="billed_starter">billed $290/yr</span><span class="save-tag" data-i18n="save_starter">Save $58</span></div>
         <div class="setup">+ <b data-i18n="setup_starter">$199</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
@@ -1028,8 +1031,8 @@
       <div class="plan pro">
         <div class="badge" data-i18n="popular">Most popular</div>
         <div class="plan-name">Pro</div>
-        <div class="price"><span class="amt" data-i18n="price_pro" data-monthly="$39" data-yearly="$32.50">$39</span><span class="per" data-i18n="per_mo">/mo</span><span class="save-tag" data-i18n="save_pro" hidden>Save $78</span></div>
-        <div class="billed-yr" data-i18n="billed_pro" hidden>billed $390/yr</div>
+        <div class="price"><span class="amt" data-i18n="price_pro" data-monthly="$39" data-yearly="$32.50">$39</span><span class="per" data-i18n="per_mo">/mo</span></div>
+        <div class="billed-yr is-off" aria-hidden="true"><span class="billed-text" data-i18n="billed_pro">billed $390/yr</span><span class="save-tag" data-i18n="save_pro">Save $78</span></div>
         <div class="setup">+ <b data-i18n="setup_pro">$499</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
@@ -1047,8 +1050,8 @@
         <div class="badge badge-gold" data-i18n="best_value">Best value</div>
         <span class="sheen" aria-hidden="true"></span>
         <div class="plan-name"><svg class="pdiamond" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 11.4 6 6 11.4.6 6Z" fill="currentColor"/></svg>Premium</div>
-        <div class="price"><span class="amt" data-i18n="price_premium" data-monthly="$49" data-yearly="$40.83">$49</span><span class="per" data-i18n="per_mo">/mo</span><span class="save-tag" data-i18n="save_premium" hidden>Save $98</span></div>
-        <div class="billed-yr" data-i18n="billed_premium" hidden>billed $490/yr</div>
+        <div class="price"><span class="amt" data-i18n="price_premium" data-monthly="$49" data-yearly="$40.83">$49</span><span class="per" data-i18n="per_mo">/mo</span></div>
+        <div class="billed-yr is-off" aria-hidden="true"><span class="billed-text" data-i18n="billed_premium">billed $490/yr</span><span class="save-tag" data-i18n="save_premium">Save $98</span></div>
         <div class="setup">+ <b data-i18n="setup_premium">$799</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
@@ -1069,7 +1072,7 @@
       <button type="button" class="cdot" aria-label="Show Premium plan" data-i18n-aria="dot_premium"><span></span></button>
     </div>
     <div class="plan-notes">
-      <p class="note-foot" data-i18n="note_monthly">*Plus a monthly plan starting at $29/mo. Month to month, cancel anytime.</p>
+      <p class="note-foot" data-i18n="note_monthly">*Plus a monthly plan starting at $29/mo. Cancel anytime. Yearly plans aren't refunded, but they won't renew.</p>
     </div>
   </div>
 </section>
@@ -1214,8 +1217,9 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
 
 <footer class="tiny site-footer">
   <div class="foot-brand" aria-hidden="true">AGT<span>Sites</span></div>
-  <p class="foot-privacy" data-i18n="footer_privacy">We never sell your info.</p>
-  <p class="foot-copy">&copy; 2026 AGT Sites<span class="foot-sep" aria-hidden="true">·</span><a class="foot-terms" href="/terms/" data-i18n="footer_terms">Terms</a></p>
+  <p class="foot-privacy"><span data-i18n="footer_privacy">We never sell your info.</span><span class="foot-sep" aria-hidden="true">·</span><a class="foot-terms" href="/privacy/" data-i18n="footer_privacy_link">Privacy</a><span class="foot-sep" aria-hidden="true">·</span><a class="foot-terms" href="/terms/" data-i18n="footer_terms">Terms</a></p>
+  <p class="foot-copy">&copy; 2026 AGT Sites</p>
+  <p class="foot-email"><a class="foot-terms" href="mailto:agtsites@gmail.com" data-i18n="footer_email">agtsites@gmail.com</a></p>
 </footer>
 
 <script>
@@ -1253,7 +1257,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       billed_starter: "billed $290/yr", billed_pro: "billed $390/yr", billed_premium: "billed $490/yr",
       save_starter: "Save $58", save_pro: "Save $78", save_premium: "Save $98",
       note4: "Pay by card, cash, Zelle, Venmo, or Cash App.",
-      note_monthly: "*Plus a monthly plan starting at $29/mo. Month to month, cancel anytime.",
+      note_monthly: "*Plus a monthly plan starting at $29/mo. Cancel anytime. Yearly plans aren't refunded, but they won't renew.",
       note_changes: "Changes = simple updates (prices, add/remove service, photos, text)",
       note_ownership: "Ownership: Starter site is removed on cancel; Pro and Premium keep the site",
       note_decals: "Decals are included only on Premium (available as add-on on others if needed)",
@@ -1294,7 +1298,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       thanks_call: "Prefers a call.",
       thanks_extra_a: "If your messages app didn't open,", thanks_extra_b: "tap here to send the text",
       thanks_ok_h: "Thanks, {name}! We'll get back to you.",
-      footer_terms: "Terms", footer_privacy: "We never sell your info.", thanks_ok_p: "We'll text or email you back at {phone} or {email}.",
+      footer_terms: "Terms", footer_privacy: "We never sell your info.", footer_privacy_link: "Privacy", footer_email: "agtsites@gmail.com", thanks_ok_p: "We'll text or email you back at {phone} or {email}.",
       prefer_call: "call", prefer_text: "text",
       tw_morning: "morning", tw_afternoon: "afternoon", tw_evening: "evening",
       img_alt: "Screenshot of a detailer's booking website built by AGT Sites",
@@ -1333,7 +1337,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       billed_starter: "facturado $290/año", billed_pro: "facturado $390/año", billed_premium: "facturado $490/año",
       save_starter: "Ahorra $58", save_pro: "Ahorra $78", save_premium: "Ahorra $98",
       note4: "Paga con tarjeta, efectivo, Zelle, Venmo o Cash App.",
-      note_monthly: "*Más un plan mensual desde $29 al mes. Mes a mes, cancela cuando quieras.",
+      note_monthly: "*Más un plan mensual desde $29 al mes. Cancela cuando quieras. Los planes anuales no se reembolsan, pero no se renuevan.",
       note_changes: "Cambios = actualizaciones sencillas (precios, agregar o quitar servicios, fotos, texto)",
       note_ownership: "Propiedad: el sitio Starter se elimina al cancelar; con Pro y Premium te quedas con el sitio",
       note_decals: "Las calcomanías solo vienen incluidas en Premium (disponibles como extra en los otros planes si las necesitas)",
@@ -1374,7 +1378,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       thanks_call: "Prefiere una llamada.",
       thanks_extra_a: "Si no se abrió tu app de mensajes,", thanks_extra_b: "toca aquí para mandar el texto",
       thanks_ok_h: "¡Gracias, {name}! Te responderemos pronto.",
-      footer_terms: "Términos", footer_privacy: "Nunca vendemos tu información.", thanks_ok_p: "Te respondemos por texto o email al {phone} o a {email}.",
+      footer_terms: "Términos", footer_privacy: "Nunca vendemos tu información.", footer_privacy_link: "Privacidad", footer_email: "agtsites@gmail.com", thanks_ok_p: "Te respondemos por texto o email al {phone} o a {email}.",
       prefer_call: "llamada", prefer_text: "texto",
       tw_morning: "la mañana", tw_afternoon: "la tarde", tw_evening: "la noche",
       img_alt: "Captura de un sitio de reservas para detailers hecho por AGT Sites",
@@ -1525,9 +1529,8 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       if (!amt) return;
       const card = amt.closest(".plan");
       amt.textContent = yearly ? t("price_" + pair[0] + "_yr") : t(pair[1]);
-      const tag = card.querySelector(".save-tag"), bil = card.querySelector(".billed-yr");
-      if (tag) tag.hidden = !yearly;
-      if (bil) bil.hidden = !yearly;
+      const bil = card.querySelector(".billed-yr");
+      if (bil) { bil.classList.toggle("is-off", !yearly); bil.setAttribute("aria-hidden", yearly ? "false" : "true"); }
     });
     document.querySelectorAll(".plans .plan .btn[data-href-yearly]").forEach(function (a) {
       a.setAttribute("href", yearly ? a.getAttribute("data-href-yearly") : a.getAttribute("data-href-monthly"));
