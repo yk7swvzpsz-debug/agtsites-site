@@ -21,7 +21,7 @@
     toTop();
   })();
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230A0A0B%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,Helvetica,sans-serif%27 font-size=%2724%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27%23D4AF37%27%3EAGT%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%230A0A0B%27/%3E%3Cpath%20fill=%27%238FD3FF%27%20transform=%27translate(6.405%2047.410)%20scale(0.04050%20-0.04050)%27%20d=%27M50%20102V676Q50%20683%20164%20726Q278%20768%20295%20768Q312%20768%20346%20727Q381%20686%20381%20653V391H430V367L381%20342V148Q381%2093%20429%2083V61L320%200Q298%209%20279%2030Q260%2050%20260%2068V342H170V154Q170%20117%20178%20101Q186%2085%20211%2085V54L6%20-32L-10%200Q12%200%2032%2026Q50%2051%2050%20102ZM209%20675Q189%20675%20170%20660V365L229%20391H260V601Q260%20675%20209%20675Z%20M652%2092Q671%2092%20691%20108V237Q691%20298%20650%20306V328L751%20385Q772%20376%20792%20356Q812%20335%20812%20317V93Q812%2085%20702%2042Q593%200%20568%200Q544%200%20512%2043Q481%2086%20481%20146V678Q481%20685%20596%20728Q710%20770%20727%20770Q733%20770%20741%20741Q749%20712%20760%20671Q770%20630%20782%20610Q793%20591%20825%20591V571Q803%20561%20750%20536Q698%20510%20694%20510Q679%20510%20656%20592Q633%20673%20619%20673Q609%20673%20601%20663V166Q601%2092%20652%2092Z%20M974%20102V632L1005%20662H942Q881%20662%20873%20629H851L794%20711Q806%20730%20825%20745Q844%20760%20862%20760H1126Q1187%20760%201195%20793H1217L1274%20711Q1262%20692%201243%20677Q1224%20662%201206%20662H1094V154Q1094%20117%201102%20101Q1110%2085%201135%2085V54L930%20-32L914%200Q936%200%20956%2026Q974%2051%20974%20102Z%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A0A0B">
 <title data-i18n="title">AGT Sites | Booking Websites for Detailers</title>
@@ -117,6 +117,8 @@
   .sec{padding:104px 0}
   .sec.alt{background:var(--bg2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
     .sec-head{text-align:center;max-width:900px;margin:0 auto 56px}
+  .pricing-sub{margin-top:14px;font-size:15px;line-height:1.5;letter-spacing:.01em;color:rgba(255,255,255,.55);text-align:center}
+  @media (max-width:640px){.pricing-sub{margin-top:12px;font-size:14px}}
   .sec-kicker{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--lg);font-weight:600}
   h2{font-size:44px;line-height:1.1;letter-spacing:-.02em;font-weight:700;margin-top:14px}
 
@@ -963,6 +965,7 @@
     <div class="sec-head">
       <div class="sec-kicker" data-i18n="nav_pricing">Pricing</div>
       <h2 data-i18n="pricing_h">Choose a plan that fits your business</h2>
+      <p class="pricing-sub" data-i18n="pricing_sub">Every site is built for you after signup</p>
     </div>
     <div class="plans" id="plansTrack">
       <div class="plan starter">
@@ -974,7 +977,7 @@
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s1">Your own .com domain</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s2">Booking form</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Email booking alerts</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages, built for you after signup</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s5">2 change requests/month</span></li>
           <li class="own-off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span data-i18n="pl_s6">Site comes down if you cancel</span></li>
         </ul>
@@ -990,7 +993,7 @@
         <ul>
           <li class="lead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p1">Everything in Starter</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p3">Email booking alerts</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">4 pages, built for you after signup</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">4 pages</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">Full before/after gallery</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p7">4 change requests/month</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p8">You keep the site if you cancel</span></li>
@@ -1007,11 +1010,11 @@
         <hr>
         <ul>
           <li class="lead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x1">Everything in Pro</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x2">6 pages, built for you after signup</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x2">6 pages</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x3">6 change requests/month</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x4">Priority changes</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x5">2 van QR decals included</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x6">Digital business card with smart QR, built for you after signup</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x6">Digital business card with smart QR</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x7">You keep the site if you cancel</span></li>
         </ul>
         <a class="btn btn-outline" href="https://buy.stripe.com/eVq14g3nm8os8c2053fbq02" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
@@ -1038,7 +1041,7 @@
     <div class="steps" id="stepsTrack">
       <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">01</span></div><h3 data-i18n="step1">Send your packages and prices</h3><p class="step-desc" data-i18n="step1_desc">Text or email your services, prices, and a few photos. Takes about 5 minutes.</p></div>
       <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">02</span></div><h3 data-i18n="step2">We build your site and keep it running</h3><p class="step-desc" data-i18n="step2_desc">We build your site and send you a preview link to approve.</p></div>
-      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">03</span></div><h3 data-i18n="step3">Customers book and you get an alert</h3><p class="step-desc" data-i18n="step3_desc">You get an alert the second someone books, with their name, car, and time.</p></div>
+      <div class="step"><div class="step-top"><span class="step-kicker" data-i18n="step_word">Step</span><span class="step-num">03</span></div><h3 data-i18n="step3">Customers book and you get an alert</h3><p class="step-desc" data-i18n="step3_desc">You get an email alert the second someone books, with their name, car, and time.</p></div>
     </div>
     <div class="cdots" data-for="stepsTrack" role="group" aria-label="How it works steps" data-i18n-aria="dots_steps_aria">
       <button type="button" class="cdot" aria-label="Show step 1" data-i18n-aria="dot_step1"><span></span></button>
@@ -1072,8 +1075,8 @@
       <div class="feat">
         <div class="ficon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 3l-2 4h3l-2 4"/></svg></div>
         <div class="ftext">
-          <h3 data-i18n="feat3">Instant alert for every booking</h3>
-          <p class="fdesc" data-i18n="feat3_desc">You get an alert the moment someone books.</p>
+          <h3 data-i18n="feat3">Instant email alert for every booking</h3>
+          <p class="fdesc" data-i18n="feat3_desc">You get an email alert the moment someone books.</p>
         </div>
       </div>
       <div class="feat">
@@ -1186,7 +1189,7 @@ No cancellation fees either way.</div></details>
       dots_plans_aria: "Pricing plans", dots_steps_aria: "How it works steps",
       dot_starter: "Show Starter plan", dot_pro: "Show Pro plan", dot_premium: "Show Premium plan",
       dot_step1: "Show step 1", dot_step2: "Show step 2", dot_step3: "Show step 3",
-      cap_demo_0: "OG Design — a real site we built.", cap_demo_a: "OG w/ a Twist— Bold navy and neon. Built for you after signup.", cap_demo_b: "Industry Standard — Clean and classic. Built for you after signup.",
+      cap_demo_0: "OG Design — a real site we built.", cap_demo_a: "OG w/ a Twist — Bold navy and neon. Built for you after signup.", cap_demo_b: "Industry Standard — Clean and classic. Built for you after signup.",
       bar_a: "Theme A", bar_b: "Theme B",
       aria_demo_a: "Open Theme A demo", aria_demo_b: "Open Theme B demo",
       alt_demo_a: "Screenshot of Theme A, a bold navy and neon booking site demo", alt_demo_b: "Screenshot of Theme B, a clean and classic booking site demo",
@@ -1198,11 +1201,11 @@ No cancellation fees either way.</div></details>
       pt1: "Done for you", pt2: "No contracts", pt3: "South Bay local",
       browser_aria: "Open the live demo site, agtdetail.com",
       cap_a: "A real site we built.", cap_b: "Tap to try it live", try_live: "Try the live demo",
-      pricing_h: "Choose a plan that fits your business", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
+      pricing_h: "Choose a plan that fits your business", pricing_sub: "Every site is built for you after signup", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
       price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
-      pl_s1: "Your own .com domain", pl_s2: "Booking form", pl_s3: "Email booking alerts", pl_s4: "2 pages, built for you after signup", pl_s5: "2 change requests/month", pl_s6: "Site comes down if you cancel",
-      pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Email booking alerts", pl_p4: "4 pages, built for you after signup", pl_p5: "Full before/after gallery", pl_p6: "Review request text", pl_p7: "4 change requests/month", pl_p8: "You keep the site if you cancel",
-      pl_x1: "Everything in Pro", pl_x2: "6 pages, built for you after signup", pl_x3: "6 change requests/month", pl_x4: "Priority changes", pl_x5: "2 van QR decals included", pl_x6: "Digital business card with smart QR, built for you after signup", pl_x7: "You keep the site if you cancel",
+      pl_s1: "Your own .com domain", pl_s2: "Booking form", pl_s3: "Email booking alerts", pl_s4: "2 pages", pl_s5: "2 change requests/month", pl_s6: "Site comes down if you cancel",
+      pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Email booking alerts", pl_p4: "4 pages", pl_p5: "Full before/after gallery", pl_p6: "Review request text", pl_p7: "4 change requests/month", pl_p8: "You keep the site if you cancel",
+      pl_x1: "Everything in Pro", pl_x2: "6 pages", pl_x3: "6 change requests/month", pl_x4: "Priority changes", pl_x5: "2 van QR decals included", pl_x6: "Digital business card with smart QR", pl_x7: "You keep the site if you cancel",
       note_plan: "Pay yearly and get 2 months free.",
       note4: "Pay by card, cash, Zelle, Venmo, or Cash App.",
       note_monthly: "*Plus a monthly plan starting at $29/mo. Month to month, cancel anytime.",
@@ -1214,13 +1217,13 @@ No cancellation fees either way.</div></details>
       step1: "Send your packages and prices", step2: "We build your site and keep it running", step3: "Customers book and you get an alert",
       step1_desc: "Text or email your services, prices, and a few photos. Takes about 5 minutes.",
       step2_desc: "We build your site and send you a preview link to approve.",
-      step3_desc: "You get an alert the second someone books, with their name, car, and time.",
+      step3_desc: "You get an email alert the second someone books, with their name, car, and time.",
       feat_k: "What you get", feat_h: "Everything you need to take bookings",
-      feat1: "Online booking with live price estimate", feat2: "Blocks already-booked times", feat3: "Instant alert for every booking",
+      feat1: "Online booking with live price estimate", feat2: "Blocks already-booked times", feat3: "Instant email alert for every booking",
       feat4: "Custom QR code", feat5: "Before and after gallery", feat6: "Call and text buttons",
       feat1_desc: "Customers pick a service and see the price instantly.",
       feat2_desc: "Booked times and your days off disappear from the booking form automatically.",
-      feat3_desc: "You get an alert the moment someone books.",
+      feat3_desc: "You get an email alert the moment someone books.",
       feat4_desc: "Put it on your van, cards, or flyers.",
       feat5_desc: "Show off your best work and win trust.",
       feat6_desc: "One tap to reach you from any phone.",
@@ -1275,11 +1278,11 @@ No cancellation fees either way.</div></details>
       pt1: "Hecho por mí", pt2: "Sin contratos", pt3: "Del South Bay",
       browser_aria: "Abrir el sitio demo en vivo, agtdetail.com",
       cap_a: "Un sitio real que hicimos.", cap_b: "Tócalo para probarlo en vivo", try_live: "Pruébalo en vivo",
-      pricing_h: "Elige un plan que se adapte a tu negocio", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular", best_value: "Mejor valor",
+      pricing_h: "Elige un plan que se adapte a tu negocio", pricing_sub: "Cada sitio lo creamos para ti cuando te registras", per_mo: "/mes", setup: "de instalación (pago único)", popular: "Más popular", best_value: "Mejor valor",
       price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
-      pl_s1: "Tu propio dominio .com", pl_s2: "Formulario de reservas", pl_s3: "Alertas de reservas por email", pl_s4: "2 páginas, hechas para ti al registrarte", pl_s5: "2 cambios al mes", pl_s6: "El sitio se da de baja si cancelas",
-      pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Alertas de reservas por email", pl_p4: "4 páginas, hechas para ti al registrarte", pl_p5: "Galería completa de antes y después", pl_p6: "Mensaje de texto para pedir reseñas", pl_p7: "4 cambios al mes", pl_p8: "Te quedas con el sitio si cancelas",
-      pl_x1: "Todo lo de Pro", pl_x2: "6 páginas, hechas para ti al registrarte", pl_x3: "6 cambios al mes", pl_x4: "Cambios prioritarios", pl_x5: "2 calcomanías QR para tu van incluidas", pl_x6: "Tarjeta de presentación digital con QR inteligente, hecha para ti al registrarte", pl_x7: "Te quedas con el sitio si cancelas",
+      pl_s1: "Tu propio dominio .com", pl_s2: "Formulario de reservas", pl_s3: "Alertas de reservas por email", pl_s4: "2 páginas", pl_s5: "2 cambios al mes", pl_s6: "El sitio se da de baja si cancelas",
+      pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Alertas de reservas por email", pl_p4: "4 páginas", pl_p5: "Galería completa de antes y después", pl_p6: "Mensaje de texto para pedir reseñas", pl_p7: "4 cambios al mes", pl_p8: "Te quedas con el sitio si cancelas",
+      pl_x1: "Todo lo de Pro", pl_x2: "6 páginas", pl_x3: "6 cambios al mes", pl_x4: "Cambios prioritarios", pl_x5: "2 calcomanías QR para tu van incluidas", pl_x6: "Tarjeta de presentación digital con QR inteligente", pl_x7: "Te quedas con el sitio si cancelas",
       note_plan: "Paga por año y recibe 2 meses gratis.",
       note4: "Paga con tarjeta, efectivo, Zelle, Venmo o Cash App.",
       note_monthly: "*Más un plan mensual desde $29 al mes. Mes a mes, cancela cuando quieras.",
@@ -1291,13 +1294,13 @@ No cancellation fees either way.</div></details>
       step1: "Mándanos tus paquetes y precios", step2: "Creamos tu sitio y lo mantenemos funcionando", step3: "Tus clientes reservan y te llega una alerta",
       step1_desc: "Mándanos por texto o email tus servicios, precios y unas fotos. Toma unos 5 minutos.",
       step2_desc: "Creamos tu sitio y te mandamos un enlace de vista previa para que lo apruebes.",
-      step3_desc: "Te llega una alerta en cuanto alguien reserva, con su nombre, carro y hora.",
+      step3_desc: "Te llega una alerta por email en cuanto alguien reserva, con su nombre, carro y hora.",
       feat_k: "Qué incluye", feat_h: "Todo lo que necesitas para recibir reservas",
-      feat1: "Reservas en línea con precio estimado al momento", feat2: "Bloquea los horarios ya reservados", feat3: "Alerta al instante con cada reserva",
+      feat1: "Reservas en línea con precio estimado al momento", feat2: "Bloquea los horarios ya reservados", feat3: "Alerta por email al instante con cada reserva",
       feat4: "Código QR personalizado", feat5: "Galería de antes y después", feat6: "Botones para llamar y mandar texto",
       feat1_desc: "Tus clientes eligen un servicio y ven el precio al instante.",
       feat2_desc: "Los horarios reservados y tus días libres desaparecen solos del formulario.",
-      feat3_desc: "Recibes una alerta en cuanto alguien reserva.",
+      feat3_desc: "Recibes una alerta por email en cuanto alguien reserva.",
       feat4_desc: "Ponlo en tu van, tus tarjetas o tus volantes.",
       feat5_desc: "Muestra tus mejores trabajos y gana la confianza de tus clientes.",
       feat6_desc: "Con un toque te contactan desde cualquier teléfono.",
