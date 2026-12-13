@@ -50,6 +50,7 @@
   h2::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ice);opacity:.85;
     margin-right:10px;vertical-align:3px}
   .terms p{margin:0;font-size:16px;color:var(--body)}
+  .terms p + p{margin-top:12px}   /* v66: gap between paragraphs in a section */
   .terms ul.terms-list{margin:14px 0 0;padding:0;list-style:none}
   .terms ul.terms-list li{position:relative;margin:0 0 10px;padding-left:18px;font-size:15.5px;line-height:1.6;color:var(--body)}
   .terms ul.terms-list li:last-child{margin-bottom:0}
@@ -90,11 +91,12 @@
   <div class="terms">
     <section>
       <h2 data-i18n="h_build">What we build</h2>
-      <p data-i18n="p_build">AGT Sites builds and hosts booking websites for mobile detailers. Each plan includes the pages listed for it. Extra pages or big redesigns are quoted before any work starts.</p>
+      <p data-i18n="p_build">AGT Sites builds and hosts websites for small businesses. Each plan includes the pages listed for it. Extra pages or big redesigns are quoted before any work starts.</p>
+      <p data-i18n="p_build2">Sites are built from our proven designs and customized with your business name, logo, colors, photos, services and prices. Fully custom designs aren't included.</p>
     </section>
     <section>
       <h2 data-i18n="h_domain">Domain</h2>
-      <p data-i18n="p_domain">Every plan includes a .com of your choice. We cover up to $20 a year; pricier domains are quoted first.</p>
+      <p data-i18n="p_domain">Every plan includes a .com of your choice. Premium domains are quoted before purchase. We cover up to $20/year, and you pay the difference.</p>
     </section>
     <section>
       <h2 data-i18n="h_refunds">Refunds</h2>
@@ -102,11 +104,12 @@
     </section>
     <section>
       <h2 data-i18n="h_cancel">Canceling</h2>
+      <p data-i18n="p_renew">Plans renew automatically each month or year until you cancel.</p>
       <p data-i18n="p_cancel">Cancel anytime, no cancellation fees. No refunds for partial months.</p>
       <ul class="terms-list">
         <li><strong data-i18n="li_starter_k">Starter:</strong> <span data-i18n="li_starter">your site stays live until the end of the month you've paid for, then comes down. The domain stays with AGT Sites.</span></li>
         <li><strong data-i18n="li_pro_k">Pro and Premium:</strong> <span data-i18n="li_pro">you keep the site. When you cancel, we transfer your domain to you, send your site files and photos, and stop making updates. Booking and contact forms only work while we host your site.</span></li>
-        <li class="sub"><span data-i18n="li_premium">Premium: your digital business card and its smart QR stop working when you cancel. Van decals still point to your site, but booking forms stop working.</span></li>
+        <li class="sub"><span data-i18n="li_premium">Premium extras like the digital business card and decals stop working when you cancel. Decals still point to your site, but booking forms stop working.</span></li>
         <li><span data-i18n="li_yearly">Yearly plans: you can cancel anytime so it won't renew, but yearly payments aren't refunded. Your site stays up until your paid year ends.</span></li>
       </ul>
     </section>
@@ -119,12 +122,12 @@
       <p data-i18n="p_photos">Only send photos and logos you have the right to use. If any aren't yours, we can swap in stock photos.</p>
     </section>
     <section>
-      <h2 data-i18n="h_pay">Payments and bookings</h2>
+      <h2 data-i18n="h_pay">Payments</h2>
       <p data-i18n="p_pay">If your site takes payments, the Stripe account and its fees are yours. No-shows, cancellations, and disputes with your customers are between you and them.</p>
     </section>
     <section>
       <h2 data-i18n="h_down">Downtime</h2>
-      <p data-i18n="p_down">We partner with trusted service providers to keep your site running. If one of them goes down, it's out of our control, but we'll get you back up as fast as we can. We can't cover bookings lost during an outage, and our liability is limited to what you've paid us.</p>
+      <p data-i18n="p_down">We partner with trusted service providers to keep your site running. If one of them goes down, it's out of our control, but we'll get you back up as fast as we can. We can't cover bookings or form submissions lost during an outage, and our liability is limited to what you've paid us.</p>
     </section>
     <section>
       <h2 data-i18n="h_questions">Questions</h2>
@@ -142,54 +145,56 @@
     en: {
       title: "Terms | AGT Sites", h1: "Terms", updated: "Last updated December 12, 2026",
       h_build: "What we build",
-      p_build: "AGT Sites builds and hosts booking websites for mobile detailers. Each plan includes the pages listed for it. Extra pages or big redesigns are quoted before any work starts.",
+      p_build: "AGT Sites builds and hosts websites for small businesses. Each plan includes the pages listed for it. Extra pages or big redesigns are quoted before any work starts.",
+      p_build2: "Sites are built from our proven designs and customized with your business name, logo, colors, photos, services and prices. Fully custom designs aren't included.",
       h_domain: "Domain",
-      p_domain: "Every plan includes a .com of your choice. We cover up to $20 a year; pricier domains are quoted first.",
+      p_domain: "Every plan includes a .com of your choice. Premium domains are quoted before purchase. We cover up to $20/year, and you pay the difference.",
       h_refunds: "Refunds",
       p_refunds: "Full refund if you cancel before we start. If you cancel mid-build, we refund half the setup fee. Once your site is delivered, the setup fee is non-refundable.",
-      h_cancel: "Canceling",
+      h_cancel: "Canceling", p_renew: "Plans renew automatically each month or year until you cancel.",
       p_cancel: "Cancel anytime, no cancellation fees. No refunds for partial months.",
       li_starter_k: "Starter:",
       li_starter: "your site stays live until the end of the month you've paid for, then comes down. The domain stays with AGT Sites.",
       li_pro_k: "Pro and Premium:",
       li_pro: "you keep the site. When you cancel, we transfer your domain to you, send your site files and photos, and stop making updates. Booking and contact forms only work while we host your site.",
-      li_premium: "Premium: your digital business card and its smart QR stop working when you cancel. Van decals still point to your site, but booking forms stop working.",
+      li_premium: "Premium extras like the digital business card and decals stop working when you cancel. Decals still point to your site, but booking forms stop working.",
       li_yearly: "Yearly plans: you can cancel anytime so it won't renew, but yearly payments aren't refunded. Your site stays up until your paid year ends.",
       h_missed: "Missed payments",
       p_missed: "If a monthly payment fails and isn't fixed within 7 days, your site is paused until it's paid.",
       h_photos: "Photos and logos",
       p_photos: "Only send photos and logos you have the right to use. If any aren't yours, we can swap in stock photos.",
-      h_pay: "Payments and bookings",
+      h_pay: "Payments",
       p_pay: "If your site takes payments, the Stripe account and its fees are yours. No-shows, cancellations, and disputes with your customers are between you and them.",
       h_down: "Downtime",
-      p_down: "We partner with trusted service providers to keep your site running. If one of them goes down, it's out of our control, but we'll get you back up as fast as we can. We can't cover bookings lost during an outage, and our liability is limited to what you've paid us.",
+      p_down: "We partner with trusted service providers to keep your site running. If one of them goes down, it's out of our control, but we'll get you back up as fast as we can. We can't cover bookings or form submissions lost during an outage, and our liability is limited to what you've paid us.",
       h_questions: "Questions", p_questions_a: "Email", p_questions_b: "or message us through the contact form at", p_questions_c: ".",
       back: "Back to AGT Sites", brand_aria: "AGT Sites", lang_switch: "Switch to Spanish"
     },
     es: {
       title: "Términos | AGT Sites", h1: "Términos", updated: "Última actualización: 12 de diciembre de 2026",
       h_build: "Lo que hacemos",
-      p_build: "AGT Sites crea y hospeda sitios web con reservas para detailers móviles. Cada plan incluye las páginas que se indican para ese plan. Las páginas extra o los rediseños grandes se cotizan antes de empezar cualquier trabajo.",
+      p_build: "AGT Sites crea y hospeda sitios web para pequeños negocios. Cada plan incluye las páginas que se indican para ese plan. Las páginas extra o los rediseños grandes se cotizan antes de empezar cualquier trabajo.",
+      p_build2: "Los sitios se hacen a partir de nuestros diseños ya probados y se personalizan con el nombre de tu negocio, tu logo, tus colores, fotos, servicios y precios. Los diseños totalmente personalizados no están incluidos.",
       h_domain: "Dominio",
-      p_domain: "Todos los planes incluyen un dominio .com a tu elección. Nosotros cubrimos hasta $20 al año; los dominios más caros se cotizan primero.",
+      p_domain: "Todos los planes incluyen un dominio .com a tu elección. Los dominios premium se cotizan antes de comprarlos. Cubrimos hasta $20 al año y tú pagas la diferencia.",
       h_refunds: "Reembolsos",
       p_refunds: "Reembolso completo si cancelas antes de que empecemos. Si cancelas a mitad del proceso, te reembolsamos la mitad del costo de configuración. Una vez entregado tu sitio, el costo de configuración no es reembolsable.",
-      h_cancel: "Cancelación",
+      h_cancel: "Cancelación", p_renew: "Los planes se renuevan automáticamente cada mes o cada año hasta que canceles.",
       p_cancel: "Cancela cuando quieras, sin cargos por cancelación. No hay reembolsos por meses parciales.",
       li_starter_k: "Starter:",
       li_starter: "tu sitio sigue activo hasta el final del mes que ya pagaste y después se da de baja. El dominio se queda con AGT Sites.",
       li_pro_k: "Pro y Premium:",
       li_pro: "te quedas con el sitio. Cuando cancelas, te transferimos tu dominio, te mandamos los archivos y las fotos de tu sitio, y dejamos de hacer actualizaciones. Los formularios de reservas y de contacto solo funcionan mientras nosotros hospedamos tu sitio.",
-      li_premium: "Premium: tu tarjeta de presentación digital y su QR inteligente dejan de funcionar cuando cancelas. Las calcomanías de la van siguen llevando a tu sitio, pero los formularios de reserva dejan de funcionar.",
+      li_premium: "Los extras de Premium, como la tarjeta de presentación digital y las calcomanías, dejan de funcionar cuando cancelas. Las calcomanías siguen llevando a tu sitio, pero los formularios de reserva dejan de funcionar.",
       li_yearly: "Planes anuales: puedes cancelar cuando quieras para que no se renueve, pero los pagos anuales no se reembolsan. Tu sitio sigue activo hasta que termine tu año pagado.",
       h_missed: "Pagos atrasados",
       p_missed: "Si un pago mensual falla y no se resuelve en 7 días, tu sitio se pausa hasta que se pague.",
       h_photos: "Fotos y logos",
       p_photos: "Mándanos solo fotos y logos que tengas derecho a usar. Si alguno no es tuyo, podemos cambiarlo por fotos de stock.",
-      h_pay: "Pagos y reservas",
+      h_pay: "Pagos",
       p_pay: "Si tu sitio acepta pagos, la cuenta de Stripe y sus comisiones son tuyas. Las inasistencias, cancelaciones y disputas con tus clientes son asunto entre tú y ellos.",
       h_down: "Interrupciones del servicio",
-      p_down: "Trabajamos con proveedores de confianza para mantener tu sitio funcionando. Si alguno se cae, está fuera de nuestro control, pero lo volveremos a poner en línea lo más rápido posible. No podemos cubrir reservas perdidas durante una caída, y nuestra responsabilidad se limita a lo que nos has pagado.",
+      p_down: "Trabajamos con proveedores de confianza para mantener tu sitio funcionando. Si alguno se cae, está fuera de nuestro control, pero lo volveremos a poner en línea lo más rápido posible. No podemos cubrir reservas o formularios enviados que se pierdan durante una caída, y nuestra responsabilidad se limita a lo que nos has pagado.",
       h_questions: "Preguntas", p_questions_a: "Escríbenos a", p_questions_b: "o por el formulario de contacto en", p_questions_c: ".",
       back: "Volver a AGT Sites", brand_aria: "AGT Sites", lang_switch: "Cambiar a inglés"
     }
