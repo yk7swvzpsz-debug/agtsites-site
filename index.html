@@ -917,9 +917,60 @@
   footer.site-footer .foot-terms:hover{color:rgba(255,255,255,.7)}
   footer.site-footer .foot-terms:focus-visible{outline:2px solid #8FD3FF;outline-offset:2px;border-radius:4px}
   @media (max-width:600px){ footer.site-footer{padding-left:24px;padding-right:24px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))} }
+  /* ===== v70: domain checker (reuses .call-card glass, .field, 3D ice-blue .btn-gold, .sec-kicker) ===== */
+  .call-card.dc{max-width:520px;margin:0 auto 40px;padding:24px 24px 22px;text-align:center}
+  .dc .sec-kicker{margin-bottom:2px}
+  .dc-row{display:flex;gap:10px;align-items:stretch;margin-top:14px}
+  .dc .field{flex:1 1 auto;margin:0}
+  .dc .field input{text-align:left}
+  .call-card.dc .btn-gold{width:auto;flex:none;margin:0;padding:0 22px;font-size:16px}
+  .dc-res{margin-top:0;min-height:0}
+  .dc-res:not(:empty){margin-top:16px}
+  .dc-line{display:flex;align-items:flex-start;justify-content:center;gap:9px;font-size:16px;line-height:1.4;color:rgba(255,255,255,.88);text-align:left}
+  .dc-line svg{flex:none;margin-top:2px;color:#8FD3FF}
+  .dc-line.no svg{color:#FF5A5F}
+  .dc-line strong{color:#FFFFFF;font-weight:600;word-break:break-all}
+  .dc-note{margin-top:6px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.5)}
+  .dc-try{margin-top:14px;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.55)}
+  .dc-sug{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+  .dc-pill{font:inherit;font-size:13.5px;font-weight:600;line-height:1.2;color:#8FD3FF;background:rgba(143,211,255,.12);border:1px solid rgba(143,211,255,.35);
+    padding:7px 13px;border-radius:999px;cursor:pointer;word-break:break-all;transition:background .2s ease,border-color .2s ease}
+  .dc-pill:hover{background:rgba(143,211,255,.2);border-color:rgba(143,211,255,.55)}
+  .dc-pill:focus-visible{outline:2px solid #8FD3FF;outline-offset:2px}
+  .dc-pill small{font-weight:500;color:rgba(255,255,255,.55);margin-left:5px;font-size:12px}
+  @media (max-width:600px){ .call-card.dc{padding:20px 16px 18px;margin:0 auto 30px} .call-card.dc .btn-gold{padding:0 18px} .dc-line{font-size:15.5px} }
+  /* ===== v71: domain checker popup + trigger pill ===== */
+  .dc-launch{display:flex;justify-content:center;margin-top:22px}
+  .dc-launch + .plan-notes{margin-top:18px}
+  .dc-open{font-weight:600}
+  .dc-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+  .dc-overlay[hidden]{display:none}
+  .dc-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .call-card.dc{position:relative;z-index:1;width:100%;max-width:460px;margin:0;padding:34px 26px 26px;outline:none;max-height:calc(100dvh - 40px);overflow:auto}
+  .dc-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    color:rgba(255,255,255,.75);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+  .dc-x:hover{color:#FFFFFF;background:rgba(255,255,255,.12)}
+  .dc-x:focus-visible{outline:2px solid #8FD3FF;outline-offset:2px}
+  @media (max-width:600px){
+    .dc-overlay{align-items:flex-end;padding:0}
+    .call-card.dc{max-width:none;border-radius:26px 26px 0 0;padding:38px 18px calc(26px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 60px)}
+  }
 </style>
 </head>
 <body>
+  <!-- v71: domain checker popup (bottom sheet on phones, centered dialog on larger screens) -->
+  <div class="dc-overlay" id="dcOverlay" hidden>
+    <div class="dc-backdrop" data-dc-close aria-hidden="true"></div>
+        <div class="call-card dc" id="domainCheck" role="dialog" aria-modal="true" aria-labelledby="dcTitle" tabindex="-1">
+          <button type="button" class="dc-x" id="dcClose" aria-label="Close" data-i18n-aria="dc_close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="sec-kicker" id="dcTitle" data-i18n="dc_h">Check your domain</div>
+        <form class="dc-row" id="dcForm" novalidate>
+          <div class="field"><input type="text" id="dcInput" name="domain" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="60" placeholder="yourbusiness.com" data-i18n-ph="dc_ph" aria-label="Domain name" data-i18n-aria="dc_aria"></div>
+          <button type="submit" class="btn btn-gold" id="dcBtn" data-i18n="dc_btn">Check</button>
+        </form>
+        <div class="dc-res" id="dcRes" role="status" aria-live="polite"></div>
+      </div>
+  </div>
 
 <header class="top" id="siteHeader">
   <div class="top-strip" aria-hidden="true"></div>
@@ -1018,14 +1069,14 @@
         <div class="setup">+ <b data-i18n="setup_starter">$199</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s5">2 change requests/month</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s1">A .com you pick, included with your plan</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s2">Booking form</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s3">Email booking alerts</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s4">2 pages</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s7">Photo gallery</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_s5">2 change requests/month</span></li>
           <li class="own-off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span data-i18n="pl_s6">Site comes down when your paid plan ends</span></li>
-        </ul>
+</ul>
         <a class="btn btn-outline" href="https://buy.stripe.com/00wbIUe20gUYboeeZXfbq00" data-href-monthly="https://buy.stripe.com/00wbIUe20gUYboeeZXfbq00" data-href-yearly="https://buy.stripe.com/eVq5kw0ba8os0JA5pnfbq03" data-plan="Starter" data-i18n="choose_starter">Choose Starter</a>
       </div>
 
@@ -1038,12 +1089,11 @@
         <hr>
         <ul>
           <li class="lead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p1">Everything in Starter</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p3">Email booking alerts</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p4">4 pages</span></li>
-          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">Before/after slider gallery</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p7">4 change requests/month</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p5">Before/after slider gallery</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_p8">You keep the site if you cancel</span></li>
-        </ul>
+</ul>
         <a class="btn btn-gold" href="https://buy.stripe.com/dRm5kw6zygUYeAq2dbfbq01" data-href-monthly="https://buy.stripe.com/dRm5kw6zygUYeAq2dbfbq01" data-href-yearly="https://buy.stripe.com/6oU9AMga8cEIeAq197fbq04" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
       </div>
 
@@ -1072,6 +1122,7 @@
       <button type="button" class="cdot" aria-label="Show Pro plan" data-i18n-aria="dot_pro"><span></span></button>
       <button type="button" class="cdot" aria-label="Show Premium plan" data-i18n-aria="dot_premium"><span></span></button>
     </div>
+    <div class="dc-launch"><button type="button" class="dc-pill dc-open" id="dcOpen" aria-haspopup="dialog" aria-controls="domainCheck" data-i18n="dc_h">Check your domain</button></div>
     <div class="plan-notes">
       <p class="note-foot" data-i18n="note_monthly">*Plus a monthly plan starting at $29/mo. Plans renew automatically until you cancel. Cancel anytime. Yearly plans aren't refunded, but if you cancel, they won't renew.</p>
     </div>
@@ -1231,6 +1282,9 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
     en: {
       title: "AGT Sites | Booking Websites for Detailers",
       brand_aria: "AGT Sites, back to top", to_top: "Back to top", nav_aria: "Main", lang_aria: "Language", lang_switch: "Switch to Spanish",
+      dc_h: "Check your domain", dc_close: "Close", dc_ph: "yourbusiness.com", dc_aria: "Domain name", dc_btn: "Check", dc_checking: "Checking",
+      dc_ok: "{d} is available, included with your plan", dc_prem: "{d} is a premium name, +{x}/yr", dc_prem_note: "We cover up to $20/yr, you pay the difference",
+      dc_taken: "{d} is taken", dc_try: "Try one of these", dc_bad: "Type a name to check", dc_err: "Couldn't check right now, try again in a moment",
       nav_pricing: "Pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
       cta: "Sign up", submit: "Send message",
       step_word: "Step",
@@ -1312,6 +1366,9 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
     es: {
       title: "AGT Sites | Sitios web con reservas para detailers",
       brand_aria: "AGT Sites, volver arriba", to_top: "Volver arriba", nav_aria: "Principal", lang_aria: "Idioma", lang_switch: "Cambiar a inglés",
+      dc_h: "Revisa tu dominio", dc_close: "Cerrar", dc_ph: "tunegocio.com", dc_aria: "Nombre de dominio", dc_btn: "Revisar", dc_checking: "Revisando",
+      dc_ok: "{d} está disponible, incluido en tu plan", dc_prem: "{d} es un nombre premium, +{x} al año", dc_prem_note: "Cubrimos hasta $20 al año, tú pagas la diferencia",
+      dc_taken: "{d} ya está ocupado", dc_try: "Prueba una de estas", dc_bad: "Escribe un nombre para revisar", dc_err: "No pudimos revisarlo ahora, intenta de nuevo en un momento",
       nav_pricing: "Precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
       cta: "Regístrate", submit: "Enviar mensaje",
       step_word: "Paso",
@@ -1546,6 +1603,133 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
     bt.addEventListener("click", function () { BILLING = (BILLING === "yearly") ? "monthly" : "yearly"; applyBilling(); });
   })();
 
+  // ===== v70: domain checker =====
+  // DOMAIN_PROXY_URL: the deployed Apps Script web app (/exec) URL. Empty = mock mode (no network).
+  // Mock mode: names containing "taken" show Taken, names containing "premium" show Premium, anything else is available.
+  // Test the states without editing code: ?dcmock=1 also forces mock mode.
+  const DOMAIN_PROXY_URL = "https://script.google.com/macros/s/AKfycbwd8qGRw_aYewVZPPmf-zvbnXWGT88O7k_OQyKAjJ3dXuHw5RcOYYMIJ_pauoQuKsG62A/exec";
+  const DC_COVER = 20;   // we cover up to $20/yr, the customer pays the difference
+  let dcState = null;    // last result, re-rendered when the language changes
+  let dcToken = 0;
+  function dcClean(v) {
+    v = String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+    v = v.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[\/?#]/)[0].split(".")[0];
+    return v.replace(/[^a-z0-9-]/g, "").replace(/^-+|-+$/g, "").slice(0, 40);
+  }
+  function dcMoney(n) { return "$" + (Math.round(n * 100) / 100).toString(); }
+  function dcMock(label) {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        const sug = [label + "detailing", label + "auto", "get" + label].map(function (n) { return { domain: n + ".com", price: 10.87 }; });
+        if (label.indexOf("taken") >= 0) resolve({ status: "taken", domain: label + ".com", suggestions: sug });
+        else if (label.indexOf("premium") >= 0) resolve({ status: "premium", domain: label + ".com", price: 89, extra: 89 - DC_COVER });
+        else resolve({ status: "available", domain: label + ".com", price: 10.87, extra: 0 });
+      }, 550);
+    });
+  }
+  function dcFetch(label) {
+    const mock = !DOMAIN_PROXY_URL || /[?&]dcmock=1/.test(location.search);
+    if (mock) return dcMock(label);
+    return fetch(DOMAIN_PROXY_URL + "?name=" + encodeURIComponent(label)).then(function (r) { return r.json(); });
+  }
+  function dcLine(tpl, vars, kind, iconPath) {
+    const line = document.createElement("div");
+    line.className = "dc-line" + (kind === "no" ? " no" : "");
+    line.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconPath + '</svg>';
+    const span = document.createElement("span");
+    String(tpl).split(/(\{d\}|\{x\})/).forEach(function (part) {
+      if (part === "{d}") { const b = document.createElement("strong"); b.textContent = vars.d; span.appendChild(b); }
+      else if (part === "{x}") { span.appendChild(document.createTextNode(vars.x)); }
+      else if (part) span.appendChild(document.createTextNode(part));
+    });
+    line.appendChild(span);
+    return line;
+  }
+  function dcRender() {
+    const box = document.getElementById("dcRes");
+    if (!box) return;
+    box.textContent = "";
+    const st = dcState;
+    if (!st) return;
+    const CHECK = '<path d="M20 6 9 17l-5-5"/>', NO = '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>';
+    if (st.status === "loading") { box.appendChild(dcLine(t("dc_checking"), {}, "ok", CHECK)); return; }
+    if (st.status === "bad") { box.appendChild(dcLine(t("dc_bad"), {}, "no", NO)); return; }
+    if (st.status === "available") { box.appendChild(dcLine(t("dc_ok"), { d: st.domain }, "ok", CHECK)); return; }
+    if (st.status === "premium") {
+      box.appendChild(dcLine(t("dc_prem"), { d: st.domain, x: dcMoney(st.extra) }, "ok", CHECK));
+      const n = document.createElement("div"); n.className = "dc-note"; n.textContent = t("dc_prem_note"); box.appendChild(n);
+      return;
+    }
+    if (st.status === "taken") {
+      box.appendChild(dcLine(t("dc_taken"), { d: st.domain }, "no", NO));
+      const base = String(st.domain || "").split(".")[0];
+      const list = (st.suggestions || []).filter(function (x) { const n = String(x.domain || x).split(".")[0]; return !(/detail/.test(base) && /detailing$/.test(n) && n !== base + "ing"); }).slice(0, 3);
+      if (list.length) {
+        const h = document.createElement("div"); h.className = "dc-try"; h.textContent = t("dc_try"); box.appendChild(h);
+        const wrap = document.createElement("div"); wrap.className = "dc-sug";
+        list.forEach(function (sg) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "dc-pill"; b.textContent = sg.domain;
+          b.addEventListener("click", function () { document.getElementById("dcInput").value = sg.domain.replace(/\.com$/, ""); dcRun(); });
+          wrap.appendChild(b);
+        });
+        box.appendChild(wrap);
+      }
+      return;
+    }
+    box.appendChild(dcLine(t("dc_err"), {}, "no", NO));
+  }
+  function dcRun() {
+    const inp = document.getElementById("dcInput"), btn = document.getElementById("dcBtn");
+    const label = dcClean(inp.value);
+    if (!label) { dcState = { status: "bad" }; dcRender(); return; }
+    const tok = ++dcToken;
+    dcState = { status: "loading" }; dcRender(); btn.disabled = true;
+    dcFetch(label).then(function (res) {
+      if (tok !== dcToken) return;
+      if (res && (res.status === "available" || res.status === "premium" || res.status === "taken")) dcState = res;
+      else dcState = { status: "error" };
+    }).catch(function () { if (tok === dcToken) dcState = { status: "error" }; }).then(function () {
+      if (tok === dcToken) { btn.disabled = false; dcRender(); }
+    });
+  }
+  (function initDomainCheck() {
+    const f = document.getElementById("dcForm");
+    if (f) f.addEventListener("submit", function (e) { e.preventDefault(); dcRun(); });
+  })();
+
+  // ===== v71: domain checker popup =====
+  (function initDomainPopup() {
+    const ov = document.getElementById("dcOverlay"), open = document.getElementById("dcOpen");
+    const inp = document.getElementById("dcInput"), closeBtn = document.getElementById("dcClose");
+    if (!ov || !open) return;
+    let lastFocus = null;
+    function show() {
+      lastFocus = document.activeElement;
+      ov.hidden = false;
+      // focus the input right away (no preventScroll issues), then again after the keyboard-free paint
+      try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+      setTimeout(function () { if (!ov.hidden) { try { inp.focus({ preventScroll: true }); } catch (e) {} } }, 60);
+    }
+    function hide() {
+      if (ov.hidden) return;
+      ov.hidden = true;
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true, preventScroll: true }); } catch (e) {} }
+    }
+    open.addEventListener("click", show);
+    closeBtn.addEventListener("click", hide);
+    ov.addEventListener("click", function (e) { if (e.target.hasAttribute("data-dc-close")) hide(); });
+    document.addEventListener("keydown", function (e) {
+      if (ov.hidden) return;
+      if (e.key === "Escape") { hide(); return; }
+      if (e.key === "Tab") {   // keep focus inside the dialog
+        const f = Array.from(ov.querySelectorAll("button,input")).filter(function (el) { return !el.disabled; });
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  })();
+
   function applyLang(lang, save) {
     LANG = (lang === "es") ? "es" : "en";
     document.documentElement.lang = LANG;
@@ -1563,6 +1747,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
     const lt = document.getElementById("langToggle");
     if (lt) lt.setAttribute("data-active", LANG);
     if (lastThanks) renderThanks();
+    dcRender();
     applyBilling();
     if (save) { try { localStorage.setItem("agtLang", LANG); } catch (e) {} }
   }
