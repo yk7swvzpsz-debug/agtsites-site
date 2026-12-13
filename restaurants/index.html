@@ -1070,7 +1070,7 @@
     const mq = window.matchMedia("(max-width:1023px)");
     const reduce = window.matchMedia("(prefers-reduced-motion:reduce)");
     const setups = [
-      { track: document.getElementById("plansTrack"), start: 1 }   // open on Own It
+      { track: document.getElementById("plansTrack"), start: 0 }   // open on Basic
     ];
     setups.forEach(function (c) {
       c.cards = Array.from(c.track.children);
