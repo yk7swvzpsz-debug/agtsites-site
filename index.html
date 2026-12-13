@@ -955,6 +955,9 @@
     .dc-overlay{align-items:flex-end;padding:0}
     .call-card.dc{max-width:none;border-radius:26px 26px 0 0;padding:38px 18px calc(26px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 60px)}
   }
+  /* v76: demo caption always reserves 2 lines so the page below doesn't jump when the carousel advances */
+  #cfCapText{display:block;line-height:1.45;min-height:2.9em}
+  @media (max-width:600px){ .stage-cap{min-height:0} }
 </style>
 </head>
 <body>
