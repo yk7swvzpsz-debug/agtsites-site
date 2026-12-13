@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Welcome · AGT Sites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0B; --ink:#FFFFFF; --muted:rgba(255,255,255,.58); --line:rgba(255,255,255,.10); --field:rgba(255,255,255,.22);
+  --accent:#8FD3FF; --accent-ink:#AEE0FF; --err:#FF9A8A; --no:#FF5A5F; --fieldbg:#0F0F11;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --glass:linear-gradient(160deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.045) 32%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.02) 100%),rgba(255,255,255,.02);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.page{width:min(600px,100% - 32px);margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 0 calc(72px + env(safe-area-inset-bottom))}
+/* glass header pill, same as the AGT Sites page */
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 0 26px;padding:10px 18px;border-radius:20px;
+  background:rgba(20,20,22,.55);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05)}
+.mark{font-family:"Pirata One",serif;font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em;color:#fff}
+.mark span{margin-left:.18em}
+.top small{font-size:13px;color:var(--muted)}
+
+.progress{margin:0 0 6px}
+.prog-text{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.prog-text b{font-weight:600;color:var(--ink)}
+.bar{height:3px;background:var(--line);margin-top:10px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:16%;background:var(--accent);border-radius:3px;transition:width .6s var(--ease);box-shadow:0 0 10px rgba(143,211,255,.45)}
+
+.panel{margin-top:6px}
+@media (min-width:720px){
+  .page{padding-top:28px}
+  .panel{background:var(--glass);border:1px solid rgba(255,255,255,.10);border-radius:24px;padding:8px 44px 44px;margin-top:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+}
+
+.step{display:none}
+.step.is-active{display:block;animation:stepIn .42s var(--ease) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.step h1{margin:30px 0 8px;font-size:clamp(28px,7.4vw,34px);line-height:1.12;font-weight:700;letter-spacing:-.03em;outline:0}
+.lede{margin:0;color:var(--muted);font-size:16.5px;max-width:46ch}
+
+.notice{margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);font-size:15px;color:var(--muted)}
+.notice b{color:var(--ink);font-weight:600}
+.notice[hidden]{display:none}
+
+/* fields */
+.field{margin-top:24px}
+.lbl{display:block;font-size:14.5px;font-weight:600;margin:0 0 8px;letter-spacing:.005em}
+.opt{font-weight:400;color:var(--muted)}
+.hint{margin:7px 0 0;font-size:13.5px;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{
+  display:block;width:100%;min-height:54px;padding:13px 16px;background:var(--fieldbg);border:1px solid var(--field);border-radius:14px;color:#fff;
+  font-size:17px;line-height:1.35;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:104px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.38)}
+input:focus,textarea:focus{outline:none;border-color:rgba(143,211,255,.85);box-shadow:0 0 0 3px rgba(143,211,255,.22)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)}
+.err{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--err)}
+.err:empty{display:none}
+
+/* buttons: 3D ice blue like the main page */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:14px;border:1px solid transparent;font-weight:600;font-size:17px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,opacity .15s,box-shadow .15s,transform .12s;-webkit-tap-highlight-color:transparent}
+.btn-primary{background:linear-gradient(180deg,#B8E6FF 0%,#8FD3FF 52%,#6CC4F5 100%);color:#0A0A0B;
+  border:1px solid rgba(108,196,245,.9);border-top-color:rgba(220,242,255,.95);border-bottom-color:rgba(58,150,205,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 12px rgba(255,255,255,.28), inset 0 -2px 0 rgba(36,120,175,.30), 0 2px 0 rgba(40,125,180,.35), 0 6px 18px rgba(143,211,255,.28), 0 2px 6px rgba(143,211,255,.18)}
+.btn-primary:hover{background:linear-gradient(180deg,#C8ECFF 0%,#A2DBFF 52%,#7ECCF8 100%)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--ink);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4)}
+.btn:active{opacity:.9}
+.btn:focus-visible,.link:focus-visible,summary:focus-visible,.pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:default}
+.nav{display:flex;gap:12px;margin-top:40px;align-items:center}
+.nav .btn-primary{flex:1}
+.nav .btn-ghost{flex:0 0 auto}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--accent);font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.link:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.link.muted{color:var(--muted);font-weight:500}
+.link[hidden]{display:none}
+
+/* switch + segmented + chips (ice blue when selected) */
+.seg{display:grid;gap:10px;width:100%}
+.seg.two{grid-template-columns:1fr 1fr;max-width:340px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg label{position:relative;display:block;min-width:0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px 8px;border:1px solid var(--field);border-radius:14px;background:var(--fieldbg);font-weight:600;font-size:15.5px;line-height:1.2;overflow:hidden;transition:background .2s,border-color .2s,color .2s}
+.seg input:checked + span{border-color:rgba(108,196,245,.9);background:linear-gradient(180deg,#B8E6FF,#8FD3FF 55%,#6CC4F5);color:#0A0A0B}
+.seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:58px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);font-weight:600;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.chips input:checked + span{color:#0A0A0B;background:var(--accent);border-color:var(--accent)}
+.chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:3px}
+#closed-wrap[hidden]{display:none}
+
+/* accordion sections */
+.secs{margin-top:28px;border-top:1px solid var(--line)}
+details.sec{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:14px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+.sec-eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.sec-name{display:block;margin-top:2px;font-size:clamp(22px,6vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.sec-meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13.5px;flex:none}
+.chev{width:22px;height:22px;transition:transform .35s var(--ease);color:var(--accent)}
+details[open] .chev{transform:rotate(180deg)}
+.sec-body{padding:0 0 14px}
+.sub{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.sub:first-child{border-top:0;margin-top:0}
+.sub-eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sub .field{margin-top:16px}
+.price{position:relative;max-width:170px}
+.price b{position:absolute;left:16px;top:27px;transform:translateY(-50%);font-weight:500;color:var(--muted);pointer-events:none}
+.price input{padding-left:30px}
+.row2{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:start}
+.row2 .field{margin-top:12px}
+.row2 .price{max-width:none}
+.svc{margin-top:12px}
+.svc[hidden],.arow[hidden],.pair[hidden]{display:none}
+.svc .note-wrap{margin-top:8px}
+.svc .note-wrap[hidden]{display:none}
+.svc .note-wrap textarea{min-height:76px}
+.svc .link{min-height:36px;font-size:14px}
+.arow{margin-top:10px}
+.sizes{margin-top:14px;display:grid;gap:12px}
+.size{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center}
+.size p{margin:0;font-size:16px;font-weight:600}
+.size p small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.size .price{max-width:none}
+.size .err{grid-column:1/-1;margin-top:0}
+
+.group{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.group h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.group .field:first-of-type{margin-top:16px}
+
+/* photo slots */
+.photo{margin-top:18px}
+.photo-row{display:flex;align-items:center;gap:16px}
+.photo input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0)}
+.photo-box{position:relative;flex:none;width:92px;height:92px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:border-color .2s,color .2s}
+.photo-box:hover{border-color:var(--accent);color:var(--accent)}
+.photo-box svg{width:22px;height:22px}
+.photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.has .photo-box{border-style:solid;border-color:var(--line)}
+.photo.has .photo-box span,.photo.has .photo-box svg{display:none}
+.photo input:focus-visible + .photo-box{outline:2px solid var(--accent);outline-offset:3px}
+.photo-side{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.photo-side .meta{font-size:13.5px;color:var(--muted);margin:0 0 2px}
+.photo-actions{display:none;gap:18px}
+.photo.has .photo-actions{display:flex}
+.photo.has .meta.empty,.photo .meta.has{display:none}
+.photo.has .meta.has{display:block}
+.photo.wide .photo-box{width:100%;height:190px;flex:none;border-radius:18px}
+.photo.wide .photo-row{flex-direction:column;align-items:stretch;gap:6px}
+.photo.wide .photo-side{min-height:44px;flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+.photo.half{margin-top:0}
+.photo.half .photo-box{width:100%;height:132px;border-radius:16px}
+.photo.half .photo-row{flex-direction:column;align-items:stretch;gap:6px}
+.photo.half .photo-side{align-items:flex-start}
+.photo.half .photo-actions{gap:14px}
+.photo.half .meta{display:none !important}
+.photo .again{display:none;margin:6px 0 0;font-size:13.5px;color:var(--accent)}
+.photo.lost .again{display:block}
+.photo.has .again{display:none}
+.pair{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+
+/* review */
+.rev{margin-top:30px;padding-top:6px;border-top:1px solid var(--line)}
+.rev-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.rev-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.rev dl{margin:2px 0 14px}
+.rev .row{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rev .row:last-child{border-bottom:0}
+.rev dt{color:var(--muted);font-size:14.5px;padding-top:1px}
+.rev dd{margin:0;word-break:break-word;white-space:pre-line}
+.rev dd.empty{color:rgba(255,255,255,.35)}
+.rev .pkg{margin:10px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--glass)}
+.rev .pkg-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.rev .pkg h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.rev .pkg .p{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.rev .pkg .badge{display:inline-block;margin:6px 0 0;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A0A0B;background:var(--accent)}
+.rev .pkg p.d{margin:6px 0 0;color:var(--muted);font-size:15px}
+.rev .pkg ul{margin:8px 0 0;padding-left:18px;font-size:15.5px}
+.rev .pkg li small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
+.rev .thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.rev .thumbs figure{margin:0;width:78px}
+.rev .thumbs img{width:78px;height:78px;object-fit:cover;border-radius:12px;display:block;background:#1a1a1c}
+.rev .thumbs figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.submit-note{margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send-err{margin:28px 0 -16px;padding:13px 16px;border:1px solid rgba(255,154,138,.45);border-radius:14px;background:rgba(255,90,95,.08);color:var(--err);font-size:15px;line-height:1.4}
+.send-err[hidden]{display:none}
+
+/* thanks */
+.thanks{padding:64px 0 24px}
+.thanks .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.thanks h1{margin:0;font-size:clamp(32px,9vw,42px);letter-spacing:-.035em;line-height:1.1}
+.thanks p{color:var(--muted);max-width:40ch;margin:16px 0 0}
+.thanks .rule{width:40px;height:2px;border-radius:2px;background:var(--accent);margin:28px 0 0}
+
+@media (prefers-reduced-motion: reduce){
+  .step.is-active{animation:none}
+  .bar i,.chev{transition:none}
+}
+.svc .field,.arow .field,.size .field{margin-top:0}
+.arow .row2{align-items:start}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="mark">AGT<span>Sites</span></div>
+    <small>Client onboarding</small>
+  </header>
+
+  <div class="progress" id="progress">
+    <div class="prog-text"><span id="prog-step"><b>Step 1 of 6</b></span><span id="prog-name">Your business</span></div>
+    <div class="bar" role="progressbar" aria-label="Form progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="bar"><i id="bar-fill"></i></div>
+  </div>
+
+  <p class="sr" id="status" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">This form needs JavaScript. Please turn it on, or email agtsites@gmail.com.</p></noscript>
+
+  <form id="form" class="panel" novalidate autocomplete="on">
+
+    <!-- 1 -->
+    <section class="step" data-step="0" aria-labelledby="h-0">
+      <h1 id="h-0" tabindex="-1">Your business</h1>
+      <p class="lede">The basics, so we can build your site and reach you.</p>
+      <div class="notice" id="resume-note" hidden><b>Welcome back.</b> <span id="resume-text">Your answers were saved on this device.</span></div>
+      <div class="field"><label class="lbl" for="f-business-name">Business name</label><input type="text" id="f-business-name" data-path="business.name" autocomplete="organization" placeholder="Shine Time Mobile Detailing"><p class="err" id="e-business-name" aria-live="polite"></p></div>
+      <div class="field"><label class="lbl" for="f-business-headline">Hero headline <span class="opt">(optional)</span></label><input type="text" id="f-business-headline" data-path="business.headline" autocomplete="off" placeholder="Mobile Detailer"><p class="hint">The big line at the top of your site.</p></div>
+      <div class="field"><label class="lbl" for="f-business-phone">Phone for your Call and Text buttons</label><input type="tel" id="f-business-phone" data-path="business.phone" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567"><p class="err" id="e-business-phone" aria-live="polite"></p></div>
+      <div class="field"><label class="lbl" for="f-business-email">Email for booking alerts</label><input type="email" id="f-business-email" data-path="business.email" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="you@shinetime.com"><p class="err" id="e-business-email" aria-live="polite"></p></div>
+      <div class="field"><label class="lbl" for="f-business-publicEmail">Public email for your site footer <span class="opt">(optional)</span></label><input type="email" id="f-business-publicEmail" data-path="business.publicEmail" autocomplete="off" inputmode="email" autocapitalize="off" placeholder="hello@shinetime.com"><p class="hint">Leave blank to skip it. We won't show your booking email.</p><p class="err" id="e-business-publicEmail" aria-live="polite"></p></div>
+      <div class="field"><label class="lbl" for="f-business-area">Service area line</label><input type="text" id="f-business-area" data-path="business.area" autocomplete="off" placeholder="Serving South LA &amp; greater LA"><p class="err" id="e-business-area" aria-live="polite"></p></div>
+      <div class="field"><label class="lbl" for="f-business-tagline">Footer tagline <span class="opt">(optional)</span></label><input type="text" id="f-business-tagline" data-path="business.tagline" autocomplete="off" placeholder="We come to you. You enjoy the shine."></div>
+      <div class="group">
+        <h2>Links</h2>
+        <div class="field"><label class="lbl" for="f-business-google">Google reviews link <span class="opt">(optional)</span></label><input type="text" id="f-business-google" data-path="business.google" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Link to your Google reviews"></div>
+        <div class="field"><label class="lbl" for="f-business-instagram">Instagram <span class="opt">(optional)</span></label><input type="text" id="f-business-instagram" data-path="business.instagram" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="@shinetimedetail or a link"></div>
+        <div class="field"><label class="lbl" for="f-business-yelp">Yelp <span class="opt">(optional)</span></label><input type="text" id="f-business-yelp" data-path="business.yelp" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Link to your Yelp page"></div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-step="1" aria-labelledby="h-1">
+      <h1 id="h-1" tabindex="-1">Your packages</h1>
+      <p class="lede">Three packages, with what's included in each. Add-ons and vehicle sizes are below.</p>
+      <div class="secs" id="pkg-secs"></div>
+      <div class="field" id="popular-field">
+        <span class="lbl" id="popular-label">Which one is your Most Popular?</span>
+        <div class="seg three" role="radiogroup" aria-labelledby="popular-label" id="popular-seg"></div>
+      </div>
+      <div class="group">
+        <h2>Add-ons <span class="opt" style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></h2>
+        <p class="hint" style="margin-top:8px">Extras customers can add, like Pet Hair Removal for $15.</p>
+        <div id="addon-rows"></div>
+        <button type="button" class="link" id="add-addon">+ Add another add-on</button>
+      </div>
+      <div class="group">
+        <h2>Vehicle size upcharges</h2>
+        <p class="hint" style="margin-top:8px">A sedan pays your package price. These are added on top for bigger vehicles. Change any of them.</p>
+        <div class="sizes" id="sizes"></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-step="2" aria-labelledby="h-2">
+      <h1 id="h-2" tabindex="-1">Scheduling and areas</h1>
+      <p class="lede">How customers book you, and where you work.</p>
+      <div class="field" id="pick-field">
+        <span class="lbl" id="pick-label">Let customers pick a date and time?</span>
+        <div class="seg two" role="radiogroup" aria-labelledby="pick-label">
+          <label><input type="radio" name="pick" value="yes" data-path="sched.pick"><span>Yes</span></label>
+          <label><input type="radio" name="pick" value="no" data-path="sched.pick"><span>No</span></label>
+        </div>
+        <p class="err" id="e-sched-pick" aria-live="polite"></p>
+      </div>
+      <div id="closed-wrap" hidden>
+        <div class="field"><span class="lbl" id="closed-label">Days you are closed <span class="opt">(optional)</span></span><div class="chips" role="group" aria-labelledby="closed-label" id="closed-days"></div></div>
+        <div class="field"><label class="lbl" for="f-sched-closedNotes">Other times to block <span class="opt">(optional)</span></label><textarea id="f-sched-closedNotes" data-path="sched.closedNotes" rows="3" placeholder="Lunch from 12 to 1, or every other Saturday"></textarea><p class="hint">Customers can book between 8 AM and 6 PM. Tell us anything you want blocked off.</p></div>
+      </div>
+      <div class="group">
+        <h2>Areas you serve</h2>
+        <div class="field"><label class="lbl" for="f-sched-areasIntro">Intro sentence <span class="opt">(optional)</span></label><textarea id="f-sched-areasIntro" data-path="sched.areasIntro" rows="2" placeholder="We come to your home or office anywhere in South LA and nearby."></textarea></div>
+        <div class="field"><label class="lbl" for="f-sched-cities">Cities <span class="opt">(optional)</span></label><textarea id="f-sched-cities" data-path="sched.cities" rows="3" placeholder="Inglewood, Compton, Gardena, Culver City"></textarea><p class="hint">Separate with commas or put one on each line.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-step="3" aria-labelledby="h-3">
+      <h1 id="h-3" tabindex="-1">About you</h1>
+      <p class="lede">A little of your story, so customers feel who is pulling up.</p>
+      <div class="field"><label class="lbl" for="f-about-heading">About heading <span class="opt">(optional)</span></label><input type="text" id="f-about-heading" data-path="about.heading" autocomplete="off" placeholder="Meet Marcus"></div>
+      <div class="field"><label class="lbl" for="f-about-text">About paragraph</label><textarea id="f-about-text" data-path="about.text" rows="4" placeholder="How you got started, what you love about the work, what makes your finish different."></textarea><p class="hint">A few sentences is plenty.</p><p class="err" id="e-about-text" aria-live="polite"></p></div>
+      <div class="field"><label class="lbl" for="f-about-bio">Owner bio</label><textarea id="f-about-bio" data-path="about.bio" rows="2" placeholder="Marcus has detailed cars in South LA for 8 years."></textarea><p class="hint">One or two sentences.</p><p class="err" id="e-about-bio" aria-live="polite"></p></div>
+      <div class="secs" id="more-secs"></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" data-step="4" aria-labelledby="h-4">
+      <h1 id="h-4" tabindex="-1">Photos</h1>
+      <p class="lede">Photos make the site. Add a hero shot, your best before and after pairs, and a photo of you.</p>
+      <div id="photos-main"></div>
+      <div class="group">
+        <h2>Before and after</h2>
+        <p class="hint" style="margin-top:8px">At least 2 pairs. Same angle looks best.</p>
+        <div id="pairs"></div>
+        <button type="button" class="link" id="add-pair">+ Add another pair</button>
+      </div>
+      <div id="photos-map"></div>
+      <p class="hint" style="margin-top:18px">Photos stay on your phone until you submit. If you leave this page, you will need to add them again.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="step" data-step="5" aria-labelledby="h-5">
+      <h1 id="h-5" tabindex="-1">Review and submit</h1>
+      <p class="lede">Take a quick look. Tap Edit on anything you would like to change.</p>
+      <div id="review"></div>
+      <p class="submit-note">When you submit, your answers and photos come straight to us.</p>
+      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+    </section>
+
+    <p class="send-err" id="send-err" role="alert" hidden></p>
+    <div class="nav" id="nav">
+      <button type="button" class="btn btn-ghost" id="btn-back" hidden>Back</button>
+      <button type="submit" class="btn btn-primary" id="btn-next">Next</button>
+    </div>
+  </form>
+
+  <section class="thanks" id="thanks" hidden aria-live="polite">
+    <p class="eyebrow">Received</p>
+    <h1 id="thanks-h" tabindex="-1">Thanks, we'll take it from here</h1>
+    <p>We have your details and photos. We will email you if we need anything else.</p>
+    <div class="rule"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // The AGT Sites onboarding Apps Script web app (owned by agtsites@gmail.com). Must end in /exec.
+  // Source: /workspace/agt-forms/apps-script/onboarding.gs (payload type "detailer" writes to the tabs
+  // "Detailer Submissions" and "Detailer Packages", saves photos to Drive and emails agtsites@gmail.com).
+  // A ?endpoint= URL parameter overrides it (used only for local testing).
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwcFZNrhVTeLaO3opjrF7wKCSURrMOJEM2-NSGqyLiFdhw0l57UIkX0_8VWUDl6RN1X1g/exec";
+
+  var params = new URLSearchParams(location.search);
+  if (params.get("endpoint")) ENDPOINT = params.get("endpoint");
+  // From the Stripe redirect: ?client=<name or id> and/or ?session_id={CHECKOUT_SESSION_ID} and ?plan=
+  var CLIENT = params.get("client") || params.get("client_reference_id") || "";
+  var STRIPE_SESSION = params.get("session_id") || params.get("checkout_session_id") || "";
+  var PLAN = params.get("plan") || "";
+  var SUBMISSION_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2);
+  var STORE_KEY = "agt-detailer-onboarding-v1" + (CLIENT ? ":" + CLIENT : "");
+  var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  var STEPS = ["Your business","Packages","Scheduling and areas","About you","Photos","Review"];
+  var LAST = STEPS.length - 1;
+  var MAXSVC = 8, MAXADD = 8, MAXPAIRS = 5, MINPAIRS = 2;
+  var SIZES = [["compact","Compact SUV"],["large","Large SUV"],["truck","Truck"],["van","Van"]];
+  var MAX_PX = 1600, JPEG_Q = 0.85;
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var form = $("#form");
+  var photos = {};       // key -> {blob, url, name, type, bytes, w, h}
+  var lost = {};         // keys that had a photo when the answers were saved (photos themselves are not stored)
+  var fromReview = false;
+
+  function defaults(){
+    var s = { step: 0,
+      business: {name:"",headline:"",phone:"",email:"",publicEmail:"",area:"",tagline:"",google:"",instagram:"",yelp:""},
+      packages: [], popular: "1", svcCount: [3,3,3], addonCount: 3, addons: [],
+      sizes: {compact:"20", large:"40", truck:"60", van:"100"},
+      sched: {pick:"", closedDays:[false,false,false,false,false,false,false], closedNotes:"", areasIntro:"", cities:""},
+      about: {heading:"", text:"", bio:""}, faqs: [], reviews: [], pairs: MINPAIRS, photoKeys: [] };
+    for (var p = 0; p < 3; p++) { var pk = {name:"", price:"", desc:"", services:[]}; for (var i = 0; i < MAXSVC; i++) pk.services.push({name:"", note:""}); s.packages.push(pk); }
+    for (var a = 0; a < MAXADD; a++) s.addons.push({name:"", price:""});
+    for (var q = 0; q < 3; q++) { s.faqs.push({q:"", a:""}); s.reviews.push({quote:"", name:"", link:""}); }
+    return s;
+  }
+  var state = defaults();
+
+  function getp(o, p){ return p.split(".").reduce(function(a, k){ return a == null ? a : a[k]; }, o); }
+  function setp(o, p, v){ var ks = p.split("."); var last = ks.pop(); var t = ks.reduce(function(a, k){ return a[k]; }, o); t[last] = v; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function idOf(p){ return p.replace(/\./g, "-"); }
+  function merge(t, s){
+    if (!s || typeof s !== "object") return t;
+    Object.keys(t).forEach(function(k){
+      if (!(k in s)) return;
+      if (Array.isArray(t[k]) && Array.isArray(s[k]) && k !== "photoKeys") { t[k].forEach(function(_, i){ if (t[k][i] && typeof t[k][i] === "object") merge(t[k][i], s[k][i]); else if (s[k][i] != null && typeof s[k][i] === typeof t[k][i]) t[k][i] = s[k][i]; }); }
+      else if (t[k] && typeof t[k] === "object" && !Array.isArray(t[k])) merge(t[k], s[k]);
+      else if (typeof s[k] === typeof t[k] || Array.isArray(t[k])) t[k] = s[k];
+    });
+    return t;
+  }
+
+  // ---------- persistence (answers only; photos are not stored) ----------
+  var saveT = null;
+  function save(){
+    clearTimeout(saveT);
+    saveT = setTimeout(function(){
+      try { state.photoKeys = Object.keys(photos).concat(Object.keys(lost)); localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }, 200);
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      merge(state, JSON.parse(raw));
+      state.pairs = Math.max(MINPAIRS, Math.min(MAXPAIRS, +state.pairs || MINPAIRS));
+      (state.photoKeys || []).forEach(function(k){ lost[k] = true; });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- field builders ----------
+  function field(label, path, o){
+    o = o || {};
+    var id = "f-" + idOf(path);
+    var inner;
+    if (o.price) inner = '<div class="price"><b aria-hidden="true">$</b><input type="text" id="' + id + '" data-path="' + path + '" inputmode="decimal" autocomplete="off" placeholder="' + (o.ph || "0.00") + '"></div>';
+    else if (o.area) inner = '<textarea id="' + id + '" data-path="' + path + '" rows="' + (o.rows || 2) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : "") + '></textarea>';
+    else inner = '<input type="text" id="' + id + '" data-path="' + path + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : "") + ' autocomplete="off"' + (o.url ? ' inputmode="url" autocapitalize="off"' : "") + '>';
+    return '<div class="field"><label class="lbl' + (o.sr ? " sr" : "") + '" for="' + id + '">' + label + (o.opt ? ' <span class="opt">(optional)</span>' : "") + "</label>" + inner + '<p class="err" id="e-' + idOf(path) + '" aria-live="polite"></p></div>';
+  }
+  function photoField(key, label, o){
+    o = o || {};
+    var id = "ph-" + key;
+    return '<div class="photo' + (o.wide ? " wide" : "") + (o.half ? " half" : "") + '" data-photo="' + key + '">' +
+      '<label class="lbl" for="' + id + '">' + label + (o.opt ? ' <span class="opt">(optional)</span>' : "") + "</label>" +
+      '<div class="photo-row">' +
+        '<input type="file" id="' + id + '" accept="image/*" data-file="' + key + '">' +
+        '<label class="photo-box" for="' + id + '">' + PLUS + "<span>Add photo</span></label>" +
+        '<div class="photo-side"><p class="meta empty">' + (o.hint || "JPG or PNG from your camera roll or camera.") + '</p><p class="meta has"></p>' +
+        '<div class="photo-actions"><button type="button" class="link" data-replace="' + key + '">Replace</button><button type="button" class="link muted" data-remove="' + key + '">Remove</button></div></div>' +
+      "</div>" +
+      '<p class="again">Your photos are not saved if you leave, so please add this one again.</p>' +
+      '<p class="err" id="e-ph-' + key + '" aria-live="polite"></p></div>';
+  }
+
+  var PKG_PH = [["Express Wash","$","Quick exterior refresh"],["Full Detail","$","Inside and out, top to bottom"],["Showroom Shine","$","Our full treatment with paint protection"]];
+  var SVC_PH = [["Exterior hand wash","Interior vacuum","Tire shine"],["Everything in Express Wash","Clay bar treatment","Hand wax"],["Everything in Full Detail","Paint sealant","Engine bay clean"]];
+  function buildPackages(){
+    var h = "";
+    for (var p = 0; p < 3; p++) {
+      h += '<details class="sec"' + (p === 0 ? " open" : "") + ' data-sec="' + p + '"><summary><span><span class="sec-eyebrow">Package ' + (p + 1) + '</span><span class="sec-name" data-live="packages.' + p + '.name" data-fallback="Package ' + (p + 1) + '"></span></span><span class="sec-meta">' + CHEV + '</span></summary><div class="sec-body">';
+      h += field("Package name", "packages." + p + ".name", {ph: PKG_PH[p][0]});
+      h += field("Price", "packages." + p + ".price", {price: true});
+      h += field("Short description", "packages." + p + ".desc", {opt: true, ph: PKG_PH[p][2]});
+      h += '<div class="sub"><p class="sub-eyebrow">What is included</p>';
+      for (var i = 0; i < MAXSVC; i++) {
+        h += '<div class="svc" data-svc="' + p + '-' + i + '">' + field("Service " + (i + 1), "packages." + p + ".services." + i + ".name", {ph: (SVC_PH[p][i] || "Another service")}) +
+          '<button type="button" class="link" data-note="' + p + '-' + i + '">Add explainer</button>' +
+          '<div class="note-wrap" hidden><label class="lbl sr" for="f-packages-' + p + '-services-' + i + '-note">Explainer for service ' + (i + 1) + '</label><textarea id="f-packages-' + p + '-services-' + i + '-note" data-path="packages.' + p + '.services.' + i + '.note" rows="2" placeholder="A sentence on what this includes, like: Foam wash, hand dry, wheels cleaned."></textarea></div></div>';
+      }
+      h += '<button type="button" class="link" data-addsvc="' + p + '">+ Add another service</button></div>';
+      h += "</div></details>";
+    }
+    $("#pkg-secs").innerHTML = h;
+    var seg = "";
+    for (var q = 0; q < 3; q++) seg += '<label><input type="radio" name="popular" value="' + q + '" data-path="popular"><span data-pop="' + q + '">Package ' + (q + 1) + "</span></label>";
+    $("#popular-seg").innerHTML = seg;
+  }
+  function buildAddons(){
+    var h = "", ph = ["Pet Hair Removal","Headlight Restoration","Odor Treatment"];
+    for (var i = 0; i < MAXADD; i++) {
+      h += '<div class="arow" data-arow="' + i + '"><div class="row2">' + field("Add-on " + (i + 1) + " name", "addons." + i + ".name", {sr: true, ph: ph[i] || "Another add-on"}) + field("Add-on " + (i + 1) + " price", "addons." + i + ".price", {sr: true, price: true, ph: i === 0 ? "15.00" : "0.00"}) + "</div></div>";
+    }
+    $("#addon-rows").innerHTML = h;
+    var s = '<div class="size"><p>Sedan<small>Base price</small></p><p style="text-align:right;color:var(--muted);font-size:15px">Package price</p></div>';
+    SIZES.forEach(function(z){ s += '<div class="size"><p>' + z[1] + "<small>Added to the package price</small></p>" + field(z[1] + " upcharge", "sizes." + z[0], {sr: true, price: true}) + "</div>"; });
+    $("#sizes").innerHTML = s;
+  }
+  function buildSched(){
+    var h = "";
+    DAYS.forEach(function(d, i){ h += '<label><input type="checkbox" data-path="sched.closedDays.' + i + '" aria-label="' + d + ' closed"><span>' + d.slice(0, 3) + "</span></label>"; });
+    $("#closed-days").innerHTML = h;
+  }
+  function buildMore(){
+    var f = '<details class="sec" data-sec="faq"><summary><span><span class="sec-eyebrow">Optional</span><span class="sec-name">Your FAQs</span></span><span class="sec-meta">' + CHEV + '</span></summary><div class="sec-body">' +
+      '<p class="hint" style="margin-top:0">Questions your customers ask. We already include answers on how long it takes, water and power, and rain.</p>';
+    var fph = [["Do you offer ceramic coating?","Yes. We apply it at your location. Ask us for a quote."],["Do you do boats or RVs?","Yes, call or text for a quote."],["Do I need to be home?","Not if the car is accessible. We will text when we arrive."]];
+    for (var i = 0; i < 3; i++) f += '<div class="sub"><p class="sub-eyebrow">Question ' + (i + 1) + "</p>" + field("Question", "faqs." + i + ".q", {ph: fph[i][0]}) + field("Answer", "faqs." + i + ".a", {area: true, ph: fph[i][1]}) + "</div>";
+    f += "</div></details>";
+    var r = '<details class="sec" data-sec="rev"><summary><span><span class="sec-eyebrow">Optional</span><span class="sec-name">Customer reviews</span></span><span class="sec-meta">' + CHEV + '</span></summary><div class="sec-body">' +
+      '<p class="hint" style="margin-top:0">Up to three reviews to show on your site. Use real ones you have permission to share.</p>';
+    for (var j = 0; j < 3; j++) r += '<div class="sub"><p class="sub-eyebrow">Review ' + (j + 1) + "</p>" + field("Quote", "reviews." + j + ".quote", {area: true, ph: "Best detail I have ever had. My truck looks brand new."}) + field("Name", "reviews." + j + ".name", {ph: "Chris M."}) + field("Link", "reviews." + j + ".link", {opt: true, url: true, ph: "Link to the original review"}) + "</div>";
+    r += "</div></details>";
+    $("#more-secs").innerHTML = f + r;
+  }
+  function buildPhotos(){
+    $("#photos-main").innerHTML =
+      photoField("hero", "Hero background photo", {wide: true, hint: "The big photo behind your headline. A clean shot of a car you detailed."}) +
+      photoField("owner", "Owner photo", {opt: true, wide: true, hint: "Optional. A friendly photo of you."});
+    var h = "";
+    for (var i = 0; i < MAXPAIRS; i++) {
+      h += '<div class="pair" data-pair="' + i + '"><p class="sub-eyebrow">Pair ' + (i + 1) + (i >= MINPAIRS ? " (optional)" : "") + '</p><div class="pair-grid">' +
+        photoField("ba-" + i + "-before", "Before", {half: true}) + photoField("ba-" + i + "-after", "After", {half: true}) + "</div></div>";
+    }
+    $("#pairs").innerHTML = h;
+    $("#photos-map").innerHTML = '<div class="group"><h2>Service area map</h2>' + photoField("map", "Map photo", {opt: true, wide: true, hint: "Optional. A screenshot of a map showing where you work."}) + "</div>";
+  }
+
+  // ---------- sync state <-> inputs ----------
+  function applyState(){
+    $$("[data-path]").forEach(function(el){
+      var v = getp(state, el.getAttribute("data-path"));
+      if (el.type === "checkbox") el.checked = v === true;
+      else if (el.type === "radio") el.checked = String(v) === el.value;
+      else el.value = v == null ? "" : v;
+    });
+    renderDynamic(); renderLive();
+    $$("[data-photo]").forEach(function(box){ renderPhoto(box.getAttribute("data-photo")); });
+  }
+  function renderLive(){
+    $$("[data-live]").forEach(function(el){
+      var p = el.getAttribute("data-live");
+      el.textContent = (getp(state, p) || "").trim() || el.getAttribute("data-fallback") || "";
+    });
+    $$("[data-pop]").forEach(function(el){
+      var n = +el.getAttribute("data-pop");
+      el.textContent = (state.packages[n].name || "").trim() || "Package " + (n + 1);
+    });
+  }
+  function renderDynamic(){
+    for (var p = 0; p < 3; p++) {
+      for (var i = 0; i < MAXSVC; i++) {
+        var row = $('[data-svc="' + p + "-" + i + '"]');
+        row.hidden = i >= state.svcCount[p];
+        var note = state.packages[p].services[i].note.trim();
+        var wrap = $(".note-wrap", row);
+        if (note) wrap.hidden = false;
+        $("[data-note]", row).textContent = wrap.hidden ? "Add explainer" : "Hide explainer";
+      }
+      $('[data-addsvc="' + p + '"]').hidden = state.svcCount[p] >= MAXSVC;
+    }
+    $$("[data-arow]").forEach(function(r){ r.hidden = +r.getAttribute("data-arow") >= state.addonCount; });
+    $("#add-addon").hidden = state.addonCount >= MAXADD;
+    $$("[data-pair]").forEach(function(r){ r.hidden = +r.getAttribute("data-pair") >= state.pairs; });
+    $("#add-pair").hidden = state.pairs >= MAXPAIRS;
+    $("#closed-wrap").hidden = state.sched.pick !== "yes";
+  }
+
+  form.addEventListener("input", onChange);
+  form.addEventListener("change", onChange);
+  function onChange(e){
+    var el = e.target;
+    if (el.matches && el.matches("[data-file]")) { if (e.type === "change") handleFile(el); return; }
+    var p = el.getAttribute && el.getAttribute("data-path");
+    if (!p) return;
+    var v = el.type === "checkbox" ? el.checked : el.value;
+    if (el.type === "radio" && !el.checked) return;
+    setp(state, p, v);
+    if (p === "sched.pick") renderDynamic();
+    if (/^packages\.\d\.name$/.test(p) || p === "popular") renderLive();
+    clearErr(el);
+    save();
+  }
+  form.addEventListener("focusout", function(e){
+    var el = e.target, p = el.getAttribute && el.getAttribute("data-path");
+    if (!p) return;
+    if (p === "business.phone") { var f = fmtPhone(el.value); if (f !== el.value) { el.value = f; setp(state, p, f); save(); } }
+    if (/(\.price|^sizes\.[a-z]+)$/.test(p)) { var n = fmtPrice(el.value); if (n !== el.value) { el.value = n; setp(state, p, n); save(); } }
+    if (/^business\.(google|instagram|yelp|publicEmail)$/.test(p) || /\.link$/.test(p)) { var t = el.value.trim(); if (t !== el.value) { el.value = t; setp(state, p, t); save(); } }
+  });
+  function fmtPhone(v){
+    var d = String(v).replace(/\D/g, "");
+    if (d.length === 11 && d[0] === "1") d = d.slice(1);
+    return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : v.trim();
+  }
+  function fmtPrice(v){
+    var t = String(v).replace(/[$\s,]/g, "");
+    if (t === "" || isNaN(+t)) return String(v).trim();
+    return (+t).toFixed(2);
+  }
+  function isMoney(v){ var t = String(v).replace(/[$\s,]/g, ""); return t !== "" && !isNaN(+t) && +t >= 0; }
+
+  // ---------- errors ----------
+  function box(el){ return el.closest(".field") || el.closest(".photo"); }
+  function errEl(el){ var b = box(el); return b && b.querySelector(".err"); }
+  function showErr(el, msg){
+    var e = errEl(el); if (!e) return;
+    e.textContent = msg; el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", e.id);
+  }
+  function clearErr(el){
+    var e = errEl(el); if (!e) return;
+    e.textContent = ""; el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby");
+  }
+  function clearStepErrors(n){
+    $$('[data-step="' + n + '"] .err').forEach(function(e){ e.textContent = ""; });
+    $$('[data-step="' + n + '"] [aria-invalid]').forEach(function(i){ i.removeAttribute("aria-invalid"); i.removeAttribute("aria-describedby"); });
+  }
+
+  // ---------- validation ----------
+  function need(list, path, msg, test){
+    var el = $('[data-path="' + path + '"]');
+    var v = String(getp(state, path) || "").trim();
+    if (!v || (test && !test(v))) list.push({el: el, msg: msg});
+  }
+  function val(path){ return String(getp(state, path) || "").trim(); }
+  function validate(n){
+    var L = [], i;
+    if (n === 0) {
+      need(L, "business.name", "Please add your business name.");
+      need(L, "business.phone", "Please add a phone number with area code.", function(v){ var d = v.replace(/\D/g, ""); return d.length >= 10 && d.length <= 11; });
+      need(L, "business.email", "Please add the email for booking alerts, like name@email.com.", function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); });
+      if (val("business.publicEmail") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("business.publicEmail"))) L.push({el: $('[data-path="business.publicEmail"]'), msg: "That email does not look right. Fix it or leave it blank."});
+      need(L, "business.area", "Please add your service area line, like Serving South LA.");
+    }
+    if (n === 1) {
+      for (var p = 0; p < 3; p++) {
+        need(L, "packages." + p + ".name", "Please name package " + (p + 1) + ".");
+        need(L, "packages." + p + ".price", "Please add a price, like 89.", isMoney);
+        need(L, "packages." + p + ".services.0.name", "Please add at least one included service.");
+      }
+      for (i = 0; i < state.addonCount; i++) {
+        var nm = val("addons." + i + ".name"), pr = val("addons." + i + ".price");
+        if (nm && !pr) L.push({el: $('[data-path="addons.' + i + '.price"]'), msg: "Please add a price."});
+        else if (!nm && pr) L.push({el: $('[data-path="addons.' + i + '.name"]'), msg: "Please add a name."});
+        else if (pr && !isMoney(pr)) L.push({el: $('[data-path="addons.' + i + '.price"]'), msg: "Please use a number, like 15."});
+      }
+      SIZES.forEach(function(z){ need(L, "sizes." + z[0], "Please add an amount, like 20, or 0 for none.", isMoney); });
+    }
+    if (n === 2) {
+      if (!state.sched.pick) L.push({el: $('[name="pick"]'), msg: "Please choose Yes or No."});
+    }
+    if (n === 3) {
+      need(L, "about.text", "Please add a short paragraph about your business.");
+      need(L, "about.bio", "Please add a sentence or two about the owner.");
+      for (i = 0; i < 3; i++) if (val("reviews." + i + ".quote") && !val("reviews." + i + ".name")) L.push({el: $('[data-path="reviews.' + i + '.name"]'), msg: "Please add who said it."});
+    }
+    if (n === 4) {
+      if (!photos.hero) L.push({el: $("#ph-hero"), msg: "Please add a hero photo."});
+      for (i = 0; i < state.pairs; i++) {
+        var b = photos["ba-" + i + "-before"], a = photos["ba-" + i + "-after"];
+        if (i < MINPAIRS || b || a) {
+          if (!b) L.push({el: $("#ph-ba-" + i + "-before"), msg: "Add the before photo."});
+          if (!a) L.push({el: $("#ph-ba-" + i + "-after"), msg: "Add the after photo."});
+        }
+      }
+    }
+    return L;
+  }
+  var NAMED_ERR = {pick: "e-sched-pick"};
+  function showErrors(n, L){
+    clearStepErrors(n);
+    L.forEach(function(x){ if (x.el) {
+      var nm = x.el.getAttribute("name");
+      if (NAMED_ERR[nm]) $("#" + NAMED_ERR[nm]).textContent = x.msg; else showErr(x.el, x.msg);
+    } });
+    if (!L.length) { $("#status").textContent = ""; return; }
+    $("#status").textContent = L.length === 1 ? "One thing needs a look: " + L[0].msg : L.length + " things need a look. The first: " + L[0].msg;
+    var first = L[0].el;
+    if (first) {
+      L.forEach(function(x){ var dd = x.el && x.el.closest("details"); if (dd) dd.open = true; });
+      setTimeout(function(){ first.focus({preventScroll: true}); first.scrollIntoView({block: "center", behavior: reduce() ? "auto" : "smooth"}); }, 30);
+    }
+  }
+  function reduce(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+  // ---------- photos ----------
+  function loadBitmap(file){
+    if (window.createImageBitmap) return createImageBitmap(file, {imageOrientation: "from-image"}).catch(function(){ return viaImg(file); });
+    return viaImg(file);
+  }
+  function viaImg(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){ URL.revokeObjectURL(url); res(img); };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("decode")); };
+      img.src = url;
+    });
+  }
+  function processImage(file){
+    return loadBitmap(file).then(function(bmp){
+      var w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+      var sc = Math.min(1, MAX_PX / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+      var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, ch);
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(bmp, 0, 0, cw, ch);
+      if (bmp.close) bmp.close();
+      return new Promise(function(res, rej){
+        c.toBlob(function(b){ b ? res({blob: b, w: cw, h: ch, type: "image/jpeg"}) : rej(new Error("encode")); }, "image/jpeg", JPEG_Q);
+      });
+    });
+  }
+  function labelFor(key){
+    var m = /^ba-(\d)-(before|after)$/.exec(key);
+    if (m) return "Pair " + (+m[1] + 1) + " " + m[2];
+    return {hero: "Hero", owner: "Owner", map: "Service area map"}[key] || key;
+  }
+  function handleFile(input){
+    var key = input.getAttribute("data-file"), file = input.files && input.files[0];
+    if (!file) return;
+    var root = $('[data-photo="' + key + '"]');
+    $(".meta.has", root).textContent = "Preparing photo";
+    root.classList.add("has");
+    processImage(file).then(function(r){
+      if (photos[key]) URL.revokeObjectURL(photos[key].url);
+      var base = (file.name || key).replace(/\.[^.]+$/, "") || key;
+      photos[key] = {blob: r.blob, url: URL.createObjectURL(r.blob), name: base + ".jpg", type: r.type, bytes: r.blob.size, w: r.w, h: r.h};
+      delete lost[key];
+      clearErr(input);
+      renderPhoto(key); save();
+    }).catch(function(){
+      root.classList.remove("has");
+      showErr(input, "That photo could not be read. Please try a different one.");
+      renderPhoto(key);
+    });
+    input.value = "";
+  }
+  function renderPhoto(key){
+    var root = $('[data-photo="' + key + '"]'); if (!root) return;
+    var p = photos[key], b = $(".photo-box", root), img = $("img", b);
+    root.classList.toggle("has", !!p);
+    root.classList.toggle("lost", !p && !!lost[key]);
+    if (p) {
+      if (!img) { img = document.createElement("img"); img.alt = ""; b.appendChild(img); }
+      img.src = p.url;
+      $(".meta.has", root).textContent = p.w + " by " + p.h + " px, " + Math.max(1, Math.round(p.bytes / 1024)) + " KB";
+      b.setAttribute("aria-label", "Photo chosen. Tap to replace.");
+    } else {
+      if (img) img.remove();
+      b.removeAttribute("aria-label");
+    }
+  }
+  form.addEventListener("click", function(e){
+    var r = e.target.closest("[data-replace]"), x = e.target.closest("[data-remove]");
+    if (r) { $("#ph-" + r.getAttribute("data-replace")).click(); }
+    if (x) { var k = x.getAttribute("data-remove"); if (photos[k]) URL.revokeObjectURL(photos[k].url); delete photos[k]; delete lost[k]; renderPhoto(k); save(); }
+    var ed = e.target.closest("[data-edit]");
+    if (ed) { fromReview = true; goTo(+ed.getAttribute("data-edit")); }
+    var as = e.target.closest("[data-addsvc]");
+    if (as) { var p = +as.getAttribute("data-addsvc"); if (state.svcCount[p] < MAXSVC) { state.svcCount[p]++; renderDynamic(); save(); var inp = $("#f-packages-" + p + "-services-" + (state.svcCount[p] - 1) + "-name"); if (inp) inp.focus(); } }
+    var nt = e.target.closest("[data-note]");
+    if (nt) { var row = nt.closest(".svc"), w = $(".note-wrap", row); w.hidden = !w.hidden; nt.textContent = w.hidden ? "Add explainer" : "Hide explainer"; if (!w.hidden) $("textarea", w).focus(); }
+    if (e.target.closest("#add-addon")) { if (state.addonCount < MAXADD) { state.addonCount++; renderDynamic(); save(); var a = $("#f-addons-" + (state.addonCount - 1) + "-name"); if (a) a.focus(); } }
+    if (e.target.closest("#add-pair")) { if (state.pairs < MAXPAIRS) { state.pairs++; renderDynamic(); save(); } }
+  });
+
+  // ---------- review ----------
+  function row(k, v){ var t = String(v || "").trim(); return '<div class="row"><dt>' + k + "</dt><dd" + (t ? "" : ' class="empty"') + ">" + (t ? esc(t) : "Not provided") + "</dd></div>"; }
+  function head(t, step){ return '<div class="rev-head"><h2>' + t + '</h2><button type="button" class="link" data-edit="' + step + '" aria-label="Edit ' + t.toLowerCase() + '">Edit</button></div>'; }
+  function usd(v){ return v === "" || v == null ? "" : "$" + fmtPrice(v); }
+  function closedList(){ return state.sched.closedDays.map(function(c, i){ return c ? DAYS[i] : ""; }).filter(String); }
+  function buildReview(){
+    var b = state.business, h = "";
+    h += '<div class="rev">' + head("Your business", 0) + "<dl>" + row("Business", b.name) + row("Headline", b.headline) + row("Phone", b.phone) + row("Booking email", b.email) + row("Public email", b.publicEmail) + row("Service area", b.area) + row("Tagline", b.tagline) + row("Google reviews", b.google) + row("Instagram", b.instagram) + row("Yelp", b.yelp) + "</dl></div>";
+    h += '<div class="rev">' + head("Packages", 1);
+    state.packages.forEach(function(pk, i){
+      var svcs = pk.services.filter(function(s){ return s.name.trim(); });
+      h += '<div class="pkg"><div class="pkg-top"><h3>' + esc(pk.name) + '</h3><span class="p">' + esc(usd(pk.price)) + "</span></div>" +
+        (String(i) === String(state.popular) ? '<span class="badge">Most popular</span>' : "") + (pk.desc.trim() ? '<p class="d">' + esc(pk.desc) + "</p>" : "") +
+        "<ul>" + svcs.map(function(s){ return "<li>" + esc(s.name) + (s.note.trim() ? "<small>" + esc(s.note) + "</small>" : "") + "</li>"; }).join("") + "</ul></div>";
+    });
+    var addons = state.addons.filter(function(a){ return a.name.trim() || a.price.trim(); }).map(function(a){ return a.name.trim() + "  " + usd(a.price); }).join("\n");
+    var sizes = "Sedan: base price\n" + SIZES.map(function(z){ return z[1] + ": +" + usd(state.sizes[z[0]]); }).join("\n");
+    h += "<dl>" + row("Add-ons", addons || "") + row("Vehicle sizes", sizes) + "</dl></div>";
+    h += '<div class="rev">' + head("Scheduling and areas", 2) + "<dl>" + row("Pick date and time", state.sched.pick === "yes" ? "Yes" : state.sched.pick === "no" ? "No" : "") +
+      (state.sched.pick === "yes" ? row("Closed days", closedList().join(", ")) + row("Other blocked times", state.sched.closedNotes) : "") +
+      row("Areas intro", state.sched.areasIntro) + row("Cities", state.sched.cities) + "</dl></div>";
+    var faqs = state.faqs.filter(function(f){ return f.q.trim() || f.a.trim(); }).map(function(f){ return f.q.trim() + "\n" + f.a.trim(); }).join("\n\n");
+    var revs = state.reviews.filter(function(r){ return r.quote.trim() || r.name.trim(); }).map(function(r){ return "\u201C" + r.quote.trim() + "\u201D " + r.name.trim(); }).join("\n\n");
+    h += '<div class="rev">' + head("About you", 3) + "<dl>" + row("Heading", state.about.heading) + row("About", state.about.text) + row("Owner bio", state.about.bio) + row("FAQs", faqs) + row("Reviews", revs) + "</dl></div>";
+    function thumb(k){ return photos[k] ? '<figure><img src="' + photos[k].url + '" alt=""><figcaption>' + labelFor(k) + "</figcaption></figure>" : ""; }
+    var th = ["hero", "owner", "map"].map(thumb).join("");
+    var ba = ""; for (var i = 0; i < state.pairs; i++) ba += thumb("ba-" + i + "-before") + thumb("ba-" + i + "-after");
+    h += '<div class="rev">' + head("Photos", 4) + "<dl>" +
+      '<div class="row"><dt>Main photos</dt><dd>' + (th ? '<div class="thumbs">' + th + "</div>" : "None added") + "</dd></div>" +
+      '<div class="row"><dt>Before and after</dt><dd>' + (ba ? '<div class="thumbs">' + ba + "</div>" : "None added") + "</dd></div></dl></div>";
+    $("#review").innerHTML = h;
+  }
+
+  // ---------- navigation ----------
+  var cur = 0;
+  function goTo(n, o){
+    o = o || {};
+    cur = n;
+    $$(".step").forEach(function(s){ s.classList.toggle("is-active", +s.getAttribute("data-step") === n); });
+    $("#prog-step").innerHTML = "<b>Step " + (n + 1) + " of " + STEPS.length + "</b>";
+    $("#prog-name").textContent = STEPS[n];
+    $("#bar-fill").style.width = ((n + 1) / STEPS.length * 100) + "%";
+    $("#bar").setAttribute("aria-valuenow", n + 1);
+    $("#btn-back").hidden = n === 0;
+    var next = $("#btn-next");
+    next.textContent = n === LAST ? "Submit" : (fromReview ? "Back to review" : "Next");
+    if (n === LAST) { fromReview = false; buildReview(); }
+    $("#status").textContent = "";
+    state.step = n; save();
+    var hd = $("#h-" + n);
+    window.scrollTo(0, 0);
+    if (!o.quiet) setTimeout(function(){ hd.focus({preventScroll: true}); }, 20);
+  }
+  $("#btn-back").addEventListener("click", function(){ fromReview = false; if (cur > 0) goTo(cur - 1); });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (cur < LAST) {
+      var L = validate(cur);
+      showErrors(cur, L);
+      if (L.length) return;
+      goTo(fromReview ? LAST : cur + 1);
+    } else submit();
+  });
+
+  // ---------- submit ----------
+  function blobToBase64(blob){
+    return new Promise(function(res, rej){
+      var r = new FileReader();
+      r.onload = function(){ var v = String(r.result); res(v.slice(v.indexOf(",") + 1)); };
+      r.onerror = function(){ rej(r.error || new Error("read")); };
+      r.readAsDataURL(blob);
+    });
+  }
+  function buildPayload(){
+    var t = function(v){ return String(v || "").trim(); };
+    var pick = state.sched.pick;
+    return {
+      type: "detailer",
+      submissionId: SUBMISSION_ID,
+      submittedAt: new Date().toISOString(),
+      client: CLIENT || "",
+      stripeSession: STRIPE_SESSION || "",
+      plan: PLAN,
+      page: location.origin + location.pathname,
+      website: ($("#f-website") || {}).value || "",
+      business: {name: t(state.business.name), headline: t(state.business.headline), phone: t(state.business.phone), email: t(state.business.email),
+        publicEmail: t(state.business.publicEmail), serviceArea: t(state.business.area), tagline: t(state.business.tagline),
+        google: t(state.business.google), instagram: t(state.business.instagram), yelp: t(state.business.yelp)},
+      packages: state.packages.map(function(pk, i){
+        return {name: t(pk.name), price: fmtPrice(pk.price), description: t(pk.desc), popular: String(i) === String(state.popular),
+          services: pk.services.filter(function(s){ return t(s.name); }).map(function(s){ return {name: t(s.name), explainer: t(s.note)}; })};
+      }),
+      addons: state.addons.filter(function(a){ return t(a.name) || t(a.price); }).map(function(a){ return {name: t(a.name), price: fmtPrice(a.price)}; }),
+      sizes: {sedan: "base", compactSuv: fmtPrice(state.sizes.compact), largeSuv: fmtPrice(state.sizes.large), truck: fmtPrice(state.sizes.truck), van: fmtPrice(state.sizes.van)},
+      scheduling: {pickDateTime: pick, closedDays: pick === "yes" ? closedList() : [], closedNotes: pick === "yes" ? t(state.sched.closedNotes) : "", bookingHours: "8 AM to 6 PM"},
+      areas: {intro: t(state.sched.areasIntro), cities: t(state.sched.cities)},
+      about: {heading: t(state.about.heading), text: t(state.about.text), ownerBio: t(state.about.bio)},
+      faqs: state.faqs.filter(function(f){ return t(f.q) || t(f.a); }).map(function(f){ return {question: t(f.q), answer: t(f.a)}; }),
+      reviews: state.reviews.filter(function(r){ return t(r.quote) || t(r.name); }).map(function(r){ return {quote: t(r.quote), name: t(r.name), link: t(r.link)}; })
+    };
+  }
+  function sendErr(msg){ var e = $("#send-err"); e.textContent = msg; e.hidden = !msg; }
+  function submit(){
+    for (var n = 0; n < LAST; n++) {
+      var L = validate(n);
+      if (L.length) { fromReview = true; goTo(n, {quiet: true}); showErrors(n, L); return; }
+    }
+    var btn = $("#btn-next"), back = $("#btn-back");
+    btn.disabled = true; back.disabled = true; btn.textContent = "Sending";
+    sendErr("");
+    $("#status").textContent = "Sending your answers and photos. This can take a minute.";
+    var payload = buildPayload();
+    var keys = Object.keys(photos);
+    Promise.all(keys.map(function(k){ return blobToBase64(photos[k].blob); })).then(function(datas){
+      payload.photos = keys.map(function(k, i){ return {slot: k, type: photos[k].type, width: photos[k].w, height: photos[k].h, data: datas[i]}; });
+      if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(ENDPOINT) && !/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(ENDPOINT)) throw new Error("not-configured");
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 240000) : null;
+      // text/plain keeps this a "simple" request: no CORS preflight, which Apps Script cannot answer.
+      return fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), redirect: "follow", signal: ctl ? ctl.signal : undefined})
+        .then(function(r){ if (timer) clearTimeout(timer); return r.json(); });
+    }).then(function(res){
+      if (!res || res.ok !== true) throw new Error((res && res.error) || "failed");
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      form.hidden = true; $("#progress").hidden = true;
+      var t = $("#thanks"); t.hidden = false; window.scrollTo(0, 0);
+      $("#thanks-h").focus({preventScroll: true});
+    }).catch(function(err){
+      console.error("[AGT onboarding] send failed:", err);
+      btn.disabled = false; back.disabled = false; btn.textContent = "Try again";
+      var m = String(err && err.message || "");
+      sendErr(m === "not-configured"
+        ? "The form is not connected yet. Please text or email us and we will sort it out."
+        : "That did not go through. Please check your connection and tap Try again. Your answers are still here.");
+      $("#status").textContent = $("#send-err").textContent;
+    });
+  }
+
+  // ---------- init ----------
+  buildPackages(); buildAddons(); buildSched(); buildMore(); buildPhotos();
+  var had = load();
+  applyState();
+  var lostKeys = Object.keys(lost);
+  if (had && (lostKeys.length || state.business.name || state.business.email)) {
+    $("#resume-note").hidden = false;
+    if (lostKeys.length) $("#resume-text").textContent = "Your answers were saved on this device. Photos are not saved, so please add them again.";
+  }
+  goTo(Math.min(LAST, Math.max(0, state.step || 0)), {quiet: true});
+  window.__agt = { state: state, photos: photos, payload: buildPayload };
+})();
+</script>
+</body>
+</html>
