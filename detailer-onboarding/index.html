@@ -217,6 +217,17 @@ details[open] .chev{transform:rotate(180deg)}
 .svc .field,.arow .field,.size .field{margin-top:0}
 .arow .row2{align-items:start}
 [hidden]{display:none !important}
+
+/* text-message consent (required) */
+.consent{margin-top:16px}
+.consent-box{display:flex;gap:13px;align-items:flex-start;padding:15px 16px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04);cursor:pointer;transition:border-color .2s,background .2s}
+.consent-box:hover{border-color:rgba(143,211,255,.45)}
+.consent-box input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
+.consent-box input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.consent-box span{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.86)}
+.consent-box .agt{font-family:"Pirata One",serif;font-weight:400;font-size:1.18em;letter-spacing:.02em}
+.consent-box:has(input:checked){border-color:rgba(143,211,255,.6);background:rgba(143,211,255,.07)}
+.consent-box:has(input[aria-invalid="true"]){border-color:var(--err)}
 </style>
 </head>
 <body>
@@ -244,6 +255,10 @@ details[open] .chev{transform:rotate(180deg)}
       <div class="field"><label class="lbl" for="f-business-name">Business name</label><input type="text" id="f-business-name" data-path="business.name" autocomplete="organization" placeholder="Shine Time Mobile Detailing"><p class="err" id="e-business-name" aria-live="polite"></p></div>
       <div class="field"><label class="lbl" for="f-business-headline">Hero headline <span class="opt">(optional)</span></label><input type="text" id="f-business-headline" data-path="business.headline" autocomplete="off" placeholder="Mobile Detailer"><p class="hint">The big line at the top of your site.</p></div>
       <div class="field"><label class="lbl" for="f-business-phone">Phone for your Call and Text buttons</label><input type="tel" id="f-business-phone" data-path="business.phone" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567"><p class="err" id="e-business-phone" aria-live="polite"></p></div>
+      <div class="field consent" id="consent-field">
+        <label class="consent-box" for="f-sms-consent"><input type="checkbox" id="f-sms-consent" data-path="smsConsent" aria-describedby="e-sms-consent"><span id="sms-consent-text">I agree to receive booking alert text messages from <span class="agt">AGT</span> Sites at the number above. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+        <p class="err" id="e-sms-consent" aria-live="polite"></p>
+      </div>
       <div class="field"><label class="lbl" for="f-business-email">Email for booking alerts</label><input type="email" id="f-business-email" data-path="business.email" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="you@shinetime.com"><p class="err" id="e-business-email" aria-live="polite"></p></div>
       <div class="field"><label class="lbl" for="f-business-publicEmail">Public email for your site footer <span class="opt">(optional)</span></label><input type="email" id="f-business-publicEmail" data-path="business.publicEmail" autocomplete="off" inputmode="email" autocapitalize="off" placeholder="hello@shinetime.com"><p class="hint">Leave blank to skip it. We won't show your booking email.</p><p class="err" id="e-business-publicEmail" aria-live="polite"></p></div>
       <div class="field"><label class="lbl" for="f-business-area">Service area line</label><input type="text" id="f-business-area" data-path="business.area" autocomplete="off" placeholder="Serving South LA &amp; greater LA"><p class="err" id="e-business-area" aria-live="polite"></p></div>
@@ -367,6 +382,7 @@ details[open] .chev{transform:rotate(180deg)}
   var STRIPE_SESSION = params.get("session_id") || params.get("checkout_session_id") || "";
   var PLAN = params.get("plan") || "";
   var SUBMISSION_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2);
+  var SMS_CONSENT_TEXT = "I agree to receive booking alert text messages from AGT Sites at the number above. Msg & data rates may apply. Reply STOP to opt out.";
   var STORE_KEY = "agt-detailer-onboarding-v1" + (CLIENT ? ":" + CLIENT : "");
   var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   var STEPS = ["Your business","Packages","Scheduling and areas","About you","Photos","Review"];
@@ -387,6 +403,7 @@ details[open] .chev{transform:rotate(180deg)}
   function defaults(){
     var s = { step: 0,
       business: {name:"",headline:"",phone:"",email:"",publicEmail:"",area:"",tagline:"",google:"",instagram:"",yelp:""},
+      smsConsent: false, smsConsentAt: "",
       packages: [], popular: "1", svcCount: [3,3,3], addonCount: 3, addons: [],
       sizes: {compact:"20", large:"40", truck:"60", van:"100"},
       sched: {pick:"", closedDays:[false,false,false,false,false,false,false], closedNotes:"", areasIntro:"", cities:""},
@@ -582,6 +599,9 @@ details[open] .chev{transform:rotate(180deg)}
     if (/(\.price|^sizes\.[a-z]+)$/.test(p)) { var n = fmtPrice(el.value); if (n !== el.value) { el.value = n; setp(state, p, n); save(); } }
     if (/^business\.(google|instagram|yelp|publicEmail)$/.test(p) || /\.link$/.test(p)) { var t = el.value.trim(); if (t !== el.value) { el.value = t; setp(state, p, t); save(); } }
   });
+  document.addEventListener("change", function(e){
+    if (e.target && e.target.id === "f-sms-consent") { state.smsConsentAt = e.target.checked ? new Date().toISOString() : ""; save(); }
+  });
   function fmtPhone(v){
     var d = String(v).replace(/\D/g, "");
     if (d.length === 11 && d[0] === "1") d = d.slice(1);
@@ -626,6 +646,7 @@ details[open] .chev{transform:rotate(180deg)}
       need(L, "business.email", "Please add the email for booking alerts, like name@email.com.", function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); });
       if (val("business.publicEmail") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("business.publicEmail"))) L.push({el: $('[data-path="business.publicEmail"]'), msg: "That email does not look right. Fix it or leave it blank."});
       need(L, "business.area", "Please add your service area line, like Serving South LA.");
+      if (state.smsConsent !== true) L.push({el: $("#f-sms-consent"), msg: "Please check the box to agree to booking alert text messages."});
     }
     if (n === 1) {
       for (var p = 0; p < 3; p++) {
@@ -846,6 +867,9 @@ details[open] .chev{transform:rotate(180deg)}
       plan: PLAN,
       page: location.origin + location.pathname,
       website: ($("#f-website") || {}).value || "",
+      sms_consent: state.smsConsent === true,
+      sms_consent_text: SMS_CONSENT_TEXT,
+      sms_consent_at: state.smsConsent === true ? (state.smsConsentAt || new Date().toISOString()) : "",
       business: {name: t(state.business.name), headline: t(state.business.headline), phone: t(state.business.phone), email: t(state.business.email),
         publicEmail: t(state.business.publicEmail), serviceArea: t(state.business.area), tagline: t(state.business.tagline),
         google: t(state.business.google), instagram: t(state.business.instagram), yelp: t(state.business.yelp)},
