@@ -218,7 +218,7 @@ details[open] .chev{transform:rotate(180deg)}
 .arow .row2{align-items:start}
 [hidden]{display:none !important}
 
-/* text-message consent (required) */
+/* text-message consent (optional) */
 .consent{margin-top:16px}
 .consent-box{display:flex;gap:13px;align-items:flex-start;padding:15px 16px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04);cursor:pointer;transition:border-color .2s,background .2s}
 .consent-box:hover{border-color:rgba(143,211,255,.45)}
@@ -227,7 +227,6 @@ details[open] .chev{transform:rotate(180deg)}
 .consent-box span{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.86)}
 .consent-box .agt{font-family:"Pirata One",serif;font-weight:400;font-size:1.18em;letter-spacing:.02em}
 .consent-box:has(input:checked){border-color:rgba(143,211,255,.6);background:rgba(143,211,255,.07)}
-.consent-box:has(input[aria-invalid="true"]){border-color:var(--err)}
 </style>
 </head>
 <body>
@@ -256,8 +255,8 @@ details[open] .chev{transform:rotate(180deg)}
       <div class="field"><label class="lbl" for="f-business-headline">Hero headline <span class="opt">(optional)</span></label><input type="text" id="f-business-headline" data-path="business.headline" autocomplete="off" placeholder="Mobile Detailer"><p class="hint">The big line at the top of your site.</p></div>
       <div class="field"><label class="lbl" for="f-business-phone">Phone for your Call and Text buttons</label><input type="tel" id="f-business-phone" data-path="business.phone" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567"><p class="err" id="e-business-phone" aria-live="polite"></p></div>
       <div class="field consent" id="consent-field">
-        <label class="consent-box" for="f-sms-consent"><input type="checkbox" id="f-sms-consent" data-path="smsConsent" aria-describedby="e-sms-consent"><span id="sms-consent-text">I agree to receive booking alert text messages from <span class="agt">AGT</span> Sites at the number above. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
-        <p class="err" id="e-sms-consent" aria-live="polite"></p>
+        <label class="consent-box" for="f-sms-consent"><input type="checkbox" id="f-sms-consent" data-path="smsConsent"><span id="sms-consent-text">I agree to receive booking alert text messages from <span class="agt">AGT</span> Sites at the number above. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+        
       </div>
       <div class="field"><label class="lbl" for="f-business-email">Email for booking alerts</label><input type="email" id="f-business-email" data-path="business.email" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="you@shinetime.com"><p class="err" id="e-business-email" aria-live="polite"></p></div>
       <div class="field"><label class="lbl" for="f-business-publicEmail">Public email for your site footer <span class="opt">(optional)</span></label><input type="email" id="f-business-publicEmail" data-path="business.publicEmail" autocomplete="off" inputmode="email" autocapitalize="off" placeholder="hello@shinetime.com"><p class="hint">Leave blank to skip it. We won't show your booking email.</p><p class="err" id="e-business-publicEmail" aria-live="polite"></p></div>
@@ -646,7 +645,6 @@ details[open] .chev{transform:rotate(180deg)}
       need(L, "business.email", "Please add the email for booking alerts, like name@email.com.", function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); });
       if (val("business.publicEmail") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("business.publicEmail"))) L.push({el: $('[data-path="business.publicEmail"]'), msg: "That email does not look right. Fix it or leave it blank."});
       need(L, "business.area", "Please add your service area line, like Serving South LA.");
-      if (state.smsConsent !== true) L.push({el: $("#f-sms-consent"), msg: "Please check the box to agree to booking alert text messages."});
     }
     if (n === 1) {
       for (var p = 0; p < 3; p++) {
