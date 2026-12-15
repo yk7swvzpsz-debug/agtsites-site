@@ -926,10 +926,10 @@
   .hero-copy .cta-row{justify-content:center}
   @media (min-width:601px){ .hero-copy .cta-row .btn-lg{min-width:210px} }
   .foot-sep{user-select:none}
-  /* ===== restaurants-v2: two tiers (Basic ice blue, Own It gold) ===== */
-  .plan.starter.basic{--tier:#8FD3FF}
-  .plans{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin-left:auto;margin-right:auto}
-  .plan-tag{margin-top:10px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.62)}
+  /* ===== restaurants-v2: plan helpers ===== */
+  /* restaurants-v3: three tiers (Starter gray #C9D1DC, Pro ice blue #8FD3FF, Premium gold #E2C275) */
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px;margin-left:auto;margin-right:auto}
+  .plan-tag{margin-top:10px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.62);min-height:2.8em}  /* two lines reserved so prices line up across the three cards */
   .addon{max-width:560px;margin:26px auto 0;text-align:center;font-size:14px;line-height:1.5;color:rgba(255,255,255,.62);padding:0 8px}
   .addon b{color:rgba(255,255,255,.82);font-weight:600}
   .plan-notes{margin-top:16px;font-size:12px;line-height:1.55;color:rgba(255,255,255,.38)}
@@ -1047,7 +1047,7 @@
       <p class="bill-free" data-i18n="bill_free">Get 2 months free with yearly</p>
     </div>
     <div class="plans" id="plansTrack">
-      <div class="plan starter basic">
+      <div class="plan starter">
         <div class="plan-name">Starter</div>
         <div class="plan-tag" data-i18n="tag_starter">A clean menu site, kept up to date</div>
         <div class="price"><span class="amt" data-monthly="$29" data-yearly="$24.17">$29</span><span class="per" data-i18n="per_mo">/mo</span></div>
@@ -1064,8 +1064,7 @@
         <a class="btn btn-outline" href="https://buy.stripe.com/00wbIUe20gUYboeeZXfbq00" data-href-monthly="https://buy.stripe.com/00wbIUe20gUYboeeZXfbq00" data-href-yearly="https://buy.stripe.com/eVq5kw0ba8os0JA5pnfbq03" data-plan="Starter" data-i18n="choose_starter">Choose Starter</a>
       </div>
 
-      <div class="plan premium ownit">
-        <span class="sheen" aria-hidden="true"></span>
+      <div class="plan pro ownit">
         <div class="plan-name">Pro</div>
         <div class="plan-tag" data-i18n="tag_pro">Same great site, and it's yours for good</div>
         <div class="price"><span class="amt" data-monthly="$39" data-yearly="$32.50">$39</span><span class="per" data-i18n="per_mo">/mo</span></div>
@@ -1081,10 +1080,29 @@
         </ul>
         <a class="btn btn-gold" href="https://buy.stripe.com/dRm5kw6zygUYeAq2dbfbq01" data-href-monthly="https://buy.stripe.com/dRm5kw6zygUYeAq2dbfbq01" data-href-yearly="https://buy.stripe.com/6oU9AMga8cEIeAq197fbq04" data-plan="Pro" data-i18n="choose_pro">Choose Pro</a>
       </div>
+
+      <div class="plan premium ownit">
+        <span class="sheen" aria-hidden="true"></span>
+        <div class="plan-name"><svg class="pdiamond" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 11.4 6 6 11.4.6 6Z" fill="currentColor"/></svg>Premium</div>
+        <div class="plan-tag" data-i18n="tag_premium">Take orders on your own site</div>
+        <div class="price"><span class="amt" data-monthly="$99" data-yearly="$82.50">$99</span><span class="per" data-i18n="per_mo">/mo</span></div>
+        <div class="billed-yr is-off" aria-hidden="true"><span class="billed-text" data-i18n="billed_premium">billed $990/yr</span><span class="save-tag" data-i18n="save_premium">Save $198</span></div>
+        <div class="setup">+ <b>$999</b> <span data-i18n="setup">one-time setup</span></div>
+        <hr>
+        <ul>
+          <li class="lead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="b_all_pro">Everything in Pro</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="b_updates10">10 updates a month</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="b_ordering">Online ordering on your own site</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="b_live">Live orders on any phone, tablet or computer</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="b_nocomm">No commission, and the money goes straight to you</span></li>
+        </ul>
+        <a class="btn btn-outline" href="https://buy.stripe.com/9B6fZa8HG7ko2RI9FDfbq09" data-href-monthly="https://buy.stripe.com/9B6fZa8HG7ko2RI9FDfbq09" data-href-yearly="https://buy.stripe.com/28E8wI8HGgUY63U5pnfbq0a" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
+      </div>
     </div>
     <div class="cdots" data-for="plansTrack" role="group" aria-label="Pricing plans" data-i18n-aria="dots_plans_aria">
       <button type="button" class="cdot" aria-label="Show Starter plan" data-i18n-aria="dot_starter"><span></span></button>
       <button type="button" class="cdot" aria-label="Show Pro plan" data-i18n-aria="dot_pro"><span></span></button>
+      <button type="button" class="cdot" aria-label="Show Premium plan" data-i18n-aria="dot_premium"><span></span></button>
     </div>
     <p class="addon"><b data-i18n="addon_label">Add-on:</b> <span data-i18n="addon_text">Apple Maps listing fix, $75</span></p>
     <div class="plan-notes">
@@ -1358,14 +1376,14 @@
       pricing_h: "Choose a plan that fits your restaurant", pricing_sub: "Every site is set up for you after signup",
       bill_monthly: "Monthly", bill_yearly: "Yearly", bill_free: "Get 2 months free with yearly",
       bill_aria_yearly: "Switch to yearly billing", bill_aria_monthly: "Switch to monthly billing",
-      tag_starter: "A clean menu site, kept up to date", tag_pro: "Same great site, and it's yours for good",
+      tag_starter: "A clean menu site, kept up to date", tag_pro: "Same great site, and it's yours for good", tag_premium: "Take orders on your own site",
       per_mo: "/mo", setup: "one-time setup",
-      billed_starter: "billed $290/yr", billed_pro: "billed $390/yr", save_starter: "Save $58", save_pro: "Save $78",
+      billed_starter: "billed $290/yr", billed_pro: "billed $390/yr", billed_premium: "billed $990/yr", save_starter: "Save $58", save_pro: "Save $78", save_premium: "Save $198",
       b_menu: "Your menu, hours, location and contact info", b_phone: "Easy to find on any phone", b_qr: "Print-ready table-tent QR code",
       b_com: "A .com you pick, included with your plan", b_updates2: "Up to 3 menu updates a month, like adding a holiday special",
       b_down: "Site comes down when your paid plan ends", b_all_starter: "Everything in Starter", b_updates4: "Up to 6 menu updates a month",
-      b_keep: "You keep the site if you cancel", choose_starter: "Choose Starter", choose_pro: "Choose Pro",
-      dots_plans_aria: "Pricing plans", dot_starter: "Show Starter plan", dot_pro: "Show Pro plan",
+      b_keep: "You keep the site if you cancel", b_all_pro: "Everything in Pro", b_updates10: "10 updates a month", b_ordering: "Online ordering on your own site", b_live: "Live orders on any phone, tablet or computer", b_nocomm: "No commission, and the money goes straight to you", choose_starter: "Choose Starter", choose_pro: "Choose Pro", choose_premium: "Choose Premium",
+      dots_plans_aria: "Pricing plans", dot_starter: "Show Starter plan", dot_pro: "Show Pro plan", dot_premium: "Show Premium plan",
       addon_label: "Add-on:", addon_text: "Apple Maps listing fix, $75", note_renew: "Plans renew until you cancel.", see_terms: "See terms",
       footer_privacy: "We don't sell your info", footer_privacy_link: "Privacy", footer_terms: "Terms",
       dm_name: "Your name", dm_rest: "Restaurant name", dm_phone: "Phone",
@@ -1377,23 +1395,23 @@
       brand_aria: "AGT Sites, volver arriba", to_top: "Volver arriba", nav_aria: "Principal", lang_switch: "Cambiar a inglés",
       nav_pricing: "Precios", demo_btn: "Pide un demo", close: "Cerrar",
       h1: 'Sitios web para restaurantes siempre al día<br>Desde <span class="h1-price">$199</span>',
-      hero_sub: "Creamos tu sitio de menú y lo mantenemos al día, para que tú te enfoques en la comida", see_pricing: "Regístrate",
-      pricing_h: "Elige un plan que se adapte a tu restaurante", pricing_sub: "Cada sitio lo configuramos para ti cuando te registras",
+      hero_sub: "Creamos tu sitio de menú y lo mantenemos al día, para que tú te dediques a la comida", see_pricing: "Regístrate",
+      pricing_h: "Elige el plan ideal para tu restaurante", pricing_sub: "Cuando te registras, nosotros dejamos tu sitio listo",
       bill_monthly: "Mensual", bill_yearly: "Anual", bill_free: "Ahorra 2 meses con el pago anual",
       bill_aria_yearly: "Cambiar a pago anual", bill_aria_monthly: "Cambiar a pago mensual",
-      tag_starter: "Un sitio de menú limpio, siempre al día", tag_pro: "El mismo gran sitio, y es tuyo para siempre",
-      per_mo: "/mes", setup: "de instalación (pago único)",
-      billed_starter: "facturado $290/año", billed_pro: "facturado $390/año", save_starter: "Ahorra $58", save_pro: "Ahorra $78",
-      b_menu: "Tu menú, horarios, ubicación e información de contacto", b_phone: "Fácil de encontrar desde cualquier teléfono", b_qr: "Código QR listo para imprimir en tarjetas de mesa",
-      b_com: "Un .com que tú eliges, incluido en tu plan", b_updates2: "Hasta 3 cambios al menú al mes, como agregar un especial de temporada",
-      b_down: "Tu sitio se baja cuando termina tu plan pagado", b_all_starter: "Todo lo de Starter", b_updates4: "Hasta 6 cambios al menú al mes",
-      b_keep: "Te quedas con el sitio si cancelas", choose_starter: "Elegir Starter", choose_pro: "Elegir Pro",
-      dots_plans_aria: "Planes y precios", dot_starter: "Ver plan Starter", dot_pro: "Ver plan Pro",
-      addon_label: "Extra:", addon_text: "Corrección de tu ficha en Apple Maps, $75", note_renew: "Los planes se renuevan hasta que canceles.", see_terms: "Ver términos",
+      tag_starter: "Un sitio de menú limpio, siempre al día", tag_pro: "El mismo sitio, y es tuyo para siempre", tag_premium: "Recibe pedidos en tu propio sitio",
+      per_mo: "/mes", setup: "de instalación, una sola vez",
+      billed_starter: "pagas $290 al año", billed_pro: "pagas $390 al año", billed_premium: "pagas $990 al año", save_starter: "Ahorra $58", save_pro: "Ahorra $78", save_premium: "Ahorra $198",
+      b_menu: "Tu menú, horarios, ubicación e información de contacto", b_phone: "Fácil de encontrar desde cualquier teléfono", b_qr: "Código QR para imprimir en tus tarjetas de mesa",
+      b_com: "Un .com que tú eliges, incluido en tu plan", b_updates2: "Hasta 3 cambios al menú al mes, como agregar un especial de fiestas",
+      b_down: "Tu sitio se da de baja cuando termina tu plan pagado", b_all_starter: "Todo lo de Starter", b_updates4: "Hasta 6 cambios al menú al mes",
+      b_keep: "Te quedas con el sitio si cancelas", b_all_pro: "Todo lo de Pro", b_updates10: "10 cambios al mes", b_ordering: "Pedidos en línea en tu propio sitio", b_live: "Pedidos en vivo en cualquier celular, tableta o computadora", b_nocomm: "Sin comisiones, y el dinero va directo a ti", choose_starter: "Elegir Starter", choose_pro: "Elegir Pro", choose_premium: "Elegir Premium",
+      dots_plans_aria: "Planes y precios", dot_starter: "Ver plan Starter", dot_pro: "Ver plan Pro", dot_premium: "Ver plan Premium",
+      addon_label: "Extra:", addon_text: "Arreglo de tu listado en Apple Maps, $75", note_renew: "Los planes se renuevan hasta que canceles.", see_terms: "Ver términos",
       footer_privacy: "No vendemos tu información", footer_privacy_link: "Privacidad", footer_terms: "Términos",
       dm_name: "Tu nombre", dm_rest: "Nombre del restaurante", dm_phone: "Teléfono",
-      dm_err_name: "Por favor escribe tu nombre", dm_err_rest: "Por favor escribe el nombre de tu restaurante", dm_err_phone: "Por favor escribe un teléfono con código de área",
-      dm_send: "Enviar", dm_sending: "Enviando", dm_thanks: "¡Gracias! Te contactaremos para agendar una hora.",
+      dm_err_name: "Escribe tu nombre", dm_err_rest: "Escribe el nombre de tu restaurante", dm_err_phone: "Escribe un teléfono con código de área",
+      dm_send: "Enviar", dm_sending: "Enviando", dm_thanks: "¡Gracias! Te contactamos pronto para agendar una cita.",
       dm_fail_a: "No se pudo enviar. Intenta de nuevo, o ", dm_fail_link: "mándanos un email", dm_fail_b: "."
     }
   };

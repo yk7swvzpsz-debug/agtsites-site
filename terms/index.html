@@ -86,7 +86,7 @@
 
 <main class="wrap">
   <h1 data-i18n="h1">Terms</h1>
-  <p class="updated" data-i18n="updated">Last updated December 13, 2026</p>
+  <p class="updated" data-i18n="updated">Last updated December 14, 2026</p>
 
   <div class="terms">
     <section>
@@ -96,7 +96,7 @@
     </section>
     <section>
       <h2 data-i18n="h_changes">Changes</h2>
-      <p data-i18n="p_changes">Each plan includes monthly change requests: Starter 2, Pro 4, Premium 6. Restaurant Starter gets 3 and Restaurant Pro gets 6. A change is a simple update, like prices, adding or removing a service or menu item, photos, or text. One request can include several edits, like a batch of menu updates. Unused changes don't roll over. Premium changes are done first.</p>
+      <p data-i18n="p_changes">Each plan includes monthly change requests: Starter 2, Pro 4, Premium 6. Restaurant Starter gets 3, Restaurant Pro gets 6 and Restaurant Premium gets 10. A change is a simple update, like prices, adding or removing a service or menu item, photos, or text. One request can include several edits, like a batch of menu updates. Unused changes don't roll over. Premium changes are done first.</p>
     </section>
     <section>
       <h2 data-i18n="h_domain">Domain</h2>
@@ -134,6 +134,15 @@
       <p data-i18n="p_pay">If your site takes payments, the Stripe account and its fees are yours. No-shows, cancellations, and disputes with your customers are between you and them.</p>
     </section>
     <section>
+      <h2 data-i18n="h_order">Online ordering</h2>
+      <ul class="terms-list">
+        <li><strong data-i18n="li_order_stripe_k">Your Stripe account:</strong> <span data-i18n="li_order_stripe">orders are paid through your own Stripe account. Payments, refunds, chargebacks, disputes, Stripe fees and taxes are yours. AGT Sites takes no commission.</span></li>
+        <li><strong data-i18n="li_order_food_k">Your menu and food:</strong> <span data-i18n="li_order_food">you're responsible for your menu, prices, food and getting orders out to your customers.</span></li>
+        <li><strong data-i18n="li_order_watch_k">Watching orders:</strong> <span data-i18n="li_order_watch">keep an eye on incoming orders. We aren't responsible for missed orders caused by your device, internet connection, muted sound or notifications, or outages at Stripe or internet providers.</span></li>
+        <li><strong data-i18n="li_order_tablet_k">Tablet:</strong> <span data-i18n="li_order_tablet">if we provide a tablet, it's a one-time charge. It belongs to you once it's delivered and is covered only by the manufacturer's warranty.</span></li>
+      </ul>
+    </section>
+    <section>
       <h2 data-i18n="h_down">Downtime</h2>
       <p data-i18n="p_down">We partner with trusted service providers to keep your site running. If one of them goes down, it's out of our control, but we'll get you back up as fast as we can. We can't cover bookings or form submissions lost during an outage, and our liability is limited to what you've paid us.</p>
     </section>
@@ -151,12 +160,12 @@
 <script>
   var T = {
     en: {
-      title: "Terms | AGT Sites", h1: "Terms", updated: "Last updated December 13, 2026",
+      title: "Terms | AGT Sites", h1: "Terms", updated: "Last updated December 14, 2026",
       h_build: "What we build",
       p_build: "AGT Sites builds and hosts websites for small businesses. Each plan includes the pages listed for it. Extra pages or big redesigns are quoted before any work starts.",
       p_build2: "Sites are built from our proven designs and customized with your business name, logo, colors, photos, services and prices. Fully custom designs aren't included.",
       h_changes: "Changes",
-      p_changes: "Each plan includes monthly change requests: Starter 2, Pro 4, Premium 6. Restaurant Starter gets 3 and Restaurant Pro gets 6. A change is a simple update, like prices, adding or removing a service or menu item, photos, or text. One request can include several edits, like a batch of menu updates. Unused changes don't roll over. Premium changes are done first.",
+      p_changes: "Each plan includes monthly change requests: Starter 2, Pro 4, Premium 6. Restaurant Starter gets 3, Restaurant Pro gets 6 and Restaurant Premium gets 10. A change is a simple update, like prices, adding or removing a service or menu item, photos, or text. One request can include several edits, like a batch of menu updates. Unused changes don't roll over. Premium changes are done first.",
       h_domain: "Domain",
       p_domain: "Every plan includes a .com of your choice. Premium domains are quoted before purchase. We cover up to $20/year, and you pay the difference.",
       h_refunds: "Refunds",
@@ -176,22 +185,31 @@
       p_photos: "Only send photos and logos you have the right to use. If any aren't yours, we can swap in stock photos.",
       h_pay: "Payments",
       p_pay: "If your site takes payments, the Stripe account and its fees are yours. No-shows, cancellations, and disputes with your customers are between you and them.",
+      h_order: "Online ordering",
+      li_order_stripe_k: "Your Stripe account:",
+      li_order_stripe: "orders are paid through your own Stripe account. Payments, refunds, chargebacks, disputes, Stripe fees and taxes are yours. AGT Sites takes no commission.",
+      li_order_food_k: "Your menu and food:",
+      li_order_food: "you're responsible for your menu, prices, food and getting orders out to your customers.",
+      li_order_watch_k: "Watching orders:",
+      li_order_watch: "keep an eye on incoming orders. We aren't responsible for missed orders caused by your device, internet connection, muted sound or notifications, or outages at Stripe or internet providers.",
+      li_order_tablet_k: "Tablet:",
+      li_order_tablet: "if we provide a tablet, it's a one-time charge. It belongs to you once it's delivered and is covered only by the manufacturer's warranty.",
       h_down: "Downtime",
       p_down: "We partner with trusted service providers to keep your site running. If one of them goes down, it's out of our control, but we'll get you back up as fast as we can. We can't cover bookings or form submissions lost during an outage, and our liability is limited to what you've paid us.",
       h_questions: "Questions", p_questions_a: "Email", p_questions_b: "or message us through the contact form at", p_questions_c: ".",
       back: "Back to AGT Sites", brand_aria: "AGT Sites", lang_switch: "Switch to Spanish"
     },
     es: {
-      title: "Términos | AGT Sites", h1: "Términos", updated: "Última actualización: 13 de diciembre de 2026",
+      title: "Términos | AGT Sites", h1: "Términos", updated: "Última actualización: 14 de diciembre de 2026",
       h_build: "Lo que hacemos",
-      p_build: "AGT Sites crea y hospeda sitios web para pequeños negocios. Cada plan incluye las páginas que se indican para ese plan. Las páginas extra o los rediseños grandes se cotizan antes de empezar cualquier trabajo.",
-      p_build2: "Los sitios se hacen a partir de nuestros diseños ya probados y se personalizan con el nombre de tu negocio, tu logo, tus colores, fotos, servicios y precios. Los diseños totalmente personalizados no están incluidos.",
+      p_build: "AGT Sites crea y hospeda sitios web para pequeños negocios. Cada plan incluye sus propias páginas. Si quieres páginas extra o un rediseño grande, te damos el precio antes de empezar.",
+      p_build2: "Partimos de nuestros diseños ya probados y los adaptamos con el nombre de tu negocio, tu logo, tus colores, fotos, servicios y precios. Los diseños totalmente personalizados no están incluidos.",
       h_changes: "Cambios",
-      p_changes: "Cada plan incluye solicitudes de cambios cada mes: Starter 2, Pro 4, Premium 6. Restaurant Starter tiene 3 y Restaurant Pro tiene 6. Un cambio es una actualización sencilla, como precios, agregar o quitar un servicio o un platillo del menú, fotos o texto. Una solicitud puede incluir varios cambios, como varias actualizaciones del menú. Los cambios que no uses no se acumulan para el siguiente mes. En Premium, tus cambios se hacen primero.",
+      p_changes: "Cada mes, cada plan incluye cierta cantidad de cambios: Starter 2, Pro 4, Premium 6. Restaurant Starter tiene 3, Restaurant Pro tiene 6 y Restaurant Premium tiene 10. Un cambio es algo sencillo, como precios, agregar o quitar un servicio o un platillo del menú, fotos o texto. En una sola solicitud puedes mandar varios cambios, como varias actualizaciones del menú. Los cambios que no uses no se pasan al mes siguiente. En Premium, tus cambios se hacen primero.",
       h_domain: "Dominio",
-      p_domain: "Todos los planes incluyen un dominio .com a tu elección. Los dominios premium se cotizan antes de comprarlos. Cubrimos hasta $20 al año y tú pagas la diferencia.",
+      p_domain: "Todos los planes incluyen un dominio .com que tú eliges. Los dominios premium te los cotizamos antes de comprarlos. Cubrimos hasta $20 al año y tú pagas la diferencia.",
       h_refunds: "Reembolsos",
-      p_refunds: "Reembolso completo si cancelas antes de que empecemos. Si cancelas a mitad del proceso, te reembolsamos la mitad del costo de configuración. Una vez entregado tu sitio, el costo de configuración no es reembolsable.",
+      p_refunds: "Si cancelas antes de que empecemos, te devolvemos todo. Si cancelas a mitad del trabajo, te devolvemos la mitad de lo que pagaste por la instalación. Cuando ya te entregamos tu sitio, la instalación no se reembolsa.",
       h_cancel: "Cancelación", p_renew: "Los planes se renuevan automáticamente cada mes o cada año hasta que canceles.",
       p_cancel: "Cancela cuando quieras, sin cargos por cancelación. No hay reembolsos por meses parciales.",
       li_starter_k: "Starter:",
@@ -200,13 +218,22 @@
       li_pro: "te quedas con el sitio. Cuando cancelas, te transferimos tu dominio, te mandamos los archivos y las fotos de tu sitio, y dejamos de hacer actualizaciones. Los formularios de reservas y de contacto solo funcionan mientras nosotros hospedamos tu sitio.",
       h_decals: "Calcomanías", p_decals: "Premium incluye 2 calcomanías QR para tu van. Te las instalamos gratis en el área de Los Ángeles. Fuera de LA, te las enviamos por correo con instrucciones sencillas.",
       li_premium: "Los extras de Premium, como la tarjeta de presentación digital y las calcomanías, dejan de funcionar cuando cancelas. Las calcomanías siguen llevando a tu sitio, pero los formularios de reserva dejan de funcionar.",
-      li_yearly: "Planes anuales: puedes cancelar cuando quieras para que no se renueve, pero los pagos anuales no se reembolsan. Tu sitio sigue activo hasta que termine tu año pagado.",
+      li_yearly: "Planes anuales: puedes cancelar cuando quieras y así no se renueva, pero lo que ya pagaste del año no se reembolsa. Tu sitio sigue activo hasta que termine tu año pagado.",
       h_missed: "Pagos atrasados",
-      p_missed: "Si un pago mensual falla y no se resuelve en 7 días, tu sitio se pausa hasta que se pague.",
+      p_missed: "Si un pago mensual falla y no se arregla en 7 días, tu sitio se pausa hasta que se pague.",
       h_photos: "Fotos y logos",
       p_photos: "Mándanos solo fotos y logos que tengas derecho a usar. Si alguno no es tuyo, podemos cambiarlo por fotos de stock.",
       h_pay: "Pagos",
-      p_pay: "Si tu sitio acepta pagos, la cuenta de Stripe y sus comisiones son tuyas. Las inasistencias, cancelaciones y disputas con tus clientes son asunto entre tú y ellos.",
+      p_pay: "Si tu sitio acepta pagos, la cuenta de Stripe y sus comisiones son tuyas. Si un cliente no llega, cancela o tiene una disputa, eso se arregla entre tú y él.",
+      h_order: "Pedidos en línea",
+      li_order_stripe_k: "Tu cuenta de Stripe:",
+      li_order_stripe: "los pedidos se pagan en tu propia cuenta de Stripe. Los pagos, reembolsos, contracargos, disputas, comisiones de Stripe e impuestos te tocan a ti. AGT Sites no cobra comisión.",
+      li_order_food_k: "Tu menú y tu comida:",
+      li_order_food: "tú te encargas de tu menú, tus precios, tu comida y de que los pedidos les lleguen a tus clientes.",
+      li_order_watch_k: "Revisar los pedidos:",
+      li_order_watch: "revisa los pedidos que van llegando. No nos hacemos responsables de pedidos que se pierdan por tu dispositivo, tu conexión a internet, el sonido o las notificaciones en silencio, o porque se caiga Stripe o el servicio de internet.",
+      li_order_tablet_k: "Tableta:",
+      li_order_tablet: "si nosotros te damos una tableta, se cobra una sola vez. Es tuya desde que te la entregamos y solo tiene la garantía del fabricante.",
       h_down: "Interrupciones del servicio",
       p_down: "Trabajamos con proveedores de confianza para mantener tu sitio funcionando. Si alguno se cae, está fuera de nuestro control, pero lo volveremos a poner en línea lo más rápido posible. No podemos cubrir reservas o formularios enviados que se pierdan durante una caída, y nuestra responsabilidad se limita a lo que nos has pagado.",
       h_questions: "Preguntas", p_questions_a: "Escríbenos a", p_questions_b: "o por el formulario de contacto en", p_questions_c: ".",
