@@ -959,6 +959,29 @@
   #cfCapText{display:block;line-height:1.45;min-height:2.9em}
   @media (max-width:600px){ .stage-cap{min-height:0} }
 </style>
+
+<style>
+  /* ===== nb48: promo video ad between the hero and Pricing (local preview) ===== */
+  .ad-sec{padding:40px 0 0;display:flex;justify-content:center}
+  .ad-frame{position:relative;width:min(340px, calc(80vh * 9 / 16), calc(80svh * 9 / 16));aspect-ratio:9 / 16;
+    border-radius:30px;overflow:hidden;background:#0A0A0B;border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 22px 50px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.4);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ad-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0A0A0B}
+  .ad-sound{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.22);background:rgba(10,10,11,.62);color:#fff;cursor:pointer;padding:0;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .15s ease}
+  .ad-sound:hover{background:rgba(10,10,11,.82)}
+  .ad-sound:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+  .ad-sound svg{width:18px;height:18px;display:block}
+  .ad-sound .ic-on{display:none}
+  .ad-sound[aria-pressed="true"] .ic-on{display:block}
+  .ad-sound[aria-pressed="true"] .ic-off{display:none}
+  @media (max-width:600px){
+    .ad-sec{padding-top:0}
+    .ad-frame{width:min(84vw, calc(80vh * 9 / 16), calc(80svh * 9 / 16));border-radius:26px}
+  }
+  @media (prefers-reduced-motion:reduce){ .ad-sound{transition:none} }
+</style>
 </head>
 <body>
   <!-- v71: domain checker popup (bottom sheet on phones, centered dialog on larger screens) -->
@@ -1049,6 +1072,19 @@
   </div>
 </section>
 
+<!-- nb48: promo video ad. Sits right under the hero; Pricing follows directly so the ad's ending down-arrow points at the plans. -->
+<section class="ad-sec" id="adVideo" aria-label="AGT Sites promo video">
+  <div class="ad-frame" id="adFrame">
+    <video id="adVid" muted loop playsinline webkit-playsinline autoplay preload="metadata" poster="assets/agt-promo-ad-poster.jpg" width="1080" height="1920" disablepictureinpicture disableremoteplayback aria-label="AGT Sites promo video">
+      <source src="assets/agt-promo-ad.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="ad-sound" id="adSound" aria-label="Turn sound on" aria-pressed="false">
+      <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
+      <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+</section>
+
 <section class="sec alt" id="pricing">
   <div class="wrap">
     <div class="sec-head">
@@ -1106,7 +1142,7 @@
         <div class="plan-name"><svg class="pdiamond" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .6 11.4 6 6 11.4.6 6Z" fill="currentColor"/></svg>Premium</div>
         <div class="price"><span class="amt" data-i18n="price_premium" data-monthly="$49" data-yearly="$40.83">$49</span><span class="per" data-i18n="per_mo">/mo</span></div>
         <div class="billed-yr is-off" aria-hidden="true"><span class="billed-text" data-i18n="billed_premium">billed $490/yr</span><span class="save-tag" data-i18n="save_premium">Save $98</span></div>
-        <div class="setup">+ <b data-i18n="setup_premium">$999</b> <span data-i18n="setup">one-time setup</span></div>
+        <div class="setup">+ <b data-i18n="setup_premium">$799</b> <span data-i18n="setup">one-time setup</span></div>
         <hr>
         <ul>
           <li class="lead"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x1">Everything in Pro</span></li>
@@ -1117,7 +1153,7 @@
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x6">Digital business card with smart QR</span></li>
           <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="pl_x7">You keep the site if you cancel</span></li>
         </ul>
-        <a class="btn btn-outline" href="https://buy.stripe.com/5kQ8wIbTSgUY63U9FDfbq0r" data-href-monthly="https://buy.stripe.com/5kQ8wIbTSgUY63U9FDfbq0r" data-href-yearly="https://buy.stripe.com/3cI5kwaPOeMQeAqcRPfbq0s" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
+        <a class="btn btn-outline" href="https://buy.stripe.com/bJedR21fe0W01NEcRPfbq0t" data-href-monthly="https://buy.stripe.com/bJedR21fe0W01NEcRPfbq0t" data-href-yearly="https://buy.stripe.com/5kQdR21fe34863U053fbq0u" data-plan="Premium" data-i18n="choose_premium">Choose Premium</a>
       </div>
     </div>
     <div class="cdots" data-for="plansTrack" role="group" aria-label="Pricing plans" data-i18n-aria="dots_plans_aria">
@@ -1308,7 +1344,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       browser_aria: "Open the live demo site, agtdetail.com",
       cap_a: "A real site we built.", cap_b: "Tap to try it live", try_live: "Try the live demo",
       pricing_h: "Choose a plan that fits your business", pricing_sub: "Every site is set up for you after signup", per_mo: "/mo", setup: "one-time setup", popular: "Most popular", best_value: "Best value",
-      price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$999",
+      price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
       pl_s1: "A .com you pick, included with your plan", pl_s2: "Booking form", pl_s3: "Email booking alerts", pl_s4: "2 pages", pl_s7: "Photo gallery", pl_s5: "2 change requests/month", pl_s6: "Site comes down when your paid plan ends",
       pl_p1: "Everything in Starter", pl_p2: "Your own .com domain", pl_p3: "Email booking alerts", pl_p4: "4 pages", pl_p5: "Before/after slider gallery", pl_p6: "Review request text", pl_p7: "4 change requests/month", pl_p8: "You keep the site if you cancel",
       pl_x1: "Everything in Pro", pl_x2: "6 pages", pl_x3: "6 change requests/month", pl_x4: "Priority changes, done first", pl_x5: "2 van QR decals included", pl_x6: "Digital business card with smart QR", pl_x7: "You keep the site if you cancel",
@@ -1393,7 +1429,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       browser_aria: "Abrir el sitio demo en vivo, agtdetail.com",
       cap_a: "Un sitio real que hicimos.", cap_b: "Tócalo para probarlo en vivo", try_live: "Pruébalo en vivo",
       pricing_h: "Elige el plan ideal para tu negocio", pricing_sub: "Cuando te registras, nosotros dejamos tu sitio listo", per_mo: "/mes", setup: "de instalación, una sola vez", popular: "Más popular", best_value: "La mejor opción",
-      price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$999",
+      price_starter: "$29", setup_starter: "$199", price_pro: "$39", setup_pro: "$499", price_premium: "$49", setup_premium: "$799",
       pl_s1: "Un .com que tú eliges, incluido en tu plan", pl_s2: "Formulario de reservas", pl_s3: "Alertas de reservas por email", pl_s4: "2 páginas", pl_s7: "Galería de fotos", pl_s5: "2 cambios al mes", pl_s6: "Tu sitio se da de baja cuando termina tu plan pagado",
       pl_p1: "Todo lo de Starter", pl_p2: "Tu propio dominio .com", pl_p3: "Alertas de reservas por email", pl_p4: "4 páginas", pl_p5: "Galería de antes y después que se desliza", pl_p6: "Mensaje de texto para pedir reseñas", pl_p7: "4 cambios al mes", pl_p8: "Te quedas con el sitio si cancelas",
       pl_x1: "Todo lo de Pro", pl_x2: "6 páginas", pl_x3: "6 cambios al mes", pl_x4: "Tus cambios van primero", pl_x5: "Incluye 2 calcomanías QR para tu van", pl_x6: "Tarjeta de presentación digital con QR inteligente", pl_x7: "Te quedas con el sitio si cancelas",
@@ -2462,6 +2498,33 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
     });
     upd();
   })();
+</script>
+
+<script>
+/* nb48: promo ad — muted autoplay loop; tap video or button toggles sound; pause when off-screen */
+(function(){
+  var v = document.getElementById('adVid'), btn = document.getElementById('adSound'), frame = document.getElementById('adFrame');
+  if (!v || !btn || !frame) return;
+  v.muted = true; v.defaultMuted = true; v.setAttribute('muted','');
+  v.playsInline = true;
+  var visible = true;
+  function sync(){ var on = !v.muted; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); }
+  function tryPlay(){ if (!visible) return; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  function toggle(){ v.muted = !v.muted; sync(); if (v.paused) tryPlay(); }
+  frame.addEventListener('click', toggle);
+  btn.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+  v.addEventListener('volumechange', sync);
+  sync();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        visible = en.isIntersecting && en.intersectionRatio >= 0.2;
+        if (visible) tryPlay(); else if (!v.paused) v.pause();
+      });
+    }, { threshold: [0, 0.2, 0.5] }).observe(frame);
+  }
+  tryPlay();
+})();
 </script>
 </body>
 </html>
