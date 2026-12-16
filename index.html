@@ -981,6 +981,83 @@
     .ad-frame{width:min(84vw, calc(80vh * 9 / 16), calc(80svh * 9 / 16));border-radius:26px}
   }
   @media (prefers-reduced-motion:reduce){ .ad-sound{transition:none} }
+  /* nb49: ad playback controls — slim frosted-glass pill (back 10 / play-pause / forward 10), hairline progress,
+     centered glass Replay over a dimmed last frame. Auto-hide ~2.5s into playback; always shown when paused/ended. */
+  .ad-frame{--ad-ease:cubic-bezier(.22,.61,.36,1)}
+  .ad-ctrls{z-index:2;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+    padding:3px 9px;border-radius:999px;color:#fff;cursor:default;
+    background:rgba(12,12,14,.68);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.34);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.28);
+    transition:opacity .45s var(--ad-ease), transform .45s var(--ad-ease)}
+  .ad-ctl{position:relative;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.92);padding:0;
+    display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .18s var(--ad-ease), background .2s ease, color .2s ease}
+  @media (hover:hover) and (pointer:fine){ .ad-ctl:hover{background:rgba(255,255,255,.08);color:#fff} }
+  .ad-ctl:active{transform:scale(.88)}
+  .ad-ctl:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:-2px}
+  .ad-ctl svg{width:21px;height:21px;display:block}
+  .ad-ctl .ad-num{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);
+    font:600 7px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.1px;pointer-events:none}
+  .ad-play{width:44px;height:44px;margin:0 2px}
+  .ad-play svg{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;
+    transition:opacity .28s ease, transform .32s var(--ad-ease)}
+  .ad-play .ic-play{margin-left:-11px}
+  .ad-play .ic-play,.ad-play .ic-replay{opacity:0;transform:scale(.7)}
+  .ad-frame.is-paused:not(.is-ended) .ad-play .ic-play{opacity:1;transform:scale(1)}
+  .ad-frame.is-paused:not(.is-ended) .ad-play .ic-pause,.ad-frame.is-ended .ad-play .ic-pause{opacity:0;transform:scale(.7)}
+  .ad-frame.is-ended .ad-play .ic-replay{opacity:1;transform:scale(1)}
+  /* hairline progress */
+  .ad-prog{z-index:2;position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.14);pointer-events:none;
+    transition:opacity .45s var(--ad-ease)}
+  .ad-prog i{display:block;height:100%;width:0;background:rgba(255,255,255,.9);border-radius:0 2px 2px 0}
+  /* mute button follows the same auto-hide and gets the same glass finish */
+  .ad-sound{z-index:2;background:rgba(12,12,14,.68);border-color:rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.34);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.28);
+    transition:opacity .45s var(--ad-ease), background .15s ease, transform .18s var(--ad-ease)}
+  .ad-sound:active{transform:scale(.9)}
+  /* hidden state while playing */
+  .ad-frame.ctrls-hidden .ad-ctrls{opacity:0;transform:translateX(-50%) translateY(6px);pointer-events:none}
+  .ad-frame.ctrls-hidden .ad-prog,.ad-frame.ctrls-hidden .ad-sound{opacity:0;pointer-events:none}
+  .ad-frame.ctrls-hidden.is-paused .ad-ctrls,.ad-frame.ctrls-hidden.is-paused .ad-prog,.ad-frame.ctrls-hidden.is-paused .ad-sound,
+  .ad-frame.ctrls-hidden.is-ended .ad-ctrls,.ad-frame.ctrls-hidden.is-ended .ad-prog,.ad-frame.ctrls-hidden.is-ended .ad-sound,
+  .ad-frame.ctrls-hidden:focus-within .ad-ctrls,.ad-frame.ctrls-hidden:focus-within .ad-prog,.ad-frame.ctrls-hidden:focus-within .ad-sound{opacity:1;pointer-events:auto}
+  .ad-frame.ctrls-hidden.is-paused .ad-ctrls,.ad-frame.ctrls-hidden.is-ended .ad-ctrls,.ad-frame.ctrls-hidden:focus-within .ad-ctrls{transform:translateX(-50%)}
+  /* ended: slightly dimmed last frame + centered glass replay */
+  .ad-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(6,6,8,.38);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:opacity .5s var(--ad-ease);z-index:1}
+  .ad-frame.is-ended .ad-end{opacity:1;pointer-events:auto}
+  .ad-replay-big{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;cursor:pointer;
+    background:rgba(12,12,14,.68);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.38);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 28px rgba(0,0,0,.35);
+    transform:scale(.86);transition:transform .45s var(--ad-ease), background .2s ease;-webkit-tap-highlight-color:transparent}
+  .ad-frame.is-ended .ad-replay-big{transform:scale(1)}
+  .ad-replay-big:hover{background:rgba(18,18,20,.55)}
+  .ad-replay-big:active{transform:scale(.92)}
+  .ad-replay-big:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
+  .ad-replay-big svg{width:30px;height:30px;display:block}
+  /* nb49: "See pricing" secondary glass pill under the centered Replay (end state only) */
+  .ad-see{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px 0 20px;border-radius:999px;cursor:pointer;
+    color:rgba(255,255,255,.94);font:500 13.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;
+    background:rgba(12,12,14,.60);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.36);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 8px 22px rgba(0,0,0,.30);
+    opacity:0;transform:translateY(8px);transition:opacity .45s var(--ad-ease) .12s, transform .45s var(--ad-ease) .12s, background .2s ease;
+    -webkit-tap-highlight-color:transparent}
+  .ad-frame.is-ended .ad-see{opacity:1;transform:translateY(0)}
+  .ad-see:hover{background:rgba(12,12,14,.74)}
+  .ad-see:active{transform:scale(.95)}
+  .ad-see:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
+  .ad-see svg{width:15px;height:15px;display:block;opacity:.85}
+  @media (prefers-reduced-motion:reduce){
+    .ad-ctrls,.ad-prog,.ad-ctl,.ad-sound,.ad-end,.ad-replay-big,.ad-play svg,.ad-see{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -1075,13 +1152,38 @@
 <!-- nb48: promo video ad. Sits right under the hero; Pricing follows directly so the ad's ending down-arrow points at the plans. -->
 <section class="ad-sec" id="adVideo" aria-label="AGT Sites promo video">
   <div class="ad-frame" id="adFrame">
-    <video id="adVid" muted loop playsinline webkit-playsinline autoplay preload="metadata" poster="assets/agt-promo-ad-poster.jpg" width="1080" height="1920" disablepictureinpicture disableremoteplayback aria-label="AGT Sites promo video">
+    <video id="adVid" muted playsinline webkit-playsinline autoplay preload="metadata" poster="assets/agt-promo-ad-poster.jpg" width="1080" height="1920" disablepictureinpicture disableremoteplayback aria-label="AGT Sites promo video">
       <source src="assets/agt-promo-ad.mp4" type="video/mp4">
     </video>
     <button type="button" class="ad-sound" id="adSound" aria-label="Turn sound on" aria-pressed="false">
       <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
       <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
     </button>
+    <div class="ad-ctrls" id="adCtrls" role="group" aria-label="Video controls">
+      <button type="button" class="ad-ctl" id="adBack" aria-label="Go back 10 seconds">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="ad-num" aria-hidden="true">10</span>
+      </button>
+      <button type="button" class="ad-ctl ad-play" id="adPlay" aria-label="Pause video">
+        <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5v13"/><path d="M15 5.5v13"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5.6a.9.9 0 0 1 1.37-.77l10.1 6.4a.9.9 0 0 1 0 1.54l-10.1 6.4a.9.9 0 0 1-1.37-.77z"/></svg>
+        <svg class="ic-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button type="button" class="ad-ctl" id="adFwd" aria-label="Go forward 10 seconds">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span class="ad-num" aria-hidden="true">10</span>
+      </button>
+    </div>
+    <div class="ad-end" id="adEnd">
+      <button type="button" class="ad-replay-big" id="adReplayBig" aria-label="Replay video" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button type="button" class="ad-see" id="adSeePricing" tabindex="-1">
+        <span data-i18n="ad_see_pricing">See pricing</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="ad-prog" aria-hidden="true"><i id="adProgFill"></i></div>
   </div>
 </section>
 
@@ -1325,7 +1427,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       dc_ok: "{d} is available, included with your plan", dc_prem: "{d} is a premium name, +{x}/yr", dc_prem_note: "We cover up to $20/yr, you pay the difference",
       dc_prem_buy: "{d} is a premium name, {x} to buy", dc_prem_buy_note: "We cover $20, you pay the difference",
       dc_taken: "{d} is taken", dc_try: "Try one of these", dc_bad: "Type a name to check", dc_err: "Couldn't check right now, try again in a moment",
-      nav_pricing: "Pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
+      nav_pricing: "Pricing", ad_see_pricing: "See pricing", nav_how: "How it works", nav_features: "Features", nav_faq: "FAQ", nav_demo: "Live demo",
       cta: "Sign up", submit: "Send message",
       step_word: "Step",
       dots_plans_aria: "Pricing plans", dots_steps_aria: "How it works steps",
@@ -1410,7 +1512,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
       dc_ok: "{d} está disponible, incluido en tu plan", dc_prem: "{d} es un nombre premium, +{x} al año", dc_prem_note: "Cubrimos hasta $20 al año, tú pagas la diferencia",
       dc_prem_buy: "{d} es un nombre premium y cuesta {x}", dc_prem_buy_note: "Cubrimos $20, tú pagas la diferencia",
       dc_taken: "{d} ya está en uso", dc_try: "Prueba una de estas", dc_bad: "Escribe un nombre para revisar", dc_err: "No pudimos revisarlo ahora, intenta de nuevo en un momento",
-      nav_pricing: "Precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
+      nav_pricing: "Precios", ad_see_pricing: "Ver precios", nav_how: "Cómo funciona", nav_features: "Qué incluye", nav_faq: "Preguntas", nav_demo: "Demo en vivo",
       cta: "Regístrate", submit: "Enviar mensaje",
       step_word: "Paso",
       dots_plans_aria: "Planes y precios", dots_steps_aria: "Pasos de cómo funciona",
@@ -2501,20 +2603,159 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
 </script>
 
 <script>
-/* nb48: promo ad — muted autoplay loop; tap video or button toggles sound; pause when off-screen */
+/* nb48: promo ad — muted autoplay (nb49: no loop); pause when off-screen
+   nb49: back 10s / play-pause / forward 10s controls + progress line; a deliberate pause is never auto-resumed; when it ends it stays on the last frame and Replay restarts it.
+   Tap on the video: if the controls are hidden it only brings them back; if they are showing it toggles sound (as before). */
 (function(){
   var v = document.getElementById('adVid'), btn = document.getElementById('adSound'), frame = document.getElementById('adFrame');
   if (!v || !btn || !frame) return;
   v.muted = true; v.defaultMuted = true; v.setAttribute('muted','');
   v.playsInline = true;
   var visible = true;
+  var userPaused = false;   /* true when the viewer pressed pause on purpose, or the video ended */
+  var ended = false;        /* true once it has played to the end, until Replay or a skip back */
+  var ctrls = document.getElementById('adCtrls'), bBack = document.getElementById('adBack'),
+      bPlay = document.getElementById('adPlay'), bFwd = document.getElementById('adFwd'),
+      fill = document.getElementById('adProgFill'), endLayer = document.getElementById('adEnd'),
+      bReplay = document.getElementById('adReplayBig'), bSee = document.getElementById('adSeePricing');
+  var hideTimer = null, HIDE_MS = 2500;
+  var fineHover = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+
   function sync(){ var on = !v.muted; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); }
-  function tryPlay(){ if (!visible) return; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-  function toggle(){ v.muted = !v.muted; sync(); if (v.paused) tryPlay(); }
-  frame.addEventListener('click', toggle);
-  btn.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+  function syncPlay(){
+    var paused = v.paused;
+    if (!v.ended && ended && !paused) ended = false;
+    frame.classList.toggle('is-paused', paused);
+    frame.classList.toggle('is-ended', ended);
+    if (bReplay) bReplay.tabIndex = ended ? 0 : -1;
+    if (bSee) bSee.tabIndex = ended ? 0 : -1;
+    if (bPlay) bPlay.setAttribute('aria-label', ended ? 'Replay video' : (paused ? 'Play video' : 'Pause video'));
+    if (paused || ended) showControls(false); else scheduleHide();
+  }
+  function tryPlay(){ if (!visible || userPaused || ended || v.ended) return; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+
+  /* auto-hide */
+  function controlsHidden(){ return frame.classList.contains('ctrls-hidden') && !v.paused && !ended; }
+  function showControls(autoHide){
+    frame.classList.remove('ctrls-hidden');
+    clearTimeout(hideTimer);
+    if (autoHide) scheduleHide();
+  }
+  function scheduleHide(){
+    clearTimeout(hideTimer);
+    if (v.paused || ended) return;
+    hideTimer = setTimeout(function(){
+      if (!v.paused && !ended && !frame.contains(document.activeElement && document.activeElement !== frame ? document.activeElement : null))
+        frame.classList.add('ctrls-hidden');
+      else if (!v.paused && !ended) scheduleHide();
+    }, HIDE_MS);
+  }
+
+  function toggleSound(){ v.muted = !v.muted; sync(); if (v.paused) tryPlay(); }
+  frame.addEventListener('click', function(){
+    if (controlsHidden()) { showControls(true); return; }   /* first tap just reveals the controls */
+    toggleSound();
+    showControls(true);
+  });
+  btn.addEventListener('click', function(e){ e.stopPropagation(); toggleSound(); showControls(true); });
+  frame.addEventListener('pointermove', function(e){ if (fineHover && e.pointerType === 'mouse') showControls(true); });
+  frame.addEventListener('pointerleave', function(e){ if (fineHover && e.pointerType === 'mouse') scheduleHide(); });
   v.addEventListener('volumechange', sync);
   sync();
+
+  function replay(){
+    ended = false; userPaused = false; replayed = true; clearTimeout(autoScrollTimer);
+    try { v.currentTime = 0; } catch (err) {}
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+    syncPlay();
+  }
+
+  if (ctrls && bBack && bPlay && bFwd) {
+    ctrls.addEventListener('click', function(e){ e.stopPropagation(); showControls(true); }); /* don't toggle sound */
+    bPlay.addEventListener('click', function(){
+      if (ended || v.ended) replay();          /* Replay: start again from 0 */
+      else if (v.paused) { userPaused = false; tryPlay(); }
+      else { userPaused = true; v.pause(); }
+      syncPlay();
+    });
+    if (endLayer) endLayer.addEventListener('click', function(e){ e.stopPropagation(); });
+    if (bReplay) bReplay.addEventListener('click', function(e){ e.stopPropagation(); replay(); });
+    v.addEventListener('ended', function(){
+      ended = true; userPaused = true;   /* stays stopped on the last frame; no auto-resume */
+      if (fill) fill.style.width = '100%';
+      syncPlay();
+      scheduleAutoScroll();
+    });
+
+    /* nb49: gentle auto-scroll to Pricing after the FIRST natural end only */
+    var pricing = document.getElementById('pricing');
+    var autoScrollDone = false, autoScrollTimer = null, lastUserScroll = -1e9, replayed = false;
+    var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function markUserScroll(){ lastUserScroll = Date.now(); }
+    ['wheel','touchmove','keydown'].forEach(function(ev){
+      window.addEventListener(ev, function(e){
+        if (ev === 'keydown' && ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key) < 0) return;
+        markUserScroll();
+      }, { passive: true });
+    });
+    /* scrollbar drags / programmatic-free scrolls: count scroll unless we started it ourselves */
+    var autoScrolling = false;
+    window.addEventListener('scroll', function(){ if (!autoScrolling) markUserScroll(); }, { passive: true });
+    function inViewRatio(){
+      var r = frame.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+      if (!r.height) return 0;
+      var vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      return Math.max(0, vis) / r.height;
+    }
+    function scrollToPricing(){
+      if (!pricing) return;
+      autoScrolling = true;
+      pricing.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); /* #pricing has scroll-margin-top for the sticky header */
+      setTimeout(function(){ autoScrolling = false; }, 1600);
+    }
+    function scheduleAutoScroll(){
+      if (autoScrollDone || replayed || reduceMotion) return;
+      autoScrollDone = true;   /* only the first natural end gets a chance */
+      clearTimeout(autoScrollTimer);
+      autoScrollTimer = setTimeout(function(){
+        if (!ended || replayed) return;
+        if (document.visibilityState && document.visibilityState !== 'visible') return;
+        if (inViewRatio() < 0.6) return;
+        if (Date.now() - lastUserScroll < 1500) return;
+        scrollToPricing();
+      }, 900);
+    }
+    if (bSee) bSee.addEventListener('click', function(e){ e.stopPropagation(); scrollToPricing(); });
+    function skip(delta){
+      var d = v.duration;
+      var wasEnded = ended || v.ended;
+      if (delta > 0 && wasEnded) { updateProg(); return; }   /* already at the end: stay there, never wrap */
+      var t = (wasEnded && isFinite(d) ? d : v.currentTime) + delta;
+      if (t < 0) t = 0;
+      if (isFinite(d) && d > 0 && t > d - 0.1) t = Math.max(0, d - 0.1);
+      try { v.currentTime = t; } catch (err) {}
+      if (wasEnded && delta < 0) ended = false;   /* back from the end: paused on an earlier frame, Play (not Replay) */
+      syncPlay();
+      updateProg();
+      /* paused stays paused: seeking never calls play() */
+    }
+    bBack.addEventListener('click', function(){ skip(-10); });
+    bFwd.addEventListener('click', function(){ skip(10); });
+    function updateProg(){
+      if (!fill) return;
+      var d = v.duration;
+      var pct = (isFinite(d) && d > 0) ? Math.min(100, Math.max(0, v.currentTime / d * 100)) : 0;
+      fill.style.width = pct + '%';
+    }
+    v.addEventListener('timeupdate', updateProg);
+    v.addEventListener('seeked', updateProg);
+    v.addEventListener('loadedmetadata', updateProg);
+    v.addEventListener('play', syncPlay);
+    v.addEventListener('pause', syncPlay);
+    updateProg();
+    syncPlay();
+  }
+
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -2524,6 +2765,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
     }, { threshold: [0, 0.2, 0.5] }).observe(frame);
   }
   tryPlay();
+  scheduleHide();
 })();
 </script>
 </body>
