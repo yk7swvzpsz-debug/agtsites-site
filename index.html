@@ -2605,7 +2605,7 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
 <script>
 /* nb48: promo ad — muted autoplay (nb49: no loop); pause when off-screen
    nb49: back 10s / play-pause / forward 10s controls + progress line; a deliberate pause is never auto-resumed; when it ends it stays on the last frame and Replay restarts it.
-   Tap on the video: if the controls are hidden it only brings them back; if they are showing it toggles sound (as before). */
+   Tap on the video only toggles the controls (never the sound); only the speaker button changes the sound. */
 (function(){
   var v = document.getElementById('adVid'), btn = document.getElementById('adSound'), frame = document.getElementById('adFrame');
   if (!v || !btn || !frame) return;
@@ -2652,14 +2652,27 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
   }
 
   function toggleSound(){ v.muted = !v.muted; sync(); if (v.paused) tryPlay(); }
+  /* Decide from the state BEFORE the press: on desktop a mouse move just before the click reveals the controls (hover),
+     which must not turn a "show" click into a "hide" click. */
+  var hiddenBeforePress = null, hoverRun = null;
+  frame.addEventListener('pointerdown', function(e){
+    hiddenBeforePress = controlsHidden();
+    if (e.pointerType === 'mouse' && hoverRun && hoverRun.revealed) hiddenBeforePress = true;
+  });
   frame.addEventListener('click', function(){
-    if (controlsHidden()) { showControls(true); return; }   /* first tap just reveals the controls */
-    toggleSound();
-    showControls(true);
+    var wasHidden = hiddenBeforePress === null ? controlsHidden() : hiddenBeforePress;
+    hiddenBeforePress = null;
+    if (v.paused || ended) { showControls(false); return; }   /* paused/ended: controls stay visible */
+    if (wasHidden) { if (hoverRun) hoverRun.revealed = false; showControls(true); }   /* hidden -> show, restart 2.5s auto-hide */
+    else { clearTimeout(hideTimer); frame.classList.add('ctrls-hidden'); }   /* showing -> hide right away */
   });
   btn.addEventListener('click', function(e){ e.stopPropagation(); toggleSound(); showControls(true); });
-  frame.addEventListener('pointermove', function(e){ if (fineHover && e.pointerType === 'mouse') showControls(true); });
-  frame.addEventListener('pointerleave', function(e){ if (fineHover && e.pointerType === 'mouse') scheduleHide(); });
+  frame.addEventListener('pointermove', function(e){
+    if (!(fineHover && e.pointerType === 'mouse')) return;
+    if (hoverRun === null) hoverRun = { revealed: controlsHidden() };   /* were they hidden before the mouse arrived? */
+    showControls(true);
+  });
+  frame.addEventListener('pointerleave', function(e){ if (fineHover && e.pointerType === 'mouse') { hoverRun = null; scheduleHide(); } });
   v.addEventListener('volumechange', sync);
   sync();
 
@@ -2709,8 +2722,14 @@ No cancellation fees either way.</div><div class="ans ans-terms"><a href="/terms
     }
     function scrollToPricing(){
       if (!pricing) return;
+      /* Land with the heading "Choose a plan..." ~14px below the sticky header (measured at runtime) */
+      var heading = pricing.querySelector('h2') || pricing;
+      var header = document.querySelector('header.top');
+      var headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      var gap = 14;
+      var top = heading.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - headerBottom - gap;
       autoScrolling = true;
-      pricing.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); /* #pricing has scroll-margin-top for the sticky header */
+      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: reduceMotion ? 'auto' : 'smooth' });
       setTimeout(function(){ autoScrolling = false; }, 1600);
     }
     function scheduleAutoScroll(){
