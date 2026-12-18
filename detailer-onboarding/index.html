@@ -5156,7 +5156,16 @@
       window.closeDrawer = closeDrawer;
       var brandBtn = document.querySelector('#sideDrawer .drawer-brand');
       if (brandBtn) brandBtn.addEventListener('click', function (e) {
+        /* Onboarding editor: tapping the editable brand name edits it and keeps the drawer open. */
+        var ed = brandBtn.querySelector('.agt-ed');
+        if (ed) { if (document.activeElement !== ed) { try { ed.focus({ preventScroll: true }); } catch (err) { ed.focus(); } } return; }
         goToTopAndCloseOverlays(e);
+      });
+      if (brandBtn) ['keydown', 'keyup'].forEach(function (type) {
+        // Space/Enter typed into the editable brand name must not "click" the brand button (which closes the drawer).
+        brandBtn.addEventListener(type, function (e) {
+          if (e.target && e.target.closest && e.target.closest('.agt-ed') && (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter')) e.stopPropagation();
+        });
       });
 
       openBtn.addEventListener('click', openDrawer);
@@ -11112,6 +11121,14 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   .agt-ed.agt-missing { border-color: rgba(255,154,138,.8); }
 
   .logo .agt-ed, .drawer-brand .agt-ed { width: 100%; text-align: center; padding: 0 4px; }
+  /* Header brand: keep the editable name centered in the header bar (desktop pill had it left-aligned next to Menu). */
+  header .logo .agt-ed { width: auto; max-width: 100%; text-align: center; }
+  @media (min-width: 601px) {
+    body header .container.nav { position: relative; }
+    body header .logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; max-width: none; }
+    /* Taking the logo out of the flex flow let Book + Call / Text slide to the left; keep them on the right. */
+    body header .container.nav > .nav-pills:not(.nav-pills-balance) { margin-left: auto; }
+  }
   .logo { min-width: 0; }
   .hero h1 .agt-ed { text-align: center; }
   .service-area-line .agt-ed { text-align: center; }
@@ -11874,6 +11891,37 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     if (typeof s.addonCount === "number") state.addonCount = Math.max(1, Math.min(MAXADD, s.addonCount));
   }
 
+  /* Header brand: shrink the name only when a long business name would run into the Menu button or the header pills, keeping it centered. */
+  var brandFitC = null;
+  function fitHeaderBrand() {
+    var logo = $("header .logo"), ed = $("header .logo .agt-ed");
+    if (!logo || !ed) return;
+    logo.style.fontSize = ""; ed.style.fontSize = "";
+    var nav = $("header .container.nav") || logo.parentNode;
+    var nr = nav.getBoundingClientRect(); if (!nr.width) return;
+    var cx = (nr.left + nr.right) / 2, gap = 12;
+    var leftLimit = nr.left, rightLimit = nr.right;
+    ["#openDrawer", "header .nav-pills"].forEach(function (sel) {
+      $$(sel).forEach(function (el) {
+        var cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden") return;
+        var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+        if (r.right <= cx + 1 && r.left < cx) leftLimit = Math.max(leftLimit, r.right + gap);
+        else if (r.left >= cx - 1) rightLimit = Math.min(rightLimit, r.left - gap);
+      });
+    });
+    var maxW = Math.max(60, Math.floor(2 * Math.min(cx - leftLimit, rightLimit - cx)));
+    var ecs = getComputedStyle(ed);
+    var c = brandFitC || (brandFitC = document.createElement("canvas")), g = c.getContext("2d");
+    var txt = ed.value || ed.placeholder || "";
+    var base = parseFloat(ecs.fontSize) || 16;
+    var lsEm = (parseFloat(ecs.letterSpacing) || 0) / base;
+    var pad = (parseFloat(ecs.paddingLeft) || 0) + (parseFloat(ecs.paddingRight) || 0) + (parseFloat(ecs.borderLeftWidth) || 0) + (parseFloat(ecs.borderRightWidth) || 0) + 2;
+    function widthAt(sz) { g.font = ecs.fontStyle + " " + ecs.fontWeight + " " + sz + "px " + ecs.fontFamily; return g.measureText(txt).width + lsEm * sz * Math.max(0, txt.length - 1) + pad; }
+    var size = base, guard = 0;
+    while (widthAt(size) > maxW && size > 9 && guard++ < 80) size -= 0.5;
+    if (size < base) { logo.style.fontSize = size + "px"; ed.style.fontSize = size + "px"; }
+  }
   function onInput(e) {
     var el = e.target;
     if (el.hasAttribute && el.hasAttribute("data-city")) { state.cities[+el.getAttribute("data-city")] = el.value; state.sched.cities = state.cities.map(function (c) { return c.trim(); }).filter(Boolean).join(", "); save(); progress(); return; }
@@ -11885,6 +11933,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     if (p === "smsConsent" && e.type === "change") state.smsConsentAt = v ? new Date().toISOString() : "";
     syncPath(p, el.value, el);
     autosize(el);
+    if (p === "business.name") fitHeaderBrand();
     if (/^business\.(google|instagram|yelp)$/.test(p)) renderSocialDots();
     if (p === "sched.pick") $("#agtClosedWrap").hidden = state.sched.pick !== "yes";
     save(); progress();
@@ -11977,7 +12026,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     if (rc) { e.preventDefault(); state.cities.splice(+rc.getAttribute("data-rmcity"), 1); state.sched.cities = state.cities.map(function (c) { return c.trim(); }).filter(Boolean).join(", "); renderCities(); save(); return; }
 
     // editable fields: keep focus, don't trigger parent links
-    if (t.closest(".agt-ed")) { if (t.closest("a")) e.preventDefault(); return; }
+    if (t.closest(".agt-ed")) { if (t.closest("a")) e.preventDefault(); if (t.closest(".drawer-brand")) e.stopPropagation(); return; }
 
     // side menu stays usable (it holds Areas, Before & After, FAQ)
     if (t.closest("#openDrawer, #closeDrawer, .drawer-back, [data-back], .drawer-item, #drawerOverlay, .drawer-social, .drawer-brand")) {
@@ -12608,6 +12657,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     renderPackages(); renderAddons(); renderCities(); renderFaqs();
     $("#agtClosedWrap").hidden = state.sched.pick !== "yes";
     $$("textarea.agt-ed").forEach(autosize);
+    fitHeaderBrand();
     if (had) toast("Welcome back. Your answers and photos were saved on this device.");
     progress(); renderPhotosPanel(); renderSocialDots();
 
@@ -12621,8 +12671,8 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     $("#agtSheetClose").addEventListener("click", closeSheet);
     $("#agtScrim").addEventListener("click", closeSheet);
     $("#agtSubmit").addEventListener("click", submit);
-    window.addEventListener("resize", function () { $$("textarea.agt-ed").forEach(autosize); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { $$("textarea.agt-ed").forEach(autosize); });
+    window.addEventListener("resize", function () { $$("textarea.agt-ed").forEach(autosize); fitHeaderBrand(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { $$("textarea.agt-ed").forEach(autosize); fitHeaderBrand(); });
     restorePhotos();
     window.__agt = { state: function () { return state; }, photos: photos, payload: buildPayload, sendPayload: function () { return forSend(buildPayload()); }, openSheet: openSheet, closeSheet: closeSheet, endpoint: function () { return ENDPOINT; } };
   }
