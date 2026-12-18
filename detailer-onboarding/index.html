@@ -11249,6 +11249,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   .agt-sheet {
     position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 105%); width: min(600px, 100%); max-height: 90vh; max-height: 90dvh;
     z-index: 960; display: flex; flex-direction: column; box-sizing: border-box;
+    padding: 0; /* overrides the template's section { padding: 80px 0 }, which left empty space above the title */
     background: #141414; color: #f1f1f1; border: 1px solid rgba(246,215,126,.25); border-bottom: 0; border-radius: 22px 22px 0 0;
     box-shadow: 0 -20px 50px rgba(0,0,0,.6); transition: transform .32s cubic-bezier(.32,.72,0,1); font-family: inherit;
   }
@@ -11307,6 +11308,16 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   .agt-days input:checked + span { border-color: #E3B848; color: #F6D77E; background: rgba(246,215,126,.08); }
   .agt-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: .84rem; color: rgba(255,255,255,.8); line-height: 1.4; }
   .agt-consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: #E3B848; flex: none; }
+  /* Review & Submit: inline editable contact fields */
+  .agt-rv-edit { margin-top: 12px; padding: 12px 12px 14px; border: 1px solid rgba(246,215,126,.35); border-radius: 14px; background: rgba(246,215,126,.035); }
+  .agt-rv-edit .agt-f { margin-top: 12px; }
+  .agt-rv-edit .agt-f:first-child { margin-top: 0; }
+  .agt-rv-edit input[type=text], .agt-rv-edit input[type=tel], .agt-rv-edit input[type=email] { background: #0c0c0c; border-color: rgba(246,215,126,.4); }
+  .agt-rv-edit input:focus { border-color: #F6D77E; }
+  .agt-rv-domain-box { padding: 10px; margin: -2px -2px 0; border-radius: 12px; border: 1px dashed rgba(246,215,126,.55); background: rgba(0,0,0,.25); }
+  .agt-rv-domain-box input:not(.agt-req-missing) { border-color: rgba(246,215,126,.7); }
+  #agtReviewList { margin-top: 12px; }
+  #agtReviewList:empty { display: none; }
   .agt-review { margin-top: 10px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; overflow: hidden; }
   .agt-review div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 13px; border-top: 1px solid rgba(255,255,255,.07); font-size: .86rem; }
   .agt-review div:first-child { border-top: 0; }
@@ -11497,7 +11508,13 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
       <div class="agt-sheet-actions" id="agtContinueWrap" hidden><button type="button" class="agt-btn-gold" id="agtContinueSubmit">Continue to Submit &rarr;</button></div>
     </div>
     <div id="agtReviewPane" hidden>
-      <p class="agt-optional-note">Only your website domain / URL is required. Send whatever else you filled in, and we'll reach out if anything is missing.</p>
+      <p class="agt-optional-note">Only your website domain / URL is required. You can fill in or change these right here. Send whatever else you filled in, and we'll reach out if anything is missing.</p>
+      <div class="agt-rv-edit" id="agtReviewEdit">
+        <div class="agt-f agt-rv-domain-box"><label class="agt-l" for="agt-rv-domain">Website domain / URL <small class="agt-req">(required)</small></label><div class="agt-domain-row"><input type="text" id="agt-rv-domain" data-path="business.domain" aria-required="true" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false" placeholder="yourbusiness.com"><button type="button" class="agt-domain-check" id="agtRvDomainCheck">Check</button></div><div class="agt-domain-res" id="agtRvDomainRes" role="status" aria-live="polite"></div><p class="agt-domain-err" id="agtRvDomainErr" hidden>Please enter your website domain / URL before submitting.</p></div>
+        <div class="agt-f"><label class="agt-l" for="agt-rv-name">Business name <small>(optional)</small></label><input type="text" id="agt-rv-name" data-path="business.name" maxlength="60" autocomplete="organization" placeholder="Your business name"></div>
+        <div class="agt-f"><label class="agt-l" for="agt-rv-phone">Phone for alerts <small>(optional)</small></label><input type="tel" id="agt-rv-phone" data-path="business.phone" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
+        <div class="agt-f"><label class="agt-l" for="agt-rv-email">Email for alerts <small>(optional)</small></label><input type="email" id="agt-rv-email" data-path="business.email" inputmode="email" autocapitalize="off" placeholder="you@example.com"></div>
+      </div>
       <div class="agt-review" id="agtReviewList"></div>
       <div class="agt-hp" aria-hidden="true"><label for="agt-website">Website</label><input type="text" id="agt-website" tabindex="-1" autocomplete="off"></div>
       <p class="agt-send-err" id="agtSendErr" role="alert" hidden></p>
@@ -11962,7 +11979,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   }, true);
   document.addEventListener("focusout", function (e) {
     var el = e.target, p = el.getAttribute && el.getAttribute("data-path"); if (!p) return;
-    if (p === "business.phone") { var f = fmtPhone(el.value); if (f !== el.value) { el.value = f; state.business.phone = f; save(); } }
+    if (p === "business.phone") { var f = fmtPhone(el.value); if (f !== el.value) { el.value = f; state.business.phone = f; syncPath("business.phone", f, el); save(); } }
     if (/(\.price|^sizes\.[a-z]+)$/.test(p)) { var n = fmtPrice(el.value); if (n !== el.value) { el.value = n; setp(state, p, n); syncPath(p, n, el); save(); } }
   });
   function fmtPhone(v) { var d = String(v).replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : String(v).trim(); }
@@ -12420,10 +12437,9 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   function renderReview() {
     var t = function (v) { return String(v || "").trim(); };
     var rows = [
-      ["Business name", state.business.name], ["Hero headline", state.business.headline], ["Service area line", state.business.area],
-      ["Phone for alerts", state.business.phone], ["Email for alerts", state.business.email]
+      ["Hero headline", state.business.headline], ["Service area line", state.business.area]
     ];
-    rows.push(["Website domain / URL (required)", t(state.business.domain) || "__DOMAIN_MISSING__"]);
+    syncInputs($("#agtReviewEdit"));
     state.packages.forEach(function (pk, i) { rows.push(["Package " + (i + 1), (t(pk.name) || "—") + (t(pk.price) ? "  $" + fmtPrice(pk.price) : "") + (String(i) === String(state.popular) ? "  (Most popular)" : "")]); });
     rows.push(["Add-ons", state.addons.filter(function (a) { return t(a.name); }).map(function (a) { return a.name + (t(a.price) ? " $" + fmtPrice(a.price) : ""); }).join(", ")]);
     rows.push(["About", state.about.text]);
@@ -12509,8 +12525,9 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     if (after) sp.appendChild(document.createTextNode(after));
     line.appendChild(sp); box.appendChild(line);
   }
+  var dcScope = null; // result box of the copy (Business Info or Review & Submit) being checked
   function dcRender(st) {
-    var box = $("#agtDomainRes"); if (!box) return;
+    var box = dcScope || $("#agtDomainRes"); if (!box) return;
     box.textContent = "";
     if (!st) return;
     if (st.status === "loading") { dcLine(box, "agt-dc-muted", "", "Checking...", "", ""); return; }
@@ -12543,12 +12560,18 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     }
     dcLine(box, "agt-dc-muted", DC_INFO, "Couldn't check right now, try again in a moment.", "", "");
   }
-  function dcRun() {
-    var inp = $("#agt-domain"), btn = $("#agtDomainCheck");
+  function dcEls(inReview) {
+    return inReview ? { inp: $("#agt-rv-domain"), btn: $("#agtRvDomainCheck"), res: $("#agtRvDomainRes") }
+                    : { inp: $("#agt-domain"), btn: $("#agtDomainCheck"), res: $("#agtDomainRes") };
+  }
+  function dcRun(inReview) {
+    var els = dcEls(inReview === true), inp = els.inp, btn = els.btn;
     if (!inp) return;
+    dcScope = els.res;
     var label = dcClean(inp.value);
     if (!label) { dcRender({ status: "bad" }); return; }
     var tok = ++dcToken, result = { status: "loading" };
+    var myScope = dcScope;
     dcRender(result); if (btn) btn.disabled = true;
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
@@ -12563,51 +12586,59 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
         if (timer) clearTimeout(timer);
         if (tok !== dcToken) return;
         if (btn) btn.disabled = false;
+        dcScope = myScope;
         dcRender(result);
       });
   }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
-    if (t.closest("#agtDomainCheck")) { e.preventDefault(); dcRun(); return; }
+    if (t.closest("#agtDomainCheck")) { e.preventDefault(); dcRun(false); return; }
+    if (t.closest("#agtRvDomainCheck")) { e.preventDefault(); dcRun(true); return; }
     var pick = t.closest("[data-dc-pick]");
     if (pick) {
       e.preventDefault();
-      var inp = $("#agt-domain"); if (!inp) return;
+      var inp = pick.closest("#agtReviewPane") ? $("#agt-rv-domain") : $("#agt-domain"); if (!inp) return;
       inp.value = pick.getAttribute("data-dc-pick");
+      syncPath("business.domain", inp.value, inp);
       state.business.domain = inp.value; save();
       inp.classList.remove("agt-req-missing"); inp.removeAttribute("aria-invalid");
       var er = $("#agtDomainErr"); if (er) er.hidden = true;
-      dcRun();
+      dcRun(!!pick.closest("#agtReviewPane"));
+      if (String(inp.value).trim()) {
+        var rv = $("#agt-rv-domain"); if (rv) { rv.classList.remove("agt-req-missing"); rv.removeAttribute("aria-invalid"); }
+        var re = $("#agtRvDomainErr"); if (re) re.hidden = true;
+      }
     }
   });
   // typing a different domain clears the previous result
   document.addEventListener("input", function (e) {
-    if (e.target && e.target.id === "agt-domain") { dcToken++; var box = $("#agtDomainRes"); if (box) box.textContent = ""; var btn = $("#agtDomainCheck"); if (btn) btn.disabled = false; }
+    if (e.target && (e.target.id === "agt-domain" || e.target.id === "agt-rv-domain")) { dcToken++; var box = e.target.id === "agt-rv-domain" ? $("#agtRvDomainRes") : $("#agtDomainRes"); if (box) box.textContent = ""; var btn = e.target.id === "agt-rv-domain" ? $("#agtRvDomainCheck") : $("#agtDomainCheck"); if (btn) btn.disabled = false; }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.target && e.target.id === "agt-domain" && e.key === "Enter") { e.preventDefault(); dcRun(); }
+    if (e.target && (e.target.id === "agt-domain" || e.target.id === "agt-rv-domain") && e.key === "Enter") { e.preventDefault(); dcRun(e.target.id === "agt-rv-domain"); }
   });
 
   function requireDomain() {
     if (String(state.business.domain || "").trim()) return true;
-    openSheet("info");
-    var inp = $("#agt-domain");
+    var inReview = !$("#agtReviewPane").hidden && sheetOpen;
+    if (!inReview) openSheet("info");
+    var inp = inReview ? $("#agt-rv-domain") : $("#agt-domain");
     if (inp) {
       inp.classList.add("agt-req-missing");
       inp.setAttribute("aria-invalid", "true");
-      var er = $("#agtDomainErr"); if (er) er.hidden = false;
+      var er = inReview ? $("#agtRvDomainErr") : $("#agtDomainErr"); if (er) er.hidden = false;
       setTimeout(function () {
         try { inp.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { inp.scrollIntoView(); }
         setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e2) { inp.focus(); } }, 350);
-      }, 380); // after the sheet slide-up
+      }, inReview ? 50 : 380); // after the sheet slide-up when coming from elsewhere
     }
-    toast("Please enter your website domain / URL before submitting.");
+    if (!inReview) toast("Please enter your website domain / URL before submitting.");
     return false;
   }
   document.addEventListener("input", function (e) {
-    if (e.target && e.target.id === "agt-domain" && e.target.value.trim()) {
-      e.target.classList.remove("agt-req-missing"); e.target.removeAttribute("aria-invalid");
-      var er = $("#agtDomainErr"); if (er) er.hidden = true;
+    if (e.target && (e.target.id === "agt-domain" || e.target.id === "agt-rv-domain") && e.target.value.trim()) {
+      ["#agt-domain", "#agt-rv-domain"].forEach(function (q) { var d = $(q); if (d) { d.classList.remove("agt-req-missing"); d.removeAttribute("aria-invalid"); } });
+      ["#agtDomainErr", "#agtRvDomainErr"].forEach(function (q) { var er = $(q); if (er) er.hidden = true; });
     }
   });
   function submit() {
