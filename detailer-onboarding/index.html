@@ -11228,8 +11228,8 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   /* sticky bottom bar */
   .agt-bar {
     position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-    width: min(560px, calc(100% - 20px)); z-index: 900;
-    display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 999px; box-sizing: border-box;
+    width: max-content; max-width: calc(100% - 20px); z-index: 900;
+    display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; border-radius: 999px; box-sizing: border-box;
     background: rgba(18,18,18,.82); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
     border: 1px solid rgba(246,215,126,.28); box-shadow: 0 12px 30px rgba(0,0,0,.5);
     font-family: inherit;
@@ -11473,7 +11473,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
 </div>
 <div class="agt-social-pop agt-social-picker" id="agtSocialPicker" role="dialog" aria-label="Add a social media icon" hidden><p class="agt-social-pick-title">Add a social media icon</p><div class="agt-social-pick" id="agtSocialPickList"></div></div>
 <div class="agt-bar" id="agtBar" role="region" aria-label="Editor controls">
-  <div class="agt-bar-prog"><span id="agtProgText">0 of 0 filled in</span><i><b id="agtProgFill"></b></i></div>
+  <!-- progress counter removed per user request (2026-12-18) -->
   <button type="button" class="agt-btn-glass" id="agtOpenInfo">Business Info</button>
   <button type="button" class="agt-btn-gold" id="agtOpenReview">Review &amp; Submit</button>
 </div>
@@ -12410,8 +12410,8 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
     var pairs = 0; for (var i = 0; i < MAXPAIRS; i++) if (photos["ba-" + i + "-before"] && photos["ba-" + i + "-after"]) pairs++;
     checks.push(pairs >= 1);
     var done = checks.filter(Boolean).length;
-    $("#agtProgText").textContent = done + " of " + checks.length + " filled in";
-    $("#agtProgFill").style.width = Math.round(done / checks.length * 100) + "%";
+    if ($("#agtProgText")) $("#agtProgText").textContent = done + " of " + checks.length + " filled in";
+    if ($("#agtProgFill")) $("#agtProgFill").style.width = Math.round(done / checks.length * 100) + "%";
   }
 
   // ---------- sheet ----------
