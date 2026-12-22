@@ -11308,6 +11308,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   .agt-days input:checked + span { border-color: #E3B848; color: #F6D77E; background: rgba(246,215,126,.08); }
   .agt-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: .84rem; color: rgba(255,255,255,.8); line-height: 1.4; }
   .agt-consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: #E3B848; flex: none; }
+  .agt-consent a { color: #E3B848; text-decoration: underline; text-underline-offset: 2px; }
   /* Review & Submit: inline editable contact fields */
   .agt-rv-edit { margin-top: 12px; padding: 12px 12px 14px; border: 1px solid rgba(246,215,126,.35); border-radius: 14px; background: rgba(246,215,126,.035); }
   .agt-rv-edit .agt-f { margin-top: 12px; }
@@ -11491,7 +11492,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
       <input type="file" accept="image/*" multiple class="agt-file" id="agtExtraFile" tabindex="-1">
       <h3>Booking alerts</h3>
       <div class="agt-f"><label class="agt-l" for="agt-phone">Phone for booking alerts <span class="agt-prem-pill">Premium only</span></label><input type="tel" id="agt-phone" data-path="business.phone" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"><p class="agt-prem-note">Text booking alerts are included with the Premium plan only.</p></div>
-      <label class="agt-consent"><input type="checkbox" id="agt-consent" data-path="smsConsent"><span>I agree to receive booking alert text messages from AGT Sites at the number above. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+      <label class="agt-consent"><input type="checkbox" id="agt-consent" data-path="smsConsent"><span>I agree to receive booking alert text messages from AGT Sites at the number above. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://agtsites.com/privacy/" target="_blank" rel="noopener">Privacy Policy</a> &middot; <a href="https://agtsites.com/terms/" target="_blank" rel="noopener">Terms &amp; Conditions</a></span></label>
       <div class="agt-f"><label class="agt-l" for="agt-email">Email for booking alerts</label><input type="email" id="agt-email" data-path="business.email" inputmode="email" autocapitalize="off" placeholder="you@example.com"></div>
       <div class="agt-f"><label class="agt-l" for="agt-publicEmail">Public email for your site</label><input type="email" id="agt-publicEmail" data-path="business.publicEmail" inputmode="email" autocapitalize="off" placeholder="hello@example.com"></div>
       <div class="agt-f"><label class="agt-l" for="agt-domain">Website domain / URL <span class="agt-req-star" aria-hidden="true">*</span></label><div class="agt-domain-row"><input type="text" id="agt-domain" data-path="business.domain" required aria-required="true" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false" placeholder="yourbusiness.com (or the domain you'd like)"><button type="button" class="agt-domain-check" id="agtDomainCheck">Check</button></div><div class="agt-domain-res" id="agtDomainRes" role="status" aria-live="polite"></div><p class="agt-domain-err" id="agtDomainErr" hidden>Please enter your website domain / URL before submitting.</p></div>
@@ -11554,7 +11555,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   var STRIPE_SESSION = params.get("session_id") || params.get("checkout_session_id") || "";
   var PLAN = params.get("plan") || "";
   var SUBMISSION_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2);
-  var SMS_CONSENT_TEXT = "I agree to receive booking alert text messages from AGT Sites at the number above. Msg & data rates may apply. Reply STOP to opt out.";
+  var SMS_CONSENT_TEXT = "I agree to receive booking alert text messages from AGT Sites at the number above. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Privacy Policy: https://agtsites.com/privacy/ Terms & Conditions: https://agtsites.com/terms/";
   var STORE_KEY = "agt-detailer-visual-v1" + (CLIENT ? ":" + CLIENT : "");
   var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   var MAXSVC = 8, MAXADD = 8, MAXPAIRS = 5, MAXFAQ = 10, MAXREV = 3;
