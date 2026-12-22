@@ -11292,6 +11292,10 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
   .agt-domain-err[hidden] { display: none; }
   .agt-review span.v.agt-req-miss { color: #FF9A8A; font-style: normal; }
   .agt-sheet .agt-hint { margin: 6px 0 0; font-size: .78rem; color: rgba(255,255,255,.5); }
+  /* TEMP: remove after AGT Sites EIN A2P approval */
+  .agt-sheet .agt-temp-alert-note { margin: 8px 0 0; font-size: .76rem; line-height: 1.4; color: rgba(255,255,255,.66); }
+  .agt-sheet .agt-temp-alert-note + .agt-consent { margin-top: 12px; }
+  /* /TEMP */
   .agt-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .agt-sizes .agt-f { margin-top: 6px; }
   .agt-price-in { display: flex; align-items: center; gap: 6px; }
@@ -11491,7 +11495,10 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
       <div id="agtPhotosPanel"></div>
       <input type="file" accept="image/*" multiple class="agt-file" id="agtExtraFile" tabindex="-1">
       <h3>Booking alerts</h3>
-      <div class="agt-f"><label class="agt-l" for="agt-phone">Phone for booking alerts <span class="agt-prem-pill">Premium only</span></label><input type="tel" id="agt-phone" data-path="business.phone" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"><p class="agt-prem-note">Text booking alerts are included with the Premium plan only.</p></div>
+      <div class="agt-f"><label class="agt-l" for="agt-phone">Phone for booking alerts</label><input type="tel" id="agt-phone" data-path="business.phone" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
+      <!-- TEMP: remove after AGT Sites EIN A2P approval -->
+      <p class="agt-hint agt-temp-alert-note">Email alerts turn on day one. Text alerts turn on once carrier approval clears.</p>
+      <!-- /TEMP -->
       <label class="agt-consent"><input type="checkbox" id="agt-consent" data-path="smsConsent"><span>I agree to receive booking alert text messages from AGT Sites at the number above. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://agtsites.com/privacy/" target="_blank" rel="noopener">Privacy Policy</a> &middot; <a href="https://agtsites.com/terms/" target="_blank" rel="noopener">Terms &amp; Conditions</a></span></label>
       <div class="agt-f"><label class="agt-l" for="agt-email">Email for booking alerts</label><input type="email" id="agt-email" data-path="business.email" inputmode="email" autocapitalize="off" placeholder="you@example.com"></div>
       <div class="agt-f"><label class="agt-l" for="agt-publicEmail">Public email for your site</label><input type="email" id="agt-publicEmail" data-path="business.publicEmail" inputmode="email" autocapitalize="off" placeholder="hello@example.com"></div>
@@ -11527,7 +11534,7 @@ document.getElementById('callTextPopup').addEventListener('click', e => {
       <div class="agt-rv-edit" id="agtReviewEdit">
         <div class="agt-f agt-rv-domain-box"><label class="agt-l" for="agt-rv-domain">Website domain / URL <span class="agt-req-star" aria-hidden="true">*</span></label><div class="agt-domain-row"><input type="text" id="agt-rv-domain" data-path="business.domain" aria-required="true" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false" placeholder="yourbusiness.com"><button type="button" class="agt-domain-check" id="agtRvDomainCheck">Check</button></div><div class="agt-domain-res" id="agtRvDomainRes" role="status" aria-live="polite"></div><p class="agt-domain-err" id="agtRvDomainErr" hidden>Please enter your website domain / URL before submitting.</p></div>
         <div class="agt-f"><label class="agt-l" for="agt-rv-name">Business name</label><input type="text" id="agt-rv-name" data-path="business.name" maxlength="60" autocomplete="organization" placeholder="Your business name"></div>
-        <div class="agt-f"><label class="agt-l" for="agt-rv-phone">Phone for alerts <span class="agt-prem-pill">Premium only</span></label><input type="tel" id="agt-rv-phone" data-path="business.phone" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"><p class="agt-prem-note">Text booking alerts are included with the Premium plan only.</p></div>
+        <div class="agt-f"><label class="agt-l" for="agt-rv-phone">Phone for alerts</label><input type="tel" id="agt-rv-phone" data-path="business.phone" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
         <div class="agt-f"><label class="agt-l" for="agt-rv-email">Email for alerts</label><input type="email" id="agt-rv-email" data-path="business.email" inputmode="email" autocapitalize="off" placeholder="you@example.com"></div>
       </div>
       <div class="agt-review" id="agtReviewList"></div>
